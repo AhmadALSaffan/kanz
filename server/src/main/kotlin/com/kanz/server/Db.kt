@@ -17,8 +17,7 @@ class Db(config: Config) : AutoCloseable {
     private val database: Database
 
     init {
-        Flyway.configure().dataSource(config.dbUrl, config.dbAdminUser, config.dbAdminPassword)
-            .placeholders(mapOf("appRole" to config.dbUser)).load().migrate()
+        if (config.dbAdminUser != null) migrate(config.dbUrl, config.dbAdminUser, config.dbAdminPassword, config.dbUser)
         source = HikariDataSource(HikariConfig().apply {
             jdbcUrl = config.dbUrl; username = config.dbUser; password = config.dbPassword
             maximumPoolSize = 10; isAutoCommit = false; transactionIsolation = "TRANSACTION_READ_COMMITTED"
@@ -32,6 +31,12 @@ class Db(config: Config) : AutoCloseable {
     }
 
     override fun close() = source.close()
+
+    companion object {
+        fun migrate(url: String, admin: String, password: String?, appRole: String) {
+            Flyway.configure().dataSource(url, admin, password).placeholders(mapOf("appRole" to appRole)).load().migrate()
+        }
+    }
 }
 
 fun Instant.db(): OffsetDateTime = atOffset(ZoneOffset.UTC)

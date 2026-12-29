@@ -1,0 +1,107 @@
+# Only Ktor may be reached from outside, and only through Tailscale Funnel. See infra/README.md.
+name: kanz
+
+x-hardened: &hardened
+  restart: unless-stopped
+  security_opt: ["no-new-privileges:true"]
+  cap_drop: [ALL]
+  read_only: true
+  logging: { driver: json-file, options: { max-size: "10m", max-file: "3" } }
+
+services:
+  db:
+    <<: *hardened
+    image: postgres:18.7-alpine
+    user: postgres
+    environment:
+      POSTGRES_DB: kanz
+      POSTGRES_USER: kanz_admin
+      POSTGRES_PASSWORD: ${DB_ADMIN_PASSWORD:?run infra/scripts/setup.sh first}
+      KANZ_APP_PASSWORD: ${DB_PASSWORD:?run infra/scripts/setup.sh first}
+    volumes:
+      - data:/var/lib/postgresql
+      - ./db/create-app-role.sh:/docker-entrypoint-initdb.d/create-app-role.sh:ro
+    tmpfs: ["/tmp", "/run/postgresql:uid=70,gid=70,mode=0775"]
+    networks: [database]
+    mem_limit: 512m
+    cpus: 1
+    pids_limit: 200
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U kanz_admin -d kanz"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  # Creates and updates the tables, then stops. The server itself never gets the admin password.
+  migrate:
+    <<: *hardened
+    build: { context: ../server, dockerfile: ../infra/Dockerfile }
+    image: kanz-server
+    command: ["migrate"]
+    restart: "no"
+    environment:
+      DB_URL: jdbc:postgresql://db:5432/kanz
+      DB_USER: kanz_app
+      DB_ADMIN_USER: kanz_admin
+      DB_ADMIN_PASSWORD: ${DB_ADMIN_PASSWORD}
+    tmpfs: ["/tmp"]
+    networks: [database]
+    mem_limit: 384m
+    depends_on: { db: { condition: service_healthy } }
+
+  server:
+    <<: *hardened
+    image: kanz-server
+    environment:
+      DB_URL: jdbc:postgresql://db:5432/kanz
+      DB_USER: kanz_app
+      DB_PASSWORD: ${DB_PASSWORD}
+      KANZ_SECRET: ${KANZ_SECRET:?run infra/scripts/setup.sh first}
+      SMTP_HOST: ${SMTP_HOST:-mail}
+      SMTP_PORT: ${SMTP_PORT:-1025}
+      SMTP_USER: ${SMTP_USER:-}
+      SMTP_PASSWORD: ${SMTP_PASSWORD:-}
+      MAIL_FROM: ${MAIL_FROM:-kanz@kanz.test}
+      SIGN_UP_OPEN: ${SIGN_UP_OPEN:-false}
+      DEMO_EMAIL: ${DEMO_EMAIL:-}
+      DEMO_PASSWORD: ${DEMO_PASSWORD:-}
+      RATES_URL: ${RATES_URL:-}
+      # The Docker gateway: the address Funnel's local proxy arrives from. Nobody else is believed.
+      TRUSTED_PROXIES: 172.31.250.1
+    tmpfs: ["/tmp"]
+    ports: ["127.0.0.1:${KANZ_PORT:-8080}:8080"]
+    networks: [database, mail, web]
+    mem_limit: 640m
+    cpus: 1.5
+    pids_limit: 300
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:8080/health"]
+      interval: 10s
+      timeout: 3s
+      retries: 12
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+      mail: { condition: service_started }
+
+  # A fake inbox that shows every code. Bound to this computer only. NEVER send it through Funnel.
+  mail:
+    <<: *hardened
+    image: axllent/mailpit:v1.35.1
+    user: "10002:10002"
+    environment: { MP_MAX_MESSAGES: "500", MP_DISABLE_VERSION_CHECK: "true" }
+    tmpfs: ["/tmp"]
+    ports: ["127.0.0.1:8025:8025"]
+    networks: [mail, inbox]
+    mem_limit: 128m
+    cpus: 0.5
+    pids_limit: 50
+
+volumes:
+  data:
+
+networks:
+  database: { internal: true }
+  mail: { internal: true }
+  inbox:
+  web:
+    ipam: { config: [{ subnet: 172.31.250.0/24, gateway: 172.31.250.1 }] }

@@ -65,7 +65,12 @@ class Services(val config: Config, val db: Db, val mail: EmailSender, rateSource
     }
 }
 
-fun main() {
+/** `migrate` only prepares the database and stops. Anything else starts the server. */
+fun main(args: Array<String>) {
+    if (args.firstOrNull() == "migrate") {
+        val env = System.getenv()
+        return Db.migrate(env.getValue("DB_URL"), env.getValue("DB_ADMIN_USER"), env.getValue("DB_ADMIN_PASSWORD"), env.getValue("DB_USER"))
+    }
     val config = Config.fromEnv()
     val services = Services(config, Db(config), SmtpEmailSender(config), config.ratesUrl?.let(::OpenErApi), Clock.systemUTC())
     embeddedServer(Netty, port = config.port, host = "0.0.0.0") {

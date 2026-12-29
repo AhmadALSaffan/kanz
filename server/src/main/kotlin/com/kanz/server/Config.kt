@@ -6,9 +6,9 @@ data class Config(
     val dbUrl: String,
     val dbUser: String,
     val dbPassword: String,
-    /** The owner role, used only to run migrations at start. */
-    val dbAdminUser: String,
-    val dbAdminPassword: String,
+    /** The owner role, used only to run migrations. In Docker the running server never receives it. */
+    val dbAdminUser: String?,
+    val dbAdminPassword: String?,
     /** Signs access tokens and keys the hashes of codes and tokens. At least 32 characters. */
     val secret: String,
     val smtpHost: String,
@@ -32,7 +32,7 @@ data class Config(
             return Config(
                 port = opt("PORT")?.toInt() ?: 8080,
                 dbUrl = need("DB_URL"), dbUser = need("DB_USER"), dbPassword = need("DB_PASSWORD"),
-                dbAdminUser = need("DB_ADMIN_USER"), dbAdminPassword = need("DB_ADMIN_PASSWORD"),
+                dbAdminUser = opt("DB_ADMIN_USER"), dbAdminPassword = opt("DB_ADMIN_PASSWORD"),
                 secret = need("KANZ_SECRET"),
                 smtpHost = opt("SMTP_HOST") ?: "localhost", smtpPort = opt("SMTP_PORT")?.toInt() ?: 1025,
                 smtpUser = opt("SMTP_USER"), smtpPassword = opt("SMTP_PASSWORD"),

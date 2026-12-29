@@ -33,7 +33,7 @@ class FakeMail : EmailSender {
 object Postgres {
     const val APP_PASSWORD = "app-password"
     private val container by lazy {
-        PostgreSQLContainer("postgres:18.1-alpine").withUsername("kanz_admin").withPassword("admin").withDatabaseName("kanz").apply {
+        PostgreSQLContainer("postgres:18.7-alpine").withUsername("kanz_admin").withPassword("admin").withDatabaseName("kanz").apply {
             start()
             createConnection("").use { it.createStatement().execute("create role kanz_app login password '$APP_PASSWORD'") }
         }
