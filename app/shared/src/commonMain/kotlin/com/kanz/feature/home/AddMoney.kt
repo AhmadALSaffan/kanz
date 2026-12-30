@@ -76,7 +76,7 @@ fun AmountSheet(start: Money, onDismiss: () -> Unit, title: String = stringResou
     val focus = remember { FocusRequester() }
     KanzSheet(onDismiss, title) {
         LaunchedEffect(Unit) { delay(250); runCatching { focus.requestFocus() } } // after the sheet has come up
-        KanzField(stringResource(Res.string.amount), text, { new -> text = new.filter { it.isDigit() || it == '.' } }, Modifier.focusRequester(focus), prefix = KanzMoney.RIYAL, keyboard = KeyboardType.Decimal, ltr = true, max = 10, error = stringResource(Res.string.error_amount).takeIf { value == null })
+        KanzField(stringResource(Res.string.amount), text, { new -> text = new.filter { it.isDigit() || it == '.' } }, Modifier.focusRequester(focus), prefix = KanzMoney.RIYAL, keyboard = KeyboardType.Decimal, ltr = true, max = 10, selectOnFocus = true, error = stringResource(Res.string.error_amount).takeIf { value == null })
         Spacer(Modifier.height(20.dp)); KanzButton(stringResource(Res.string.done), { value?.let(onDone) }, look = ButtonLook.Ink, enabled = value != null)
     }
 }

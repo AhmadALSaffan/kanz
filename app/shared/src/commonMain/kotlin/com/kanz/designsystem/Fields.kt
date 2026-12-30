@@ -27,6 +27,7 @@ import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.semantics.*
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.input.OffsetMapping
 import androidx.compose.ui.text.input.TransformedText
 import androidx.compose.ui.text.input.*
@@ -52,8 +53,11 @@ private val MobileGroups = VisualTransformation { text ->
 fun KanzField(
     label: String, value: String, onChange: (String) -> Unit, modifier: Modifier = Modifier, error: String? = null, hint: String? = null, prefix: String? = null, placeholder: String? = null,
     keyboard: KeyboardType = KeyboardType.Text, ime: ImeAction = ImeAction.Next, onDone: () -> Unit = {}, password: Boolean = false, ltr: Boolean = false, content: ContentType? = null,
-    capitalization: KeyboardCapitalization = KeyboardCapitalization.None, max: Int = 128, enabled: Boolean = true,
+    capitalization: KeyboardCapitalization = KeyboardCapitalization.None, max: Int = 128, enabled: Boolean = true, selectOnFocus: Boolean = false,
 ) {
+    // A filled field starts with the cursor after the text. With only a String it would start before it.
+    var edit by remember { mutableStateOf(TextFieldValue(value, TextRange(value.length))) }
+    val shown = if (edit.text == value) edit else edit.copy(value, TextRange(value.length), null)
     val source = remember { MutableInteractionSource() }
     val focused by source.collectIsFocusedAsState()
     var touched by remember { mutableStateOf(false) }
@@ -71,8 +75,8 @@ fun KanzField(
             val inner: @Composable RowScope.() -> Unit = {
                 prefix?.let { Text(it, color = KanzColors.Subtle, style = Kanz.type.body.copy(fontSize = 17.sp)) }
                 BasicTextField(
-                    value, { if (it.length <= max) onChange(it) },
-                    Modifier.weight(1f).onFocusChanged { if (it.isFocused) hadFocus = true else if (hadFocus) touched = true }.semantics { contentDescription = label; if (showError) error(error); content?.let { contentType = it } },
+                    shown, { if (it.text.length <= max) { edit = it; if (it.text != value) onChange(it.text) } },
+                    Modifier.weight(1f).onFocusChanged { if (it.isFocused) { if (selectOnFocus && !hadFocus) edit = shown.copy(selection = TextRange(0, value.length)); hadFocus = true } else if (hadFocus) touched = true }.semantics { contentDescription = label; if (showError) error(error); content?.let { contentType = it } },
                     enabled = enabled, textStyle = style, singleLine = true, interactionSource = source, cursorBrush = SolidColor(KanzColors.Pomegranate),
                     visualTransformation = if (password && !visible) PasswordVisualTransformation() else if (keyboard == KeyboardType.Phone) MobileGroups else VisualTransformation.None,
                     keyboardOptions = KeyboardOptions(capitalization, autoCorrectEnabled = !password && keyboard == KeyboardType.Text, keyboardType = if (password) KeyboardType.Password else keyboard, imeAction = ime),

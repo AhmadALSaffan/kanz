@@ -13,12 +13,17 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.*
+import androidx.lifecycle.viewmodel.compose.LocalViewModelStoreOwner
+import androidx.lifecycle.viewmodel.compose.viewModel
 import com.kanz.designsystem.*
 import com.kanz.domain.SessionState
+import com.kanz.domain.userOrNull
 import com.kanz.feature.auth.*
 import com.kanz.feature.common.*
 import com.kanz.navigation.MainGraph
+import com.kanz.navigation.Visits
 import com.kanz.platform.*
+import kotlinx.coroutines.delay
 import org.koin.compose.viewmodel.koinViewModel
 
 private enum class Phase { Loading, Start, NewPin, Ready, Bank }
@@ -51,6 +56,8 @@ private fun Cover() = Box(Modifier.fillMaxSize().kanzHero(), Alignment.Center) {
 @Composable
 private fun Content(state: AppState, on: (AppEvent) -> Unit) {
     val session = state.session
+    val visits = viewModel { Visits() }
+    LaunchedEffect(session.userOrNull?.id) { delay(10_000); visits.clearEnded() }
     var forgotPin by rememberSaveable { mutableStateOf(false) }
     // After the first unlock the bank stays underneath, so locking again does not lose the place.
     var opened by remember { mutableStateOf(false) }
@@ -61,7 +68,8 @@ private fun Content(state: AppState, on: (AppEvent) -> Unit) {
     }
     SideEffect { if (session is SessionState.Open) { opened = true; forgotPin = false } else if (session !is SessionState.Locked) opened = false }
     AnimatedContent(phase, Modifier.fillMaxSize(), transitionSpec = { fadeIn(tween(KanzMotion.Slow)) togetherWith fadeOut(tween(KanzMotion.Fast)) }) { p ->
-        when (p) {
+        val owner = remember { visits.of(session.userOrNull?.id) }
+        CompositionLocalProvider(LocalViewModelStoreOwner provides owner) { when (p) {
             Phase.Loading -> Cover()
             Phase.Start -> AuthFlow({ on(AppEvent.Language(it)) }, forgotPin)
             Phase.NewPin -> CreatePinScreen()
@@ -72,6 +80,6 @@ private fun Content(state: AppState, on: (AppEvent) -> Unit) {
                     Box(Modifier.fillMaxSize().clickable(remember { androidx.compose.foundation.interaction.MutableInteractionSource() }, null) { }) { UnlockScreen { forgotPin = true } }
                 }
             }
-        }
+        } }
     }
 }

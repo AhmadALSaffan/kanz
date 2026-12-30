@@ -13,7 +13,7 @@ Status: **done**, **partly**, **not done**, or **n/a** with the reason.
 | STORAGE: backups | done | Backup is off on Android, and the data folder is excluded on iOS |
 | CRYPTO | done | Only system cryptography: AES, HMAC, PBKDF2 for the PIN check, ECDSA P-256 for picture signatures |
 | AUTH: PIN | done | Checked on the phone and again by the server for every payment. Both count wrong tries |
-| AUTH: biometrics | done on Android, partly on iOS | The fingerprint or face unlocks a secret the server accepts. iOS was only compiled and run in a simulator |
+| AUTH: biometrics | done on Android, iOS not tried yet | The fingerprint or face unlocks a secret the server accepts. iOS has only been compiled so far |
 | AUTH: lock | done | Locks after 2 minutes in the background |
 | NETWORK | done | HTTPS only in release builds. A release build without an `https://` address fails. The certificate is not pinned because it renews by itself |
 | PLATFORM: screenshots and app switcher | done | Card screens block screenshots on Android, with a switch. iOS has no such feature. Both hide the app in the switcher |
@@ -61,4 +61,5 @@ Tried against the running server: negative, zero, huge and fractional amounts, m
 
 Found and fixed:
 - The sign-in delay was tied to the email, so anybody could lock an account. It now follows the guesser.
+- After signing out, the next person on the same phone found the old PIN screen state. Every sign-in now starts with clean screens.
 - The base image had known OpenSSL and BusyBox problems. The build now installs their fixes.
