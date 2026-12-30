@@ -50,6 +50,7 @@ actual fun platformModule() = module {
     single<Vault> { KeychainVault() }
     single<BiometricLock> { KeychainBiometricLock() }
     single { pbkdf2 }
+    single { ecdsaCheck }
     single<Phone> { IosPhone() }
     single<Sharing> { IosSharing() }
     single<PhoneReminders> { IosReminders() }

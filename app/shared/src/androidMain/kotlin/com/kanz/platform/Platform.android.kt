@@ -58,6 +58,7 @@ actual fun platformModule() = module {
     single<Vault> { KeystoreVault(androidContext()) }
     single<BiometricLock> { KeystoreBiometricLock(androidContext()) }
     single { pbkdf2 }
+    single { ecdsaCheck }
     single<Phone> { AndroidPhone(androidContext()) }
     single<Sharing> { AndroidSharing(androidContext()) }
     single<PhoneReminders> { AndroidReminders(androidContext()) }

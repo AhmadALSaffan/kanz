@@ -316,6 +316,7 @@ class AuthService(
         return UserDto(
             userId, u[Users.kanzId], u[Users.name], u[Users.email], u[Users.phone], u[Users.language], u[Users.isDemo],
             s[Sessions.pinHash] != null, s[Sessions.biometricHash] != null, s[Sessions.pinChangedAt]?.api(), u[Users.muted].toNoticeGroups(),
+            Photos.select(Photos.version).where { Photos.userId eq userId }.singleOrNull()?.get(Photos.version),
         )
     }
     suspend fun me(caller: Caller) = db.tx { user(caller.userId, caller.sessionId) }
@@ -343,7 +344,7 @@ class AuthService(
         db.tx {
             val id = caller.userId
             Billers.deleteWhere { userId eq id }; TopUps.deleteWhere { userId eq id }; Documents.deleteWhere { userId eq id }; Fines.deleteWhere { userId eq id }
-            Budgets.deleteWhere { userId eq id }; AbroadRecipients.deleteWhere { userId eq id }; Notices.deleteWhere { userId eq id }
+            Photos.deleteWhere { userId eq id }; Budgets.deleteWhere { userId eq id }; AbroadRecipients.deleteWhere { userId eq id }; Notices.deleteWhere { userId eq id }
             Contacts.deleteWhere { (userId eq id) or (contactId eq id) }
             IdempotencyKeys.deleteWhere { userId eq id }
             Members.deleteWhere { (userId eq id) and (role neq FamilyRole.OWNER.name) }

@@ -79,7 +79,7 @@ private fun Hero(home: HomeDto?, state: HomeState, seen: Money?, scroll: ScrollS
         ) {
             Row(Modifier.fillMaxWidth(), Arrangement.SpaceBetween, Alignment.CenterVertically) {
                 val profile = stringResource(Res.string.tab_profile)
-                Box(Modifier.press(onDark = true) { onTab(Tab.Profile) }.semantics { contentDescription = profile }) { Avatar(state.user?.name.orEmpty(), Tone.Saffron, size = 46.dp, fontSize = 15) }
+                Box(Modifier.press(onDark = true) { onTab(Tab.Profile) }.semantics { contentDescription = profile }) { MyAvatar(state.user?.name.orEmpty(), size = 46.dp, fontSize = 15) }
                 Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                     RoundButton(KanzIcon.Search, stringResource(Res.string.search), { go.to(Route.Activity()) }, back = Color.White.copy(alpha = 0.14f), front = Color.White)
                     val unread = home?.unread ?: 0

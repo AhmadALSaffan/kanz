@@ -33,6 +33,7 @@ val dataModule = module {
         ApiClient(get(), url, get(), get()) { settings.settings.value.language }
     }
     single { SessionManager(get(), get(), get(), get(), get(), get(), get(), get(), get(), get()) } bind SessionRepository::class
+    single { ProfilePhotos(get(), get(), get(), get(), get(), get()) } bind PhotoRepository::class
     singleOf(::RemoteAccountRepository) { bind<AccountRepository>() }
     singleOf(::RemoteTransferRepository) { bind<TransferRepository>() }
     singleOf(::RemoteCardRepository) { bind<CardRepository>() }

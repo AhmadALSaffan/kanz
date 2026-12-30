@@ -44,3 +44,13 @@ object Rules {
     fun kanzIdFromQr(text: String): String? =
         text.takeIf { it.startsWith(QR_PREFIX) }?.removePrefix(QR_PREFIX)?.takeIf(::isKanzId)
 }
+
+object PhotoRules {
+    /** Pictures stay under 1 MB. */
+    const val MAX_BYTES = 1_000_000
+    /** What the app sends. */
+    const val SIDE = 512
+    const val MAX_SIDE = 1024
+    /** The bytes that are signed: the purpose, the owner and the picture. */
+    fun signed(userId: String, image: ByteArray): ByteArray = "kanz-photo-v1\n$userId\n".encodeToByteArray() + image
+}

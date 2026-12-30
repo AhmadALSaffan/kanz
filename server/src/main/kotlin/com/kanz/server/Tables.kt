@@ -102,3 +102,7 @@ object ScheduledRuns : Table("scheduled_runs") {
     val kind = text("kind"); val itemId = text("item_id"); val dueDate = date("due_date"); val ok = bool("ok"); val ranAt = timestampWithTimeZone("ran_at")
 }
 object AuditLog : Table("audit_log") { val userId = text("user_id").nullable(); val event = text("event"); val detail = text("detail").nullable(); val client = text("client").nullable() }
+object Photos : Table("profile_photos") {
+    val userId = text("user_id"); val version = text("version"); val image = binary("image"); val signature = text("signature"); val updatedAt = timestampWithTimeZone("updated_at")
+    override val primaryKey = PrimaryKey(userId)
+}

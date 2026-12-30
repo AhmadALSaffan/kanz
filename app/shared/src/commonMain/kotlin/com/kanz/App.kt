@@ -27,11 +27,12 @@ private enum class Phase { Loading, Start, NewPin, Ready, Bank }
 fun App() {
     val vm = koinViewModel<AppViewModel>()
     val state by vm.state.collectAsStateWithLifecycle()
+    val photo by vm.photo.collectAsStateWithLifecycle()
     LifecycleEventEffect(Lifecycle.Event.ON_STOP) { vm.onEvent(AppEvent.WentToBackground) }
     LifecycleEventEffect(Lifecycle.Event.ON_START) { vm.onEvent(AppEvent.CameBack) }
     val reduceMotion = rememberReduceMotion(); val messages = remember { Messages() }
     ProvideLanguage(state.settings.language) { KanzTheme(AppLanguage.of(state.settings.language), reduceMotion) {
-        CompositionLocalProvider(LocalMessages provides messages, LocalApprover provides vm.approver, LocalHideAmounts provides state.settings.hideAmounts) {
+        CompositionLocalProvider(LocalMessages provides messages, LocalApprover provides vm.approver, LocalMyPhoto provides photo, LocalHideAmounts provides state.settings.hideAmounts) {
             Box(Modifier.fillMaxSize().background(KanzColors.Deep)) {
                 if (state.ready) Content(state, vm::onEvent)
                 ApprovalHost(vm.approver)

@@ -113,7 +113,7 @@ private fun MyCode(me: UserDto) {
     BrightScreen()
     val code = remember(me.kanzId) { Qr.encode(Rules.qrText(me.kanzId)) }; val label = stringResource(Res.string.my_code) + " " + me.kanzId
     Column(Modifier.appear(0, 40f).width(292.dp).background(Color.White, RoundedCornerShape(topStart = 146.dp, topEnd = 146.dp, bottomStart = 44.dp, bottomEnd = 44.dp)).padding(top = 34.dp, bottom = 26.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-        Avatar(me.name, Tone.Saffron, size = 56.dp, fontSize = 18)
+        MyAvatar(me.name, size = 56.dp, fontSize = 18)
         Canvas(Modifier.padding(top = 18.dp).size(190.dp).semantics { contentDescription = label }) { val u = size.width / Qr.SIZE; code.forEachIndexed { r, row -> row.forEachIndexed { c, on -> if (on) drawRect(KanzColors.Ink, Offset(c * u, r * u), Size(u + 0.5f, u + 0.5f)) } } }
         Text(me.name, Modifier.padding(top = 18.dp, start = 16.dp, end = 16.dp), KanzColors.Ink, style = Kanz.type.section, textAlign = TextAlign.Center, maxLines = 1); Text(KanzMoney.ltr(me.kanzId), color = KanzColors.Subtle, style = Kanz.type.label)
     }

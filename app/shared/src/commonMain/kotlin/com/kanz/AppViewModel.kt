@@ -1,5 +1,6 @@
 package com.kanz
 
+import androidx.compose.ui.graphics.ImageBitmap
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.kanz.core.UpdateUserRequest
@@ -13,8 +14,10 @@ import com.kanz.designsystem.KanzMoney
 import kotlin.time.Clock
 import kotlin.time.Instant
 import kotlin.time.Duration.Companion.minutes
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.*
 import kotlinx.coroutines.launch
+import org.jetbrains.compose.resources.decodeToImageBitmap
 import org.jetbrains.compose.resources.getString
 
 data class AppState(val ready: Boolean = false, val session: SessionState = SessionState.Loading, val settings: AppSettings = AppSettings("en"))
@@ -26,9 +29,10 @@ sealed interface AppEvent {
 }
 
 /** What the whole app follows: who is signed in, the language, and locking after two minutes away. */
-class AppViewModel(private val session: SessionRepository, private val settings: SettingsRepository, private val bills: BillRepository, private val reminders: PhoneReminders, val approver: com.kanz.feature.common.Approver) : ViewModel() {
+class AppViewModel(private val session: SessionRepository, private val settings: SettingsRepository, private val bills: BillRepository, private val reminders: PhoneReminders, photos: PhotoRepository, val approver: com.kanz.feature.common.Approver) : ViewModel() {
     private val ready = MutableStateFlow(false)
     val state: StateFlow<AppState> = combine(ready, session.state, settings.settings) { r, s, p -> AppState(r, s, p) }.stateIn(viewModelScope, SharingStarted.Eagerly, AppState())
+    val photo: StateFlow<ImageBitmap?> = photos.photo.map { p -> p?.let { runCatching { it.decodeToImageBitmap() }.getOrNull() } }.flowOn(Dispatchers.Default).stateIn(viewModelScope, SharingStarted.Eagerly, null)
     private var leftAt: Instant? = null
 
     init {

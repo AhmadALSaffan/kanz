@@ -21,7 +21,7 @@ fun Route.api(s: Services) {
     get("/openapi.yaml") { call.respondText(Services::class.java.getResource("/openapi.yaml")!!.readText(), ContentType.parse("application/yaml")) }
     route("/v1") {
         route("/auth") {
-            get("/config") { call.respond(AuthConfig(s.config.signUpOpen, s.demo.available)) }
+            get("/config") { call.respond(AuthConfig(s.config.signUpOpen, s.demo.available, s.photos.publicKey)) }
             post("/sign-up") { call.respond(s.auth.signUp(call.receive(), s.client(call))) }
             post("/resend-code") { call.respond(s.auth.resend(call.receive(), s.client(call))) }
             post("/verify-email") { call.respond(s.auth.verifyEmail(call.receive(), s.client(call))) }
@@ -38,6 +38,9 @@ fun Route.api(s: Services) {
             route("/me") {
                 get { call.respond(s.auth.me(me)) }
                 patch { call.respond(s.auth.update(me, call.receive())) }
+                get("/photo") { call.respond(s.photos.get(me)) }
+                put("/photo") { call.respond(s.photos.save(me, call.receive())) }
+                delete("/photo") { call.respond(s.photos.remove(me)) }
                 post("/delete") { s.auth.deleteUser(me, call.receive()); done() }
                 post("/password") { s.auth.changePassword(me, call.receive()); done() }
                 post("/pin") { s.auth.setPin(me, call.receive()); done() }

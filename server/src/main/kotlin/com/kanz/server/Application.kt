@@ -31,6 +31,7 @@ class Services(val config: Config, val db: Db, val mail: EmailSender, rateSource
     val notices = NoticeService(db, ledger)
     val cards = CardService(db, ledger, notices, config)
     val auth = AuthService(config, db, ledger, access, notices, cards, mail, limiter)
+    val photos = PhotoService(db, auth, PhotoSigner(config.secret), limiter)
     val payments = Payments(db, ledger, auth, notices, access, limiter)
     val rates = RateService(db, ledger, rateSource)
     val goals = GoalService(db, ledger, access, notices)
@@ -88,7 +89,9 @@ fun Application.kanz(services: Services) {
     // Method, path without query and status. Never bodies, headers or search text.
     install(CallLogging) { filter { it.request.path() != "/health" }; format { "${it.request.httpMethod.value} ${it.request.path()} ${it.response.status()?.value}" } }
     intercept(ApplicationCallPipeline.Plugins) {
-        if ((call.request.contentLength() ?: 0) > 64 * 1024 || call.request.headers[HttpHeaders.TransferEncoding] != null && call.request.contentLength() == null) {
+        // Only a profile picture may be bigger: just under 1 MB, a third more in base64.
+        val most = if (call.request.path() == "/v1/me/photo") 1_400_000L else 64 * 1024L
+        if ((call.request.contentLength() ?: 0) > most || call.request.headers[HttpHeaders.TransferEncoding] != null && call.request.contentLength() == null) {
             call.respond(HttpStatusCode.PayloadTooLarge, ApiError(ErrorCode.VALIDATION, "Request too large")); finish(); return@intercept
         }
         try { services.limiter.check("all", services.client(call), 600, Duration.ofMinutes(1)) } catch (e: ApiException) {

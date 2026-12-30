@@ -75,7 +75,7 @@ fun FamilyScreen(go: Navigator) {
                     SectionHeader(stringResource(Res.string.members), action = stringResource(Res.string.add_member).takeIf { state.isOwner }, onAction = { go.to(Route.FamilySettings) }, top = 0.dp)
                     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) { family.members.chunked(3).forEach { row -> Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                         row.forEach { m -> Column(Modifier.weight(1f).background(KanzColors.Mist, KanzShapes.Tile).padding(horizontal = 6.dp, vertical = 14.dp).semantics(mergeDescendants = true) { }, Arrangement.spacedBy(6.dp), Alignment.CenterHorizontally) {
-                            Avatar(m.person.name, if (m.isMe) Tone.Saffron else Tone.of(m.person.userId), size = 46.dp); Text(if (m.isMe) stringResource(Res.string.you) else firstName(m.person.name), style = Kanz.type.label.copy(fontWeight = FontWeight.Medium), maxLines = 1, overflow = TextOverflow.Ellipsis); Text(stringResource(m.role.text), color = KanzColors.Subtle, style = Kanz.type.small)
+                            if (m.isMe) MyAvatar(m.person.name, size = 46.dp) else Avatar(m.person.name, Tone.of(m.person.userId), size = 46.dp); Text(if (m.isMe) stringResource(Res.string.you) else firstName(m.person.name), style = Kanz.type.label.copy(fontWeight = FontWeight.Medium), maxLines = 1, overflow = TextOverflow.Ellipsis); Text(stringResource(m.role.text), color = KanzColors.Subtle, style = Kanz.type.small)
                         } }
                         repeat(3 - row.size) { Spacer(Modifier.weight(1f)) }
                     } } }

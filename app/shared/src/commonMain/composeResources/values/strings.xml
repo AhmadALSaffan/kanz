@@ -775,6 +775,14 @@
     <string name="country_pt">Portugal</string>
     <string name="country_gr">Greece</string>
     <string name="country_fi">Finland</string>
+    <string name="photo_add">Add a profile picture</string>
+    <string name="photo_change">Choose another picture</string>
+    <string name="photo_title">Profile picture</string>
+    <string name="photo_text">Only you see it. Location and other hidden data are removed, and Kanz signs it so nobody can swap it.</string>
+    <string name="photo_remove">Remove picture</string>
+    <string name="photo_bad">That picture could not be opened. Try another one.</string>
+    <string name="photo_saved">Picture saved</string>
+    <string name="photo_removed">Picture removed</string>
 
     <string-array name="months_short">
         <item>Jan</item>

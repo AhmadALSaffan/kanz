@@ -192,7 +192,7 @@ fun ReviewScreen(route: Route.Review, go: Navigator) {
     }) {
         Column(Modifier.fillMaxWidth().padding(top = 30.dp).background(KanzColors.Mist, KanzShapes.NavBar).padding(horizontal = 20.dp, vertical = 28.dp), horizontalAlignment = Alignment.CenterHorizontally) {
             Row(horizontalArrangement = Arrangement.spacedBy(14.dp), verticalAlignment = Alignment.CenterVertically) {
-                Avatar(state.me?.name.orEmpty(), Tone.Saffron, size = 62.dp, fontSize = 19); KanzIcon(KanzIcon.Chevron, size = 26.dp, tint = KanzColors.Pomegranate); Avatar(route.name, Tone.of(route.userId), size = 62.dp, fontSize = 19)
+                MyAvatar(state.me?.name.orEmpty(), size = 62.dp, fontSize = 19); KanzIcon(KanzIcon.Chevron, size = 26.dp, tint = KanzColors.Pomegranate); Avatar(route.name, Tone.of(route.userId), size = 62.dp, fontSize = 19)
             }
             Text(stringResource(Res.string.sending_to, first), Modifier.padding(top = 20.dp), KanzColors.Subtle, style = Kanz.type.label)
             Text(KanzMoney.format(Money(route.halalas)), style = Kanz.type.amountLarge.copy(fontSize = 40.sp, lineHeight = 56.sp), maxLines = 1)

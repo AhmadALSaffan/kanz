@@ -107,6 +107,26 @@ paths:
       responses:
         "200": { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/UserDto' } } } }
         default: { $ref: '#/components/responses/Error' }
+  /me/photo:
+    get:
+      tags: [me]
+      summary: The profile picture with its signature
+      responses:
+        "200": { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/PhotoDto' } } } }
+        default: { $ref: '#/components/responses/Error' }
+    put:
+      tags: [me]
+      summary: Save a profile picture, a JPEG under 1 MB
+      requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/SavePhotoRequest' } } } }
+      responses:
+        "200": { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/UserDto' } } } }
+        default: { $ref: '#/components/responses/Error' }
+    delete:
+      tags: [me]
+      summary: Remove the profile picture
+      responses:
+        "200": { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/UserDto' } } } }
+        default: { $ref: '#/components/responses/Error' }
   /me/delete:
     post:
       tags: [me]
@@ -691,7 +711,7 @@ paths:
       tags: [alerts]
       summary: Alerts
       responses:
-        "200": { description: OK, content: { application/json: { schema: { type: array, items: { $ref: '#/components/schemas/NoticeDto' } } } } }
+        "200": { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/NoticesDto' } } } }
         default: { $ref: '#/components/responses/Error' }
   /notices/read:
     post:
@@ -753,6 +773,7 @@ components:
       properties:
         signUpOpen: { type: boolean }
         demoAvailable: { type: boolean }
+        photoKey: { type: string }
     DeviceInfo:
       type: object
       required: [name, platform]
@@ -865,6 +886,19 @@ components:
         hasBiometric: { type: boolean }
         pinChangedAt: { type: string, format: date-time }
         mutedNotices: { type: array, items: { $ref: '#/components/schemas/NoticeGroup' } }
+        photo: { type: string }
+    PhotoDto:
+      type: object
+      required: [version, image, signature]
+      properties:
+        version: { type: string }
+        image: { type: string }
+        signature: { type: string }
+    SavePhotoRequest:
+      type: object
+      required: [image]
+      properties:
+        image: { type: string }
     UpdateUserRequest:
       type: object
       properties:

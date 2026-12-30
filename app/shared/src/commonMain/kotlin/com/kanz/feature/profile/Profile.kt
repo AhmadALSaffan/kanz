@@ -36,6 +36,7 @@ import com.kanz.feature.common.*
 import com.kanz.navigation.*
 import com.kanz.platform.Sharing
 import com.kanz.platform.StatusBarIcons
+import com.kanz.platform.rememberPhotoPicker
 import com.kanz.resources.*
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.*
@@ -51,10 +52,15 @@ private const val DEMO_EMAIL = "demo@kanz.test"
 
 // ---- 36 Profile ----
 
-data class ProfileState(val user: UserDto? = null, val unread: Int = 0)
-class ProfileViewModel(private val session: SessionRepository, accounts: AccountRepository) : ViewModel() {
-    val state: StateFlow<ProfileState> = combine(session.state, accounts.home.snapshot) { s, h -> ProfileState(s.userOrNull, h?.value?.unread ?: 0) }.stateIn(viewModelScope, SharingStarted.Eagerly, ProfileState(session.state.value.userOrNull))
+data class ProfileState(val user: UserDto? = null, val unread: Int = 0, val busy: Boolean = false)
+sealed interface PhotoEffect { data object Saved : PhotoEffect; data object Removed : PhotoEffect; data class Failed(val problem: Problem) : PhotoEffect }
+class ProfileViewModel(private val session: SessionRepository, accounts: AccountRepository, private val photos: PhotoRepository) : ViewModel() {
+    private val busy = MutableStateFlow(false); private val done = Channel<PhotoEffect>(Channel.BUFFERED); val effects = done.receiveAsFlow()
+    val state: StateFlow<ProfileState> = combine(session.state, accounts.home.snapshot, busy) { s, h, b -> ProfileState(s.userOrNull, h?.value?.unread ?: 0, b) }.stateIn(viewModelScope, SharingStarted.Eagerly, ProfileState(session.state.value.userOrNull))
     fun refresh() { viewModelScope.launch { session.refreshUser() } }
+    fun savePhoto(jpeg: ByteArray) = photo(PhotoEffect.Saved) { photos.save(jpeg) }
+    fun removePhoto() = photo(PhotoEffect.Removed) { photos.remove() }
+    private fun photo(success: PhotoEffect, run: suspend () -> Outcome<Unit>) { if (busy.value) return; busy.value = true; viewModelScope.launch { val r = run(); busy.value = false; done.send(r.problemOrNull?.let { PhotoEffect.Failed(it) } ?: success) } }
     fun signOut() { viewModelScope.launch { session.signOut() } }
 }
 
@@ -62,9 +68,13 @@ class ProfileViewModel(private val session: SessionRepository, accounts: Account
 fun ProfileScreen(go: Navigator, onLanguage: (AppLanguage) -> Unit) {
     val vm = koinViewModel<ProfileViewModel>(); val state by vm.state.collectAsStateWithLifecycle(); val clipboard = LocalClipboardManager.current; val messages = LocalMessages.current; val copied = stringResource(Res.string.copied); val language = LocalLanguage.current; var leaving by remember { mutableStateOf(false) }
     StatusBarIcons(light = false); RefreshOnResume(vm::refresh); val u = state.user ?: return
+    var choosing by remember { mutableStateOf(false) }; var problem by remember { mutableStateOf<Problem?>(null) }; val bad = stringResource(Res.string.photo_bad); val saved = stringResource(Res.string.photo_saved); val removed = stringResource(Res.string.photo_removed)
+    val pick = rememberPhotoPicker { if (it == null) messages.show(bad) else vm.savePhoto(it) }
+    LaunchedEffect(Unit) { vm.effects.collect { e -> problem = (e as? PhotoEffect.Failed)?.problem; if (e == PhotoEffect.Saved) messages.show(saved) else if (e == PhotoEffect.Removed) messages.show(removed) } }
+    val failed = problemText(problem); LaunchedEffect(failed) { failed?.let { messages.show(it); problem = null } }
     Page(bottomSpace = BottomBarSpace + bottomInset()) {
         Column(Modifier.fillMaxWidth().padding(top = 16.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-            Avatar(u.name, Tone.Saffron, size = 92.dp, fontSize = 28); Text(u.name, Modifier.padding(top = 14.dp, bottom = 4.dp).semantics { heading() }, style = Kanz.type.title.copy(fontSize = 24.sp, lineHeight = 32.sp), textAlign = TextAlign.Center); Text(KanzMoney.ltr(if (u.isDemo) DEMO_EMAIL else u.email), color = KanzColors.Subtle, style = Kanz.type.label)
+            PhotoButton(u.name, state.busy) { if (u.photo == null) pick() else choosing = true }; Text(u.name, Modifier.padding(top = 14.dp, bottom = 4.dp).semantics { heading() }, style = Kanz.type.title.copy(fontSize = 24.sp, lineHeight = 32.sp), textAlign = TextAlign.Center); Text(KanzMoney.ltr(if (u.isDemo) DEMO_EMAIL else u.email), color = KanzColors.Subtle, style = Kanz.type.label)
             if (u.isDemo) Box(Modifier.padding(top = 10.dp).background(KanzColors.Saffron, RoundedCornerShape(14.dp)).padding(horizontal = 14.dp, vertical = 5.dp)) { Text(stringResource(Res.string.demo), color = KanzColors.Deep, style = Kanz.type.small.copy(fontWeight = FontWeight.Medium)) }
         }
         Row(Modifier.fillMaxWidth().padding(top = 20.dp).background(KanzColors.Palm, KanzShapes.Card).padding(start = 18.dp, end = 14.dp, top = 10.dp, bottom = 10.dp), Arrangement.spacedBy(12.dp), Alignment.CenterVertically) {
@@ -81,7 +91,20 @@ fun ProfileScreen(go: Navigator, onLanguage: (AppLanguage) -> Unit) {
         Group { ProfileRow(KanzIcon.Bell, Res.string.notifications, if (state.unread == 0) stringResource(Res.string.no_new) else pluralStringResource(Res.plurals.new_notices, state.unread, state.unread)) { go.to(Route.Notifications) }; ProfileRow(KanzIcon.Chat, Res.string.help, stringResource(Res.string.help_text)) { go.to(Route.Help) }; ProfileRow(KanzIcon.SignOut, Res.string.sign_out, null) { leaving = true } }
         CenterText(stringResource(Res.string.concept_line), Kanz.type.small, Modifier.padding(top = 18.dp))
     }
+    if (choosing) KanzSheet({ choosing = false }, stringResource(Res.string.photo_title), stringResource(Res.string.photo_text)) { Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        KanzButton(stringResource(Res.string.photo_change), { choosing = false; pick() }); KanzButton(stringResource(Res.string.photo_remove), { choosing = false; vm.removePhoto() }, look = ButtonLook.Mist)
+    } }
     if (leaving) ConfirmSheet(stringResource(Res.string.sign_out_title), stringResource(Res.string.sign_out_text), stringResource(Res.string.sign_out), { leaving = false; vm.signOut() }, { leaving = false })
+}
+/** The picture with a small plus: the way to add or change it. */
+@Composable
+private fun PhotoButton(name: String, busy: Boolean, onClick: () -> Unit) {
+    val label = stringResource(if (LocalMyPhoto.current == null) Res.string.photo_add else Res.string.photo_title)
+    val dim by animateFloatAsState(if (busy) 0.45f else 1f, tween(KanzMotion.Base))
+    Box(Modifier.press(enabled = !busy, onClick = onClick).semantics { contentDescription = label; role = Role.Button }) {
+        MyAvatar(name, Modifier.graphicsLayer { alpha = dim }, size = 92.dp, fontSize = 28)
+        Box(Modifier.align(Alignment.BottomEnd).offset(6.dp, 6.dp).size(34.dp).background(Color.White, RoundedCornerShape(13.dp)).padding(3.dp).background(KanzColors.Pomegranate, RoundedCornerShape(10.dp)), Alignment.Center) { KanzIcon(KanzIcon.Add, size = 16.dp, tint = Color.White) }
+    }
 }
 @Composable
 private fun Group(content: @Composable ColumnScope.() -> Unit) = Column(Modifier.fillMaxWidth().padding(top = 12.dp).background(KanzColors.Mist, KanzShapes.Card).padding(14.dp), Arrangement.spacedBy(12.dp), content = content)

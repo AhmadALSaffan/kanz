@@ -1,6 +1,7 @@
 package com.kanz.domain
 
 import com.kanz.core.*
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.StateFlow
 
 sealed interface SessionState {
@@ -66,4 +67,12 @@ interface SettingsRepository {
     val settings: StateFlow<AppSettings>
     suspend fun load()
     suspend fun change(edit: (AppSettings) -> AppSettings)
+}
+
+/** The profile picture of the signed-in person. */
+interface PhotoRepository {
+    /** A picture whose signature was checked, or null. */
+    val photo: Flow<ByteArray?>
+    suspend fun save(jpeg: ByteArray): Outcome<Unit>
+    suspend fun remove(): Outcome<Unit>
 }

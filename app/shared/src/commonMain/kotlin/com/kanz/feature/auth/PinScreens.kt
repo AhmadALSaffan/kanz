@@ -163,7 +163,11 @@ fun UnlockScreen(onForgot: () -> Unit) {
     BoxWithConstraints(Modifier.fillMaxSize().kanzHero().starPattern(560.dp, (-74).dp, (-60).dp, 0.11f)) {
         val height = maxHeight; val small = height < 760.dp
         Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).heightIn(min = height).topInset(if (small) 0.dp else 50.dp).padding(horizontal = 20.dp).padding(bottom = 24.dp + bottomInset()), horizontalAlignment = Alignment.CenterHorizontally) {
-            Box(Modifier.graphicsLayer { val s = 1f + grow.value * 22f; scaleX = s; scaleY = s }) { Avatar(state.name, Tone.Saffron, size = 84.dp, fontSize = 26) }
+            Box(Modifier.graphicsLayer { val s = 1f + grow.value * 22f; scaleX = s; scaleY = s }) {
+                MyAvatar(state.name, size = 84.dp, fontSize = 26)
+                // A picture turns into the plain arch while it grows.
+                if (LocalMyPhoto.current != null) Box(Modifier.size(84.dp).graphicsLayer { alpha = (grow.value * 5f).coerceAtMost(1f) }.background(KanzColors.Saffron, KanzShapes.arch(84.dp)))
+            }
             Text(greeting, Modifier.padding(top = 22.dp, bottom = 6.dp).graphicsLayer { alpha = 1f - grow.value }.semantics { heading() }, Color.White, style = Kanz.type.tabTitle, textAlign = TextAlign.Center)
             Text(stringResource(Res.string.pin_enter), Modifier.padding(bottom = if (small) 16.dp else 34.dp), Color.White, style = Kanz.type.body)
             PinEntry("", vm::check, vm::waitSeconds, Color.White, KanzColors.Saffron, 68.dp, header = false) { scope.launch { open() } }

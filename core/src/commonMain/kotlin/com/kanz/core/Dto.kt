@@ -13,7 +13,7 @@ import kotlinx.serialization.Serializable
 @Serializable data class Approval(val pin: String? = null, val biometricSecret: String? = null)
 
 // ---- Start and sign in ----
-@Serializable data class AuthConfig(val signUpOpen: Boolean, val demoAvailable: Boolean)
+@Serializable data class AuthConfig(val signUpOpen: Boolean, val demoAvailable: Boolean, val photoKey: String? = null)
 @Serializable data class DeviceInfo(val name: String, val platform: String)
 @Serializable data class SignUpRequest(val name: String, val email: String, val password: String, val language: String)
 @Serializable data class EmailRequest(val email: String)
@@ -34,7 +34,12 @@ import kotlinx.serialization.Serializable
     val id: String, val kanzId: String, val name: String, val email: String, val phone: String?, val language: String,
     val isDemo: Boolean, val hasPin: Boolean, val hasBiometric: Boolean, val pinChangedAt: Instant?,
     val mutedNotices: Set<NoticeGroup> = emptySet(),
+    /** The version of the profile picture, or null without one. */
+    val photo: String? = null,
 )
+/** A square JPEG in base64, with the server's signature over [PhotoRules.signed]. */
+@Serializable data class PhotoDto(val version: String, val image: String, val signature: String)
+@Serializable data class SavePhotoRequest(val image: String)
 @Serializable data class UpdateUserRequest(val name: String? = null, val phone: String? = null, val language: String? = null, val mutedNotices: Set<NoticeGroup>? = null)
 @Serializable data class DeleteUserRequest(val password: String)
 @Serializable data class PersonDto(val userId: String, val kanzId: String, val name: String)

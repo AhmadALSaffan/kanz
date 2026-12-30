@@ -81,3 +81,8 @@ class CameraPermission(val access: CameraAccess, val ask: () -> Unit)
 @Composable expect fun rememberCameraPermission(): CameraPermission
 @Composable expect fun QrCamera(torch: Boolean, onCode: (String) -> Unit, modifier: Modifier)
 expect fun androidx.compose.ui.graphics.ImageBitmap.toPng(): ByteArray
+
+/** Checks an ECDSA signature (P-256, SHA-256) with the system's own cryptography. [publicKey] is the plain point: 04, x, y. */
+fun interface SignatureCheck { fun genuine(publicKey: ByteArray, message: ByteArray, signature: ByteArray): Boolean }
+/** Opens the system's picture chooser, which needs no permission. Gives a square JPEG of 512 pixels, or null when the file cannot be read. Nothing happens after a cancel. */
+@Composable expect fun rememberPhotoPicker(onPhoto: (ByteArray?) -> Unit): () -> Unit

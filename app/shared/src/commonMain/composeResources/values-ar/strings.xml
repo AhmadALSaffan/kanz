@@ -775,6 +775,14 @@
     <string name="country_pt">البرتغال</string>
     <string name="country_gr">اليونان</string>
     <string name="country_fi">فنلندا</string>
+    <string name="photo_add">أضف صورة شخصية</string>
+    <string name="photo_change">اختر صورة أخرى</string>
+    <string name="photo_title">الصورة الشخصية</string>
+    <string name="photo_text">لا يراها أحد غيرك. نزيل منها الموقع وأي بيانات مخفية، ويوقّعها كنز رقميًا حتى لا يستبدلها أحد.</string>
+    <string name="photo_remove">إزالة الصورة</string>
+    <string name="photo_bad">تعذّر فتح هذه الصورة. جرّب صورة أخرى.</string>
+    <string name="photo_saved">حُفظت الصورة</string>
+    <string name="photo_removed">أُزيلت الصورة</string>
 
     <string-array name="months_short">
         <item>يناير</item>
