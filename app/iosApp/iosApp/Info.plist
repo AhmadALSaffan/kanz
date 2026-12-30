@@ -4,5 +4,23 @@
 <dict>
 	<key>CADisableMinimumFrameDurationOnPhone</key>
 	<true/>
+	<key>CFBundleDisplayName</key>
+	<string>Kanz</string>
+	<key>NSCameraUsageDescription</key>
+	<string>Kanz reads payment codes with the camera. Nothing is recorded or sent.</string>
+	<key>NSFaceIDUsageDescription</key>
+	<string>Use Face ID to open Kanz and approve payments.</string>
+	<key>NSAppTransportSecurity</key>
+	<dict>
+		<key>NSAllowsLocalNetworking</key>
+		<true/>
+	</dict>
+	<key>UIViewControllerBasedStatusBarAppearance</key>
+	<false/>
+	<key>UILaunchScreen</key>
+	<dict>
+		<key>UIColorName</key>
+		<string>Deep</string>
+	</dict>
 </dict>
 </plist>

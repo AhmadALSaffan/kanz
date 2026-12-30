@@ -298,7 +298,7 @@
 
     <!-- Abroad -->
     <string name="you_send">ترسل</string>
-    <string name="person_gets">يستلم %1$s</string>
+    <string name="person_gets">يصل إلى %1$s</string>
     <string name="recipient_gets">يستلم المستفيد</string>
     <string name="slide_amount">حرّك لتغيير المبلغ</string>
     <string name="exchange_rate">سعر الصرف</string>
