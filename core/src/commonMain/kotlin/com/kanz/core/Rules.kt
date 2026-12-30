@@ -36,6 +36,10 @@ object Rules {
         return whole * rateMicros / 1_000 + rest * rateMicros / 1_000_000
     }
 
+    private val wholeCurrencies = setOf("BIF", "CLP", "DJF", "GNF", "ISK", "JPY", "KMF", "KRW", "PYG", "RWF", "UGX", "VND", "VUV", "XAF", "XOF")
+    /** Digits shown after the point. Kanz never shows more than two. */
+    fun currencyDigits(currency: String) = if (currency in wholeCurrencies) 0 else 2
+
     /** A rate older than this blocks sending. The provider publishes once a day. */
     const val RATE_MAX_AGE_HOURS = 48
 

@@ -22,6 +22,8 @@ import com.kanz.domain.*
 import com.kanz.resources.*
 import kotlin.time.Instant
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.*
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.stringResource
@@ -36,12 +38,22 @@ data class Load<out T>(val value: T? = null, val at: Instant? = null, val proble
 class Loader<T>(private val feed: Feed<T>, private val scope: CoroutineScope) {
     private val problem = MutableStateFlow<Problem?>(null)
     val state: StateFlow<Load<T>> = combine(feed.snapshot, problem) { s, p -> Load(s?.value, s?.at, p) }.stateIn(scope, SharingStarted.WhileSubscribed(5_000), Load())
+    private var ticking: Job? = null
     fun refresh() { scope.launch { problem.value = feed.refresh() } }
+    /** For repeated refreshes: does nothing while the last one is still waiting, so a slow network gets no queue. */
+    fun tick() { if (ticking?.isActive != true) ticking = scope.launch { problem.value = feed.refresh() } }
 }
 
 /** Fresh data every time the screen comes to the front. */
 @Composable
 fun RefreshOnResume(refresh: () -> Unit) = LifecycleResumeEffect(Unit) { refresh(); onPauseOrDispose { } }
+
+/** For balances: new money shows up by itself. Stops as soon as the screen is left or the app goes to the background. */
+@Composable
+fun RefreshWhileVisible(everyMillis: Long = 5_000, refresh: () -> Unit) {
+    val scope = rememberCoroutineScope(); val latest by rememberUpdatedState(refresh)
+    LifecycleResumeEffect(Unit) { val job = scope.launch { while (true) { latest(); delay(everyMillis) } }; onPauseOrDispose { job.cancel() } }
+}
 
 /** Shows saved data at once, placeholders only after 150 ms, and a clear message when there is nothing to show. */
 @Composable

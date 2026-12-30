@@ -95,10 +95,11 @@ val LocalServerError = compositionLocalOf<String?> { null }
 
 /** Looks like a field, opens a picker. */
 @Composable
-fun PickerField(label: String, value: String?, placeholder: String, onClick: () -> Unit, modifier: Modifier = Modifier) = Column(modifier, Arrangement.spacedBy(8.dp)) {
+fun PickerField(label: String, value: String?, placeholder: String, onClick: () -> Unit, modifier: Modifier = Modifier, leading: (@Composable () -> Unit)? = null) = Column(modifier, Arrangement.spacedBy(8.dp)) {
     Text(label, color = KanzColors.Subtle, style = Kanz.type.caption)
-    Row(Modifier.fillMaxWidth().heightIn(min = 58.dp).press(onClick = onClick).background(KanzColors.Mist, KanzShapes.Field).padding(horizontal = 18.dp), Arrangement.SpaceBetween, Alignment.CenterVertically) {
-        Text(value ?: placeholder, color = if (value == null) KanzColors.Subtle else KanzColors.Ink, style = Kanz.type.body.copy(fontSize = 17.sp, fontWeight = if (value == null) FontWeight.Normal else FontWeight.Medium))
+    Row(Modifier.fillMaxWidth().heightIn(min = 58.dp).press(onClick = onClick).background(KanzColors.Mist, KanzShapes.Field).padding(horizontal = 18.dp), Arrangement.spacedBy(12.dp), Alignment.CenterVertically) {
+        leading?.invoke()
+        Text(value ?: placeholder, Modifier.weight(1f), color = if (value == null) KanzColors.Subtle else KanzColors.Ink, style = Kanz.type.body.copy(fontSize = 17.sp, fontWeight = if (value == null) FontWeight.Normal else FontWeight.Medium))
         RowChevron()
     }
 }

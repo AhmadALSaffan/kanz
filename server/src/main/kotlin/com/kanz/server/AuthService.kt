@@ -142,15 +142,19 @@ class AuthService(
     suspend fun login(request: LoginRequest, client: String): SignedIn? {
         val email = request.email.trim().lowercase()
         limiter.check("login", client, 30, Duration.ofMinutes(10))
-        limiter.checkDelay("login:$email")
+        // The delay follows the one who guesses, so a stranger cannot lock somebody out by using their email.
+        // The wide cap stops guessing from many places at once.
+        limiter.check("login-email", email, 100, Duration.ofHours(1))
+        val who = "login:$client:$email"
+        limiter.checkDelay(who)
         val user = db.tx { Users.selectAll().where { (Users.email eq email) and Users.deletedAt.isNull() }.singleOrNull() }
         val ok = Hasher.verify(request.password.take(Rules.PASSWORD_MAX), user?.get(Users.passwordHash) ?: Hasher.decoy) && user != null
         if (!ok) {
-            limiter.failed("login:$email")
+            limiter.failed(who)
             db.tx { audit(user?.get(Users.id), "SIGN_IN_FAILED", client) }
             refuse(ErrorCode.BAD_CREDENTIALS)
         }
-        limiter.succeeded("login:$email")
+        limiter.succeeded(who)
         user!!
         if (user[Users.isDemoTemplate]) return null
         if (!user[Users.emailVerified]) refuse(ErrorCode.EMAIL_NOT_VERIFIED)

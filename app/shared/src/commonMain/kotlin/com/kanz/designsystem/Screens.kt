@@ -82,11 +82,11 @@ fun BottomBar(selected: Tab, onSelect: (Tab) -> Unit, modifier: Modifier = Modif
 
 /** Bottom sheet in the Kanz look. */
 @Composable
-fun KanzSheet(onDismiss: () -> Unit, title: String? = null, text: String? = null, content: @Composable ColumnScope.() -> Unit) = ModalBottomSheet(
+fun KanzSheet(onDismiss: () -> Unit, title: String? = null, text: String? = null, scrolls: Boolean = true, content: @Composable ColumnScope.() -> Unit) = ModalBottomSheet(
     onDismiss, sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true), shape = RoundedCornerShape(topStart = 36.dp, topEnd = 36.dp), containerColor = Color.White, contentColor = KanzColors.Ink, tonalElevation = 0.dp, scrimColor = KanzColors.Deep.copy(alpha = 0.55f),
     dragHandle = { Box(Modifier.padding(top = 12.dp, bottom = 8.dp).size(40.dp, 5.dp).background(KanzColors.TrackNeutral, RoundedCornerShape(3.dp))) },
 ) {
-    Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(horizontal = 20.dp).padding(top = 12.dp, bottom = 24.dp)) {
+    Column(Modifier.fillMaxWidth().then(if (scrolls) Modifier.verticalScroll(rememberScrollState()) else Modifier).padding(horizontal = 20.dp).padding(top = 12.dp, bottom = 24.dp)) {
         title?.let { Text(it, Modifier.semantics { heading() }, style = Kanz.type.title.copy(fontSize = 22.sp, lineHeight = 30.sp)) }
         text?.let { Text(it, Modifier.padding(top = 6.dp), color = KanzColors.Subtle, style = Kanz.type.body) }
         if (title != null) Spacer(Modifier.height(20.dp))

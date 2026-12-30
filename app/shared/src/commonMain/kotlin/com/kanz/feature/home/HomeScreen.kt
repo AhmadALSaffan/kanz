@@ -39,7 +39,7 @@ import org.koin.compose.viewmodel.koinViewModel
 @Composable
 fun HomeScreen(go: Navigator, onToggleAmounts: () -> Unit, onTab: (Tab) -> Unit) {
     val vm = koinViewModel<HomeViewModel>(); val state by vm.state.collectAsStateWithLifecycle()
-    RefreshOnResume { vm.onEvent(HomeEvent.Refresh) }
+    RefreshWhileVisible { vm.onEvent(HomeEvent.Tick) }
     StatusBarIcons(light = true)
     val home = state.load.value; val scroll = rememberScrollState(); val density = LocalDensity.current; val reduce = LocalReduceMotion.current
     val bar = WindowInsets.safeDrawing.asPaddingValues().calculateTopPadding() + 64.dp; val barPx = with(density) { bar.roundToPx() }

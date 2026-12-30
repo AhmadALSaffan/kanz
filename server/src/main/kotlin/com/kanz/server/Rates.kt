@@ -13,14 +13,20 @@ import org.jetbrains.exposed.v1.core.*
 import org.jetbrains.exposed.v1.jdbc.*
 import org.slf4j.LoggerFactory
 
-/** Countries offered for sending abroad, with their currency. */
+/** Every country whose currency has a published rate. Only North Korea is missing: nobody publishes one for its won. */
 object Corridors {
-    val currencyOf: Map<String, String> = mapOf(
-        "EG" to "EGP", "IN" to "INR", "PK" to "PKR", "BD" to "BDT", "PH" to "PHP", "ID" to "IDR", "LK" to "LKR", "NP" to "NPR",
-        "JO" to "JOD", "AE" to "AED", "KW" to "KWD", "BH" to "BHD", "QA" to "QAR", "OM" to "OMR", "MA" to "MAD", "TN" to "TND", "TR" to "TRY",
-        "GB" to "GBP", "US" to "USD", "CA" to "CAD", "AU" to "AUD", "CH" to "CHF", "SE" to "SEK", "JP" to "JPY", "CN" to "CNY", "MY" to "MYR", "SG" to "SGD", "KR" to "KRW", "ZA" to "ZAR", "KE" to "KES",
-        "DE" to "EUR", "FR" to "EUR", "ES" to "EUR", "IT" to "EUR", "NL" to "EUR", "IE" to "EUR", "AT" to "EUR", "BE" to "EUR", "PT" to "EUR", "GR" to "EUR", "FI" to "EUR",
-    )
+    val currencyOf: Map<String, String> = """
+        AED=AE AFN=AF ALL=AL AMD=AM AOA=AO ARS=AR AUD=AU,KI,NR,TV AZN=AZ BAM=BA BBD=BB BDT=BD BHD=BH BIF=BI BND=BN BOB=BO BRL=BR BSD=BS BTN=BT BWP=BW BYN=BY
+        BZD=BZ CAD=CA CDF=CD CHF=CH,LI CLP=CL CNY=CN COP=CO CRC=CR CUP=CU CVE=CV CZK=CZ DJF=DJ DKK=DK DOP=DO DZD=DZ EGP=EG ERN=ER ETB=ET
+        EUR=AD,AT,BE,BG,CY,DE,EE,ES,FI,FR,GR,HR,IE,IT,LT,LU,LV,MC,ME,MT,NL,PT,SI,SK,SM,VA,XK FJD=FJ GBP=GB GEL=GE GHS=GH GMD=GM GNF=GN GTQ=GT GYD=GY HKD=HK
+        HNL=HN HTG=HT HUF=HU IDR=ID ILS=IL,PS INR=IN IQD=IQ IRR=IR ISK=IS JMD=JM JOD=JO JPY=JP KES=KE KGS=KG KHR=KH KMF=KM KRW=KR KWD=KW KZT=KZ LAK=LA LBP=LB
+        LKR=LK LRD=LR LSL=LS LYD=LY MAD=MA MDL=MD MGA=MG MKD=MK MMK=MM MNT=MN MOP=MO MRU=MR MUR=MU MVR=MV MWK=MW MXN=MX MYR=MY MZN=MZ NAD=NA NGN=NG NIO=NI
+        NOK=NO NPR=NP NZD=NZ OMR=OM PAB=PA PEN=PE PGK=PG PHP=PH PKR=PK PLN=PL PYG=PY QAR=QA RON=RO RSD=RS RUB=RU RWF=RW SBD=SB SCR=SC SDG=SD SEK=SE SGD=SG
+        SLE=SL SOS=SO SRD=SR SSP=SS STN=ST SYP=SY SZL=SZ THB=TH TJS=TJ TMT=TM TND=TN TOP=TO TRY=TR TTD=TT TWD=TW TZS=TZ UAH=UA UGX=UG
+        USD=EC,FM,MH,PW,SV,TL,US UYU=UY UZS=UZ VES=VE VND=VN VUV=VU WST=WS XAF=CF,CG,CM,GA,GQ,TD XCD=AG,DM,GD,KN,LC,VC XOF=BF,BJ,CI,GW,ML,NE,SN,TG YER=YE
+        ZAR=ZA ZMW=ZM ZWG=ZW
+    """.trim().split(Regex("\\s+")).flatMap { line -> val (currency, countries) = line.split("="); countries.split(",").map { it to currency } }.toMap()
+    val currencies = currencyOf.values.toSet()
 }
 
 fun interface RateSource {
@@ -46,7 +52,7 @@ class RateService(private val db: Db, private val ledger: Ledger, private val so
     suspend fun refresh() {
         val (at, rates) = try { source?.fetch() ?: return } catch (e: Exception) { log.warn("Rates not updated: {}", e.javaClass.simpleName); return }
         db.tx {
-            rates.filterKeys { it in Corridors.currencyOf.values }.forEach { (code, micros) ->
+            rates.filterKeys { it in Corridors.currencies }.forEach { (code, micros) ->
                 FxRates.upsert(FxRates.currency) { it[currency] = code; it[rateMicros] = micros; it[rateAt] = at.db() }
             }
         }
@@ -59,8 +65,9 @@ class RateService(private val db: Db, private val ledger: Ledger, private val so
     }
     suspend fun all(): RatesDto = db.tx {
         val rows = FxRates.selectAll().associate { it[FxRates.currency] to (it[FxRates.rateMicros] to it[FxRates.rateAt].toInstant()) }
-        val rates = Corridors.currencyOf.mapNotNull { (country, currency) -> rows[currency]?.let { RateDto(currency, country, it.first, java.util.Currency.getInstance(currency).defaultFractionDigits.coerceIn(0, 2)) } }
-        val at = rows.values.minOfOrNull { it.second }
+        // A currency the provider stopped publishing is left out and does not block the others.
+        val at = rows.values.maxOfOrNull { it.second }
+        val rates = Corridors.currencyOf.filterValues { rows[it]?.second == at }.mapNotNull { (country, currency) -> rows[currency]?.let { RateDto(currency, country, it.first, Rules.currencyDigits(currency)) } }
         RatesDto(rates, at?.db()?.api(), at != null && fresh(at))
     }
     suspend fun recipients(caller: Caller): List<AbroadRecipientDto> = db.tx {

@@ -99,7 +99,7 @@ fun firstName(name: String) = name.trim().substringBefore(' ')
 fun foreignAmount(hundredths: Long, currency: String) = KanzMoney.ltr(foreignNumber(hundredths, currency) + KanzMoney.NBSP + currency)
 fun foreignNumber(hundredths: Long, currency: String): String {
     val whole = (hundredths / 100).toString().reversed().chunked(3).joinToString(",").reversed()
-    return if (currency == "JPY" || currency == "KRW") whole else "$whole.${(hundredths % 100).toString().padStart(2, '0')}"
+    return if (Rules.currencyDigits(currency) == 0) whole else "$whole.${(hundredths % 100).toString().padStart(2, '0')}"
 }
 
 @Composable

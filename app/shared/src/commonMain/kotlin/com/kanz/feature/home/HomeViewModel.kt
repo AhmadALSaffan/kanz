@@ -9,7 +9,7 @@ import com.kanz.feature.common.Loader
 import kotlinx.coroutines.flow.*
 
 data class HomeState(val load: Load<HomeDto> = Load(), val user: UserDto? = null, val last4: String? = null) { val goals get() = load.value?.goals?.let(::goalsForHome).orEmpty() }
-sealed interface HomeEvent { data object Refresh : HomeEvent; data class BalanceShown(val amount: Money) : HomeEvent; data object IntroDone : HomeEvent }
+sealed interface HomeEvent { data object Refresh : HomeEvent; data object Tick : HomeEvent; data class BalanceShown(val amount: Money) : HomeEvent; data object IntroDone : HomeEvent }
 
 class HomeViewModel(accounts: AccountRepository, session: SessionRepository) : ViewModel() {
     private val home = Loader(accounts.home, viewModelScope)
@@ -17,5 +17,5 @@ class HomeViewModel(accounts: AccountRepository, session: SessionRepository) : V
     /** What the person saw last. Coming back from a payment, the balance rolls from here. */
     var seen: Money? = null; private set
     var introDone = false; private set
-    fun onEvent(event: HomeEvent) { when (event) { HomeEvent.Refresh -> home.refresh(); is HomeEvent.BalanceShown -> seen = event.amount; HomeEvent.IntroDone -> introDone = true } }
+    fun onEvent(event: HomeEvent) { when (event) { HomeEvent.Refresh -> home.refresh(); HomeEvent.Tick -> home.tick(); is HomeEvent.BalanceShown -> seen = event.amount; HomeEvent.IntroDone -> introDone = true } }
 }

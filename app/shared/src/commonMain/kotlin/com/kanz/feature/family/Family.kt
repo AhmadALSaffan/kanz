@@ -38,13 +38,13 @@ import org.koin.compose.viewmodel.koinViewModel
 data class FamilyState(val load: Load<FamilyDto> = Load(), val userId: String? = null, val busy: Boolean = false, val problem: Problem? = null) {
     val summary get() = load.value?.summary; val isOwner get() = summary?.myRole == FamilyRole.OWNER; val canSpend get() = summary != null && summary?.myRole != FamilyRole.VIEW
 }
-sealed interface FamilyEvent { data object Refresh : FamilyEvent; data class Create(val name: String) : FamilyEvent; data class Add(val kanzId: String, val role: FamilyRole) : FamilyEvent; data class SetRole(val member: PersonDto, val role: FamilyRole) : FamilyEvent; data class Remove(val userId: String) : FamilyEvent }
+sealed interface FamilyEvent { data object Refresh : FamilyEvent; data object Tick : FamilyEvent; data class Create(val name: String) : FamilyEvent; data class Add(val kanzId: String, val role: FamilyRole) : FamilyEvent; data class SetRole(val member: PersonDto, val role: FamilyRole) : FamilyEvent; data class Remove(val userId: String) : FamilyEvent }
 sealed interface FamilyEffect { data object Added : FamilyEffect; data object Left : FamilyEffect }
 class FamilyViewModel(private val accounts: AccountRepository, session: SessionRepository) : ViewModel() {
     private val family = Loader(accounts.family, viewModelScope); private val form = MutableStateFlow(FamilyState()); private val _effects = Channel<FamilyEffect>(Channel.BUFFERED); val effects = _effects.receiveAsFlow()
     val state: StateFlow<FamilyState> = combine(form, family.state, session.state) { f, l, s -> f.copy(load = l, userId = s.userOrNull?.id) }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), FamilyState())
     fun onEvent(event: FamilyEvent) { when (event) {
-        FamilyEvent.Refresh -> family.refresh()
+        FamilyEvent.Refresh -> family.refresh(); FamilyEvent.Tick -> family.tick()
         is FamilyEvent.Create -> work { accounts.createFamily(event.name.trim()) }
         is FamilyEvent.Add -> work { accounts.addMember(event.kanzId, event.role).also { it.onOk { _effects.send(FamilyEffect.Added) } } }
         is FamilyEvent.SetRole -> work { accounts.setRole(event.member, event.role) }
@@ -55,7 +55,7 @@ class FamilyViewModel(private val accounts: AccountRepository, session: SessionR
 
 @Composable
 fun FamilyScreen(go: Navigator) {
-    val vm = koinViewModel<FamilyViewModel>(); val state by vm.state.collectAsStateWithLifecycle(); val on = vm::onEvent; StatusBarIcons(light = true); RefreshOnResume { on(FamilyEvent.Refresh) }
+    val vm = koinViewModel<FamilyViewModel>(); val state by vm.state.collectAsStateWithLifecycle(); val on = vm::onEvent; StatusBarIcons(light = true); RefreshWhileVisible { on(FamilyEvent.Tick) }
     val s = state.summary
     Column(Modifier.fillMaxSize().background(Color.White).verticalScroll(rememberScrollState())) {
         Column(Modifier.fillMaxWidth().becomes("family").clip(KanzShapes.HeroBottom).kanzPalm().starPattern(412.dp, 0.dp, (-40).dp, 0.09f).topInset().padding(horizontal = 20.dp).padding(bottom = 24.dp), horizontalAlignment = Alignment.CenterHorizontally) {

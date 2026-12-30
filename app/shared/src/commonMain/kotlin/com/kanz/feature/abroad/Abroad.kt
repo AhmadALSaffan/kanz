@@ -11,6 +11,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.ViewModel
@@ -71,7 +72,7 @@ fun AbroadScreen(go: Navigator) {
         LoadContent(state.rates, { on(AbroadEvent.Refresh) }, Modifier.padding(top = 26.dp)) { rates -> Column {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 AmountPanel(stringResource(Res.string.you_send), KanzMoney.short(state.amount), KanzMoney.RIYAL, KanzColors.Mist, KanzColors.Ink, KanzColors.Subtle, Color.White.copy(alpha = 0.9f), Modifier.press { typing = true })
-                AmountPanel(recipient?.let { stringResource(Res.string.person_gets, firstName(it.name)) } ?: stringResource(Res.string.recipient_gets), if (rate != null) foreignNumber(Rules.convert(state.amount, rate.rateMicros), rate.currency) else "–", rate?.currency ?: "–", KanzColors.Palm, Color.White, KanzColors.Mint, Color.White.copy(alpha = 0.14f))
+                AmountPanel(recipient?.let { stringResource(Res.string.person_gets, firstName(it.name)) } ?: stringResource(Res.string.recipient_gets), if (rate != null) foreignNumber(Rules.convert(state.amount, rate.rateMicros), rate.currency) else "–", rate?.currency ?: "–", KanzColors.Palm, Color.White, KanzColors.Mint, Color.White.copy(alpha = 0.14f), flag = recipient?.country)
             }
             Text(stringResource(Res.string.slide_amount), Modifier.padding(top = 24.dp), KanzColors.Subtle, style = Kanz.type.caption)
             KanzSlider(state.amount.halalas.coerceIn(10_000, 500_000), 10_000L..500_000L, 5_000, { on(AbroadEvent.Amount(Money(it))) }, stringResource(Res.string.slide_amount), KanzMoney.format(state.amount))
@@ -93,11 +94,13 @@ fun AbroadScreen(go: Navigator) {
     } }
 }
 @Composable
-private fun AbroadPerson(r: AbroadRecipientDto, onClick: (() -> Unit)?) = ListRow(r.name, stringResource(Res.string.bank_in, countryName(r.country)) + " " + KanzMoney.ltr("•• ${r.last4}"), onClick = onClick, leading = { Avatar(r.name, Tone.Ember) })
+private fun AbroadPerson(r: AbroadRecipientDto, onClick: (() -> Unit)?) = ListRow(r.name, stringResource(Res.string.bank_in, countryName(r.country)) + " " + KanzMoney.ltr("•• ${r.last4}"), onClick = onClick, leading = { AbroadAvatar(r) })
 @Composable
-private fun AmountPanel(label: String, amount: String, unit: String, back: Color, front: Color, soft: Color, chip: Color, modifier: Modifier = Modifier) = Row(modifier.fillMaxWidth().background(back, KanzShapes.Card).padding(20.dp), Arrangement.SpaceBetween, Alignment.CenterVertically) {
+private fun AbroadAvatar(r: AbroadRecipientDto, size: Dp = 44.dp, fontSize: Int = 14) = Box { Avatar(r.name, Tone.Ember, size = size, fontSize = fontSize); Flag(r.country, Modifier.align(Alignment.BottomEnd).offset(4.dp, 2.dp).background(Color.White, RoundedCornerShape(6.dp)).padding(2.dp), size * 0.46f) }
+@Composable
+private fun AmountPanel(label: String, amount: String, unit: String, back: Color, front: Color, soft: Color, chip: Color, modifier: Modifier = Modifier, flag: String? = null) = Row(modifier.fillMaxWidth().background(back, KanzShapes.Card).padding(20.dp), Arrangement.SpaceBetween, Alignment.CenterVertically) {
     Column(Modifier.weight(1f), Arrangement.spacedBy(2.dp)) { Text(label, color = soft, style = Kanz.type.caption, maxLines = 1); Text(KanzMoney.ltr(amount), color = front, style = Kanz.type.amountMedium.copy(lineHeight = 44.sp, fontSize = if (amount.length > 12) 26.sp else 34.sp), maxLines = 1) }
-    Box(Modifier.height(44.dp).background(chip, RoundedCornerShape(22.dp)).padding(horizontal = 16.dp), Alignment.Center) { Text(unit, color = front, style = Kanz.type.bodyStrong) }
+    Row(Modifier.height(44.dp).background(chip, RoundedCornerShape(22.dp)).padding(horizontal = 16.dp), Arrangement.spacedBy(8.dp), Alignment.CenterVertically) { flag?.let { Flag(it, width = 26.dp) }; Text(unit, color = front, style = Kanz.type.bodyStrong) }
 }
 
 // ---- New recipient abroad (not in the handoff) ----
@@ -121,10 +124,10 @@ fun NewAbroadScreen(go: Navigator) {
         FormTitle(stringResource(Res.string.abroad_new_title), stringResource(Res.string.abroad_new_text))
         Column(verticalArrangement = Arrangement.spacedBy(20.dp)) {
             KanzField(stringResource(Res.string.full_name), state.name, { vm.onEvent(NewAbroadEvent.Name(it)) }, error = stringResource(Res.string.error_name).takeIf { !Rules.isName(state.name) }, capitalization = KeyboardCapitalization.Words, max = Rules.NAME_MAX, ime = ImeAction.Done)
-            PickerField(stringResource(Res.string.country), state.country?.let { countryName(it) }, stringResource(Res.string.choose_country), { choosing = true })
+            PickerField(stringResource(Res.string.country), state.country?.let { countryName(it) }, stringResource(Res.string.choose_country), { choosing = true }, leading = state.country?.let { { Flag(it, width = 34.dp) } })
         }
     }
-    if (choosing) KanzSheet({ choosing = false }, stringResource(Res.string.choose_country)) { Rows { state.countries.forEach { c -> ListRow(countryName(c.country), c.currency, onClick = { vm.onEvent(NewAbroadEvent.Country(c.country)); choosing = false }, leading = { ArchTile(KanzIcon.Globe, Tone.Mist) }) { if (c.country == state.country) KanzIcon(KanzIcon.Check, tint = KanzColors.Pomegranate) } } } }
+    if (choosing) CountrySheet(state.countries, state.country, { choosing = false }) { vm.onEvent(NewAbroadEvent.Country(it)); choosing = false }
 }
 
 // ---- Review ----
@@ -154,7 +157,7 @@ fun AbroadReviewScreen(route: Route.AbroadReview, go: Navigator) {
     Page(top = { TopBar(stringResource(Res.string.review_title), go::back) }, bottom = { ErrorPanel(problemText(state.problem, payment = true)); ApproveButton({ vm.onEvent(AbroadReviewEvent.Confirm(it)) }, enabled = state.from != null && state.recipient != null, busy = state.busy, offline = state.offline) }) {
         val r = state.recipient ?: return@Page
         Column(Modifier.fillMaxWidth().padding(top = 30.dp).background(KanzColors.Mist, KanzShapes.NavBar).padding(horizontal = 20.dp, vertical = 28.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-            Avatar(r.name, Tone.Ember, size = 62.dp, fontSize = 19)
+            AbroadAvatar(r, 62.dp, 19)
             Text(stringResource(Res.string.sending_to, firstName(r.name)), Modifier.padding(top = 20.dp), KanzColors.Subtle, style = Kanz.type.label)
             Text(KanzMoney.format(amount), style = Kanz.type.amountLarge.copy(fontSize = 40.sp, lineHeight = 56.sp), maxLines = 1)
             Text(foreignAmount(Rules.convert(amount, state.rate), r.currency), color = KanzColors.IncomeGreen, style = Kanz.type.section)

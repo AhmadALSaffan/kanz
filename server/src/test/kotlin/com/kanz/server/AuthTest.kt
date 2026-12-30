@@ -1,5 +1,6 @@
 package com.kanz.server
 
+import io.ktor.client.request.*
 import com.kanz.core.*
 import io.ktor.client.call.body
 import io.ktor.http.*
@@ -94,6 +95,14 @@ class AuthTest {
         post("/auth/login", LoginRequest(p.email, PASSWORD, phone)).refused(ErrorCode.RATE_LIMITED)
         skip(Duration.ofSeconds(5))
         post("/auth/login", LoginRequest(p.email, PASSWORD, phone)).ok<SignedIn>()
+    }
+
+    @Test fun aStrangerCannotLockSomebodyOut() = kanzTest(config = Postgres.config().copy(trustedProxies = setOf("localhost", "127.0.0.1", "unknown"))) {
+        val p = person()
+        suspend fun login(from: String, password: String) = http.post("/v1/auth/login") { header("X-Forwarded-For", from); contentType(ContentType.Application.Json); setBody(LoginRequest(p.email, password, phone)) }
+        repeat(3) { login("203.0.113.5", "wrong password 1").refused(ErrorCode.BAD_CREDENTIALS) }
+        login("203.0.113.5", PASSWORD).refused(ErrorCode.RATE_LIMITED)
+        login("198.51.100.7", PASSWORD).ok<SignedIn>()
     }
 
     @Test fun wrongPinsAreCountedOnTheServer() = kanzTest {
