@@ -39,7 +39,7 @@ import kotlin.math.roundToInt
 import org.jetbrains.compose.resources.stringResource
 
 /** Label above a 58 dp box. [error] shows after the field loses focus. */
-/** Shows 500000142 as 50 000 0142; the value itself stays plain digits. */
+/** Groups nine digits as 2, 3 and 4; the value itself stays plain digits. */
 private val MobileGroups = VisualTransformation { text ->
     val shown = text.text.take(2) + (if (text.length > 2) " " else "") + text.text.drop(2).take(3) + (if (text.length > 5) " " else "") + text.text.drop(5)
     TransformedText(AnnotatedString(shown), object : OffsetMapping {

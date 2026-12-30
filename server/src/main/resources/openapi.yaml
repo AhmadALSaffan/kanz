@@ -1,0 +1,1379 @@
+openapi: 3.1.0
+info:
+  title: Kanz API
+  version: "1"
+  description: |
+    The server of Kanz, a concept banking app for a portfolio. Not a real bank, and all money is simulated.
+
+    Amounts are whole halalas (100 = 1 riyal). Money that leaves an account is negative.
+    Requests that move money carry an `idempotencyKey`. Sending the same request again with the same key returns the first result.
+    Errors always look like `ApiError`. Use its `code`, not its message.
+servers:
+  - url: /v1
+security:
+  - token: []
+paths:
+  /auth/config:
+    get:
+      tags: [auth]
+      summary: What the start screen may offer
+      security: []
+      responses:
+        "200": { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/AuthConfig' } } } }
+        default: { $ref: '#/components/responses/Error' }
+  /auth/sign-up:
+    post:
+      tags: [auth]
+      summary: Create an account. Same answer when the email already exists
+      security: []
+      requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/SignUpRequest' } } } }
+      responses:
+        "200": { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/CodeSent' } } } }
+        default: { $ref: '#/components/responses/Error' }
+  /auth/resend-code:
+    post:
+      tags: [auth]
+      summary: Send another email code
+      security: []
+      requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/EmailRequest' } } } }
+      responses:
+        "200": { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/CodeSent' } } } }
+        default: { $ref: '#/components/responses/Error' }
+  /auth/verify-email:
+    post:
+      tags: [auth]
+      summary: Confirm the email and sign in
+      security: []
+      requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/VerifyEmailRequest' } } } }
+      responses:
+        "200": { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/SignedIn' } } } }
+        default: { $ref: '#/components/responses/Error' }
+  /auth/login:
+    post:
+      tags: [auth]
+      summary: Sign in
+      security: []
+      requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/LoginRequest' } } } }
+      responses:
+        "200": { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/SignedIn' } } } }
+        default: { $ref: '#/components/responses/Error' }
+  /auth/demo:
+    post:
+      tags: [auth]
+      summary: A private copy of the demo account
+      security: []
+      requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/DemoRequest' } } } }
+      responses:
+        "200": { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/SignedIn' } } } }
+        default: { $ref: '#/components/responses/Error' }
+  /auth/refresh:
+    post:
+      tags: [auth]
+      summary: New tokens. A refresh token works once
+      security: []
+      requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/RefreshRequest' } } } }
+      responses:
+        "200": { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/Tokens' } } } }
+        default: { $ref: '#/components/responses/Error' }
+  /auth/forgot-password:
+    post:
+      tags: [auth]
+      summary: Send a code to choose a new password
+      security: []
+      requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/EmailRequest' } } } }
+      responses:
+        "200": { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/CodeSent' } } } }
+        default: { $ref: '#/components/responses/Error' }
+  /auth/reset-password:
+    post:
+      tags: [auth]
+      summary: Choose a new password. Signs out every phone
+      security: []
+      requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/ResetPasswordRequest' } } } }
+      responses:
+        "204": { description: Done }
+        default: { $ref: '#/components/responses/Error' }
+  /me:
+    get:
+      tags: [me]
+      summary: The signed-in user
+      responses:
+        "200": { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/UserDto' } } } }
+        default: { $ref: '#/components/responses/Error' }
+    patch:
+      tags: [me]
+      summary: Change name, phone, language or alerts
+      requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/UpdateUserRequest' } } } }
+      responses:
+        "200": { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/UserDto' } } } }
+        default: { $ref: '#/components/responses/Error' }
+  /me/delete:
+    post:
+      tags: [me]
+      summary: Delete the account and its data
+      requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/DeleteUserRequest' } } } }
+      responses:
+        "204": { description: Done }
+        default: { $ref: '#/components/responses/Error' }
+  /me/password:
+    post:
+      tags: [me]
+      summary: Change the password. Signs out every phone
+      requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/ChangePasswordRequest' } } } }
+      responses:
+        "204": { description: Done }
+        default: { $ref: '#/components/responses/Error' }
+  /me/pin:
+    post:
+      tags: [me]
+      summary: Set or change the PIN
+      requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/SetPinRequest' } } } }
+      responses:
+        "204": { description: Done }
+        default: { $ref: '#/components/responses/Error' }
+  /me/approve:
+    post:
+      tags: [me]
+      summary: Check the PIN or biometric secret
+      requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/ApprovalRequest' } } } }
+      responses:
+        "204": { description: Done }
+        default: { $ref: '#/components/responses/Error' }
+  /me/biometric:
+    post:
+      tags: [me]
+      summary: Get a secret to lock behind the fingerprint or face
+      requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/ApprovalRequest' } } } }
+      responses:
+        "200": { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/BiometricSecret' } } } }
+        default: { $ref: '#/components/responses/Error' }
+    delete:
+      tags: [me]
+      summary: Forget the biometric secret
+      responses:
+        "204": { description: Done }
+        default: { $ref: '#/components/responses/Error' }
+  /me/sessions:
+    get:
+      tags: [me]
+      summary: Phones that are signed in
+      responses:
+        "200": { description: OK, content: { application/json: { schema: { type: array, items: { $ref: '#/components/schemas/SessionDto' } } } } }
+        default: { $ref: '#/components/responses/Error' }
+  /me/sessions/{id}:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: string } }
+    delete:
+      tags: [me]
+      summary: Sign out one phone
+      responses:
+        "204": { description: Done }
+        default: { $ref: '#/components/responses/Error' }
+  /me/sign-out:
+    post:
+      tags: [me]
+      summary: Sign out
+      responses:
+        "204": { description: Done }
+        default: { $ref: '#/components/responses/Error' }
+  /me/sign-out-all:
+    post:
+      tags: [me]
+      summary: Sign out everywhere
+      responses:
+        "204": { description: Done }
+        default: { $ref: '#/components/responses/Error' }
+  /home:
+    get:
+      tags: [money]
+      summary: Everything on the home screen
+      responses:
+        "200": { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/HomeDto' } } } }
+        default: { $ref: '#/components/responses/Error' }
+  /add-money:
+    post:
+      tags: [money]
+      summary: Add simulated money
+      requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/AddMoneyRequest' } } } }
+      responses:
+        "200": { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/PaymentResult' } } } }
+        default: { $ref: '#/components/responses/Error' }
+  /transactions:
+    get:
+      tags: [money]
+      summary: Activity, newest first
+      parameters:
+        - { name: account, in: query, schema: { type: string } }
+        - { name: card, in: query, schema: { type: string } }
+        - { name: category, in: query, schema: { type: string } }
+        - { name: direction, in: query, schema: { type: string } }
+        - { name: q, in: query, schema: { type: string } }
+        - { name: month, in: query, schema: { type: string } }
+        - { name: cursor, in: query, schema: { type: string } }
+        - { name: limit, in: query, schema: { type: integer } }
+      responses:
+        "200": { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/TransactionPage' } } } }
+        default: { $ref: '#/components/responses/Error' }
+  /transactions/export:
+    get:
+      tags: [money]
+      summary: Activity as a CSV file
+      parameters:
+        - { name: account, in: query, schema: { type: string } }
+        - { name: card, in: query, schema: { type: string } }
+        - { name: category, in: query, schema: { type: string } }
+        - { name: direction, in: query, schema: { type: string } }
+        - { name: q, in: query, schema: { type: string } }
+        - { name: month, in: query, schema: { type: string } }
+      responses:
+        "200": { description: OK, content: { text/csv: { schema: { type: string } } } }
+        default: { $ref: '#/components/responses/Error' }
+  /transactions/{id}:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: string } }
+    get:
+      tags: [money]
+      summary: One transaction
+      responses:
+        "200": { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/TransactionDto' } } } }
+        default: { $ref: '#/components/responses/Error' }
+  /contacts:
+    get:
+      tags: [people]
+      summary: Saved recipients
+      responses:
+        "200": { description: OK, content: { application/json: { schema: { type: array, items: { $ref: '#/components/schemas/ContactDto' } } } } }
+        default: { $ref: '#/components/responses/Error' }
+    post:
+      tags: [people]
+      summary: Save a recipient
+      requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/AddContactRequest' } } } }
+      responses:
+        "200": { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/ContactDto' } } } }
+        default: { $ref: '#/components/responses/Error' }
+  /contacts/{id}:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: string } }
+    delete:
+      tags: [people]
+      summary: Remove a recipient
+      responses:
+        "204": { description: Done }
+        default: { $ref: '#/components/responses/Error' }
+  /contacts/{id}/quick-amounts:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: string } }
+    get:
+      tags: [people]
+      summary: Amounts sent before
+      responses:
+        "200": { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/QuickAmounts' } } } }
+        default: { $ref: '#/components/responses/Error' }
+  /people/{kanzId}:
+    parameters:
+      - { name: kanzId, in: path, required: true, schema: { type: string } }
+    get:
+      tags: [people]
+      summary: Find a person by Kanz ID
+      responses:
+        "200": { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/PersonDto' } } } }
+        default: { $ref: '#/components/responses/Error' }
+  /transfers:
+    post:
+      tags: [people]
+      summary: Send money to a person
+      requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/TransferRequest' } } } }
+      responses:
+        "200": { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/PaymentResult' } } } }
+        default: { $ref: '#/components/responses/Error' }
+  /cards:
+    get:
+      tags: [cards]
+      summary: All cards
+      responses:
+        "200": { description: OK, content: { application/json: { schema: { type: array, items: { $ref: '#/components/schemas/CardDto' } } } } }
+        default: { $ref: '#/components/responses/Error' }
+    post:
+      tags: [cards]
+      summary: Make a virtual card
+      requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/NewCardRequest' } } } }
+      responses:
+        "200": { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/CardDto' } } } }
+        default: { $ref: '#/components/responses/Error' }
+  /cards/{id}:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: string } }
+    patch:
+      tags: [cards]
+      summary: Freeze, limits and controls
+      requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/UpdateCardRequest' } } } }
+      responses:
+        "200": { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/CardDto' } } } }
+        default: { $ref: '#/components/responses/Error' }
+  /cards/{id}/lost:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: string } }
+    post:
+      tags: [cards]
+      summary: Report lost and get a new card
+      requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/ApprovalRequest' } } } }
+      responses:
+        "200": { description: OK, content: { application/json: { schema: { type: array, items: { $ref: '#/components/schemas/CardDto' } } } } }
+        default: { $ref: '#/components/responses/Error' }
+  /cards/{id}/pin:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: string } }
+    post:
+      tags: [cards]
+      summary: Show the card PIN
+      requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/ApprovalRequest' } } } }
+      responses:
+        "200": { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/CardPin' } } } }
+        default: { $ref: '#/components/responses/Error' }
+  /cards/{id}/purchases:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: string } }
+    post:
+      tags: [cards]
+      summary: Try the card with a simulated purchase
+      requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/PurchaseRequest' } } } }
+      responses:
+        "200": { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/PaymentResult' } } } }
+        default: { $ref: '#/components/responses/Error' }
+  /payments:
+    get:
+      tags: [bills]
+      summary: Due and scheduled payments
+      responses:
+        "200": { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/PaymentsDto' } } } }
+        default: { $ref: '#/components/responses/Error' }
+  /billers:
+    get:
+      tags: [bills]
+      summary: Billers with their current bill
+      responses:
+        "200": { description: OK, content: { application/json: { schema: { type: array, items: { $ref: '#/components/schemas/BillerDto' } } } } }
+        default: { $ref: '#/components/responses/Error' }
+    post:
+      tags: [bills]
+      summary: Add a biller
+      requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/NewBillerRequest' } } } }
+      responses:
+        "200": { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/BillerDto' } } } }
+        default: { $ref: '#/components/responses/Error' }
+  /billers/{id}:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: string } }
+    patch:
+      tags: [bills]
+      summary: Automatic payment on or off
+      requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/UpdateBillerRequest' } } } }
+      responses:
+        "200": { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/BillerDto' } } } }
+        default: { $ref: '#/components/responses/Error' }
+    delete:
+      tags: [bills]
+      summary: Delete a biller
+      responses:
+        "204": { description: Done }
+        default: { $ref: '#/components/responses/Error' }
+  /billers/{id}/bills:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: string } }
+    post:
+      tags: [bills]
+      summary: Add the next bill
+      requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/NewBillRequest' } } } }
+      responses:
+        "200": { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/BillerDto' } } } }
+        default: { $ref: '#/components/responses/Error' }
+  /bills/pay:
+    post:
+      tags: [bills]
+      summary: Pay one or more bills
+      requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/PayBillsRequest' } } } }
+      responses:
+        "200": { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/PaymentResult' } } } }
+        default: { $ref: '#/components/responses/Error' }
+  /top-ups:
+    post:
+      tags: [bills]
+      summary: Top up a mobile
+      requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/TopUpRequest' } } } }
+      responses:
+        "200": { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/PaymentResult' } } } }
+        default: { $ref: '#/components/responses/Error' }
+  /top-ups/{id}:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: string } }
+    delete:
+      tags: [bills]
+      summary: Stop a monthly top-up
+      responses:
+        "204": { description: Done }
+        default: { $ref: '#/components/responses/Error' }
+  /government:
+    get:
+      tags: [government]
+      summary: Documents and fines
+      responses:
+        "200": { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/GovernmentDto' } } } }
+        default: { $ref: '#/components/responses/Error' }
+  /government/documents:
+    post:
+      tags: [government]
+      summary: Add a document
+      requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/NewDocumentRequest' } } } }
+      responses:
+        "200": { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/DocumentDto' } } } }
+        default: { $ref: '#/components/responses/Error' }
+  /government/documents/{id}:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: string } }
+    delete:
+      tags: [government]
+      summary: Delete a document
+      responses:
+        "204": { description: Done }
+        default: { $ref: '#/components/responses/Error' }
+  /government/documents/{id}/renew:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: string } }
+    post:
+      tags: [government]
+      summary: Renew a document
+      requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/RenewRequest' } } } }
+      responses:
+        "200": { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/PaymentResult' } } } }
+        default: { $ref: '#/components/responses/Error' }
+  /government/fines:
+    post:
+      tags: [government]
+      summary: Add a fine
+      requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/NewFineRequest' } } } }
+      responses:
+        "200": { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/FineDto' } } } }
+        default: { $ref: '#/components/responses/Error' }
+  /government/fines/{id}:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: string } }
+    delete:
+      tags: [government]
+      summary: Delete a fine
+      responses:
+        "204": { description: Done }
+        default: { $ref: '#/components/responses/Error' }
+  /government/fines/{id}/objection:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: string } }
+    post:
+      tags: [government]
+      summary: Object to a fine
+      requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/ObjectionRequest' } } } }
+      responses:
+        "204": { description: Done }
+        default: { $ref: '#/components/responses/Error' }
+  /government/fines/pay:
+    post:
+      tags: [government]
+      summary: Pay fines
+      requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/PayFinesRequest' } } } }
+      responses:
+        "200": { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/PaymentResult' } } } }
+        default: { $ref: '#/components/responses/Error' }
+  /insights:
+    get:
+      tags: [planning]
+      summary: Spending by month and category
+      responses:
+        "200": { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/InsightsDto' } } } }
+        default: { $ref: '#/components/responses/Error' }
+  /budgets:
+    get:
+      tags: [planning]
+      summary: Budgets of this month
+      responses:
+        "200": { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/BudgetsDto' } } } }
+        default: { $ref: '#/components/responses/Error' }
+  /budgets/{category}:
+    parameters:
+      - { name: category, in: path, required: true, schema: { $ref: '#/components/schemas/Category' } }
+    put:
+      tags: [planning]
+      summary: Set a budget
+      requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/SetBudgetRequest' } } } }
+      responses:
+        "200": { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/BudgetsDto' } } } }
+        default: { $ref: '#/components/responses/Error' }
+    delete:
+      tags: [planning]
+      summary: Remove a budget
+      responses:
+        "200": { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/BudgetsDto' } } } }
+        default: { $ref: '#/components/responses/Error' }
+  /goals:
+    get:
+      tags: [planning]
+      summary: Savings goals
+      responses:
+        "200": { description: OK, content: { application/json: { schema: { type: array, items: { $ref: '#/components/schemas/GoalDto' } } } } }
+        default: { $ref: '#/components/responses/Error' }
+    post:
+      tags: [planning]
+      summary: Start a goal
+      requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/SaveGoalRequest' } } } }
+      responses:
+        "200": { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/GoalDto' } } } }
+        default: { $ref: '#/components/responses/Error' }
+  /goals/{id}:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: string } }
+    get:
+      tags: [planning]
+      summary: One goal with its history
+      responses:
+        "200": { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/GoalDetailDto' } } } }
+        default: { $ref: '#/components/responses/Error' }
+    put:
+      tags: [planning]
+      summary: Change a goal
+      requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/SaveGoalRequest' } } } }
+      responses:
+        "200": { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/GoalDto' } } } }
+        default: { $ref: '#/components/responses/Error' }
+    delete:
+      tags: [planning]
+      summary: Close an empty goal
+      responses:
+        "204": { description: Done }
+        default: { $ref: '#/components/responses/Error' }
+  /goals/{id}/auto-save:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: string } }
+    post:
+      tags: [planning]
+      summary: Monthly saving on or off
+      requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/AutoSaveRequest' } } } }
+      responses:
+        "200": { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/GoalDto' } } } }
+        default: { $ref: '#/components/responses/Error' }
+  /goals/{id}/deposit:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: string } }
+    post:
+      tags: [planning]
+      summary: Move money into a goal
+      requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/GoalMoveRequest' } } } }
+      responses:
+        "200": { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/PaymentResult' } } } }
+        default: { $ref: '#/components/responses/Error' }
+  /goals/{id}/withdraw:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: string } }
+    post:
+      tags: [planning]
+      summary: Move money out of a goal
+      requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/GoalMoveRequest' } } } }
+      responses:
+        "200": { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/PaymentResult' } } } }
+        default: { $ref: '#/components/responses/Error' }
+  /family:
+    get:
+      tags: [people]
+      summary: The family account
+      responses:
+        "200": { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/FamilyDto' } } } }
+        default: { $ref: '#/components/responses/Error' }
+    post:
+      tags: [people]
+      summary: Open a family account
+      requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/NewFamilyRequest' } } } }
+      responses:
+        "200": { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/FamilySummary' } } } }
+        default: { $ref: '#/components/responses/Error' }
+  /family/members:
+    post:
+      tags: [people]
+      summary: Add a member
+      requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/AddMemberRequest' } } } }
+      responses:
+        "200": { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/FamilySummary' } } } }
+        default: { $ref: '#/components/responses/Error' }
+  /family/members/{id}:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: string } }
+    put:
+      tags: [people]
+      summary: Change what a member may do
+      requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/AddMemberRequest' } } } }
+      responses:
+        "200": { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/FamilySummary' } } } }
+        default: { $ref: '#/components/responses/Error' }
+    delete:
+      tags: [people]
+      summary: Remove a member, or leave
+      responses:
+        "204": { description: Done }
+        default: { $ref: '#/components/responses/Error' }
+  /requests:
+    get:
+      tags: [people]
+      summary: Requests for money, in and out
+      responses:
+        "200": { description: OK, content: { application/json: { schema: { type: array, items: { $ref: '#/components/schemas/MoneyRequestDto' } } } } }
+        default: { $ref: '#/components/responses/Error' }
+    post:
+      tags: [people]
+      summary: Split a bill between people
+      requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/SplitRequest' } } } }
+      responses:
+        "200": { description: OK, content: { application/json: { schema: { type: array, items: { $ref: '#/components/schemas/MoneyRequestDto' } } } } }
+        default: { $ref: '#/components/responses/Error' }
+  /requests/{id}/pay:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: string } }
+    post:
+      tags: [people]
+      summary: Pay a request
+      requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/PayRequestRequest' } } } }
+      responses:
+        "200": { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/PaymentResult' } } } }
+        default: { $ref: '#/components/responses/Error' }
+  /requests/{id}/close:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: string } }
+    post:
+      tags: [people]
+      summary: Decline or cancel a request
+      responses:
+        "204": { description: Done }
+        default: { $ref: '#/components/responses/Error' }
+  /abroad/rates:
+    get:
+      tags: [abroad]
+      summary: Exchange rates
+      responses:
+        "200": { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/RatesDto' } } } }
+        default: { $ref: '#/components/responses/Error' }
+  /abroad/recipients:
+    get:
+      tags: [abroad]
+      summary: Recipients abroad
+      responses:
+        "200": { description: OK, content: { application/json: { schema: { type: array, items: { $ref: '#/components/schemas/AbroadRecipientDto' } } } } }
+        default: { $ref: '#/components/responses/Error' }
+    post:
+      tags: [abroad]
+      summary: Add a recipient abroad
+      requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/NewAbroadRecipientRequest' } } } }
+      responses:
+        "200": { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/AbroadRecipientDto' } } } }
+        default: { $ref: '#/components/responses/Error' }
+  /abroad/recipients/{id}:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: string } }
+    delete:
+      tags: [abroad]
+      summary: Remove a recipient abroad
+      responses:
+        "204": { description: Done }
+        default: { $ref: '#/components/responses/Error' }
+  /abroad/transfers:
+    post:
+      tags: [abroad]
+      summary: Send money abroad
+      requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/AbroadRequest' } } } }
+      responses:
+        "200": { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/PaymentResult' } } } }
+        default: { $ref: '#/components/responses/Error' }
+  /notices:
+    get:
+      tags: [alerts]
+      summary: Alerts
+      responses:
+        "200": { description: OK, content: { application/json: { schema: { type: array, items: { $ref: '#/components/schemas/NoticeDto' } } } } }
+        default: { $ref: '#/components/responses/Error' }
+  /notices/read:
+    post:
+      tags: [alerts]
+      summary: Mark one alert or all as read
+      parameters:
+        - { name: id, in: query, schema: { type: string } }
+      responses:
+        "204": { description: Done }
+        default: { $ref: '#/components/responses/Error' }
+  /notices/{id}:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: string } }
+    delete:
+      tags: [alerts]
+      summary: Delete an alert
+      responses:
+        "204": { description: Done }
+        default: { $ref: '#/components/responses/Error' }
+components:
+  securitySchemes:
+    token: { type: http, scheme: bearer }
+  responses:
+    Error: { description: Refused. Nothing was changed., content: { application/json: { schema: { $ref: '#/components/schemas/ApiError' } } } }
+  schemas:
+    Money: { type: integer, format: int64, description: Whole halalas }
+    AccountKind: { type: string, enum: [MAIN, FAMILY, GOAL, SYSTEM_FUNDING, SYSTEM_OUTSIDE] }
+    TxKind: { type: string, enum: [ADD_MONEY, TRANSFER, BILL, TOP_UP, FINE, DOCUMENT, PURCHASE, ABROAD, GOAL_IN, GOAL_OUT] }
+    Category: { type: string, enum: [INCOME, TRANSFER, SAVING, GROCERIES, BILLS, EATING_OUT, TRANSPORT, SHOPPING, GOVERNMENT, EDUCATION, RENT, DONATION, TOP_UP, OTHER] }
+    Direction: { type: string, enum: [ALL, OUT, IN] }
+    CardColor: { type: string, enum: [POMEGRANATE, PALM, SAFFRON] }
+    CardStatus: { type: string, enum: [ACTIVE, FROZEN, LOST] }
+    PurchaseChannel: { type: string, enum: [ONLINE, CONTACTLESS, ABROAD, CASH_MACHINE] }
+    BillerKind: { type: string, enum: [ELECTRICITY, WATER, INTERNET, MOBILE, EDUCATION, RENT, DONATION, OTHER] }
+    DocumentKind: { type: string, enum: [PASSPORT, NATIONAL_ID, VISA, DRIVING_LICENCE, VEHICLE_REGISTRATION, MUNICIPALITY, COURT] }
+    FineKind: { type: string, enum: [SPEEDING, PARKING, LANE_CHANGE, RED_LIGHT, OTHER] }
+    GoalPhoto: { type: string, enum: [TRIP, LAPTOP, EMERGENCY, HOME, NONE] }
+    FamilyRole: { type: string, enum: [OWNER, FULL, VIEW] }
+    RequestStatus: { type: string, enum: [PENDING, PAID, DECLINED, CANCELLED] }
+    NoticeKind: { type: string, enum: [BILL_DUE, BILL_PAID, BILL_FAILED, BUDGET_OVER, MONEY_IN, GOAL_PROGRESS, GOAL_REACHED, DOCUMENT_EXPIRING, NEW_SIGN_IN, REQUEST_IN, REQUEST_PAID, CARD_READY, FAMILY_ADDED, PASSWORD_CHANGED, SAVING_FAILED, TOP_UP_FAILED, TOP_UP_DONE] }
+    NoticeGroup: { type: string, enum: [MONEY, BILLS, PLANNING, SECURITY] }
+    ErrorCode: { type: string, enum: [VALIDATION, UNAUTHORIZED, FORBIDDEN, NOT_FOUND, CONFLICT, RATE_LIMITED, INTERNAL, BAD_CREDENTIALS, EMAIL_NOT_VERIFIED, SIGN_UP_CLOSED, CODE_WRONG, CODE_EXPIRED, CODE_TOO_MANY_TRIES, EMAIL_NOT_SENT, PASSWORD_WEAK, DEMO_NOT_ALLOWED, PIN_NOT_SET, PIN_WRONG, PIN_LOCKED, PIN_WEAK, BIOMETRIC_REJECTED, APPROVAL_NEEDED, INSUFFICIENT_FUNDS, SAME_ACCOUNT, AMOUNT_INVALID, ALREADY_PAID, IDEMPOTENCY_REUSED, CARD_FROZEN, CARD_LOST, CARD_LIMIT_DAILY, CARD_LIMIT_CASH, CARD_LIMIT_MONTHLY, CARD_USE_OFF, RATE_TOO_OLD, RATE_MISSING, USER_NOT_FOUND, FAMILY_EXISTS, READ_ONLY, GOAL_NOT_EMPTY] }
+    ApiError:
+      type: object
+      required: [code, message]
+      properties:
+        code: { $ref: '#/components/schemas/ErrorCode' }
+        message: { type: string }
+        fields: { type: object, additionalProperties: { type: string } }
+        details: { type: object, additionalProperties: { type: string } }
+    Approval:
+      type: object
+      properties:
+        pin: { type: string }
+        biometricSecret: { type: string }
+    AuthConfig:
+      type: object
+      required: [signUpOpen, demoAvailable]
+      properties:
+        signUpOpen: { type: boolean }
+        demoAvailable: { type: boolean }
+    DeviceInfo:
+      type: object
+      required: [name, platform]
+      properties:
+        name: { type: string }
+        platform: { type: string }
+    SignUpRequest:
+      type: object
+      required: [name, email, password, language]
+      properties:
+        name: { type: string }
+        email: { type: string }
+        password: { type: string }
+        language: { type: string }
+    EmailRequest:
+      type: object
+      required: [email]
+      properties:
+        email: { type: string }
+    CodeSent:
+      type: object
+      required: [resendInSeconds, validMinutes]
+      properties:
+        resendInSeconds: { type: integer }
+        validMinutes: { type: integer }
+    VerifyEmailRequest:
+      type: object
+      required: [email, code, password, device]
+      properties:
+        email: { type: string }
+        code: { type: string }
+        password: { type: string }
+        device: { $ref: '#/components/schemas/DeviceInfo' }
+    LoginRequest:
+      type: object
+      required: [email, password, device]
+      properties:
+        email: { type: string }
+        password: { type: string }
+        device: { $ref: '#/components/schemas/DeviceInfo' }
+    DemoRequest:
+      type: object
+      required: [device, language]
+      properties:
+        device: { $ref: '#/components/schemas/DeviceInfo' }
+        language: { type: string }
+    ResetPasswordRequest:
+      type: object
+      required: [email, code, newPassword]
+      properties:
+        email: { type: string }
+        code: { type: string }
+        newPassword: { type: string }
+    ChangePasswordRequest:
+      type: object
+      required: [oldPassword, newPassword]
+      properties:
+        oldPassword: { type: string }
+        newPassword: { type: string }
+    RefreshRequest:
+      type: object
+      required: [refreshToken]
+      properties:
+        refreshToken: { type: string }
+    Tokens:
+      type: object
+      required: [accessToken, refreshToken]
+      properties:
+        accessToken: { type: string }
+        refreshToken: { type: string }
+    SignedIn:
+      type: object
+      required: [tokens, user]
+      properties:
+        tokens: { $ref: '#/components/schemas/Tokens' }
+        user: { $ref: '#/components/schemas/UserDto' }
+    SetPinRequest:
+      type: object
+      required: [pin]
+      properties:
+        pin: { type: string }
+        oldPin: { type: string }
+        password: { type: string }
+    BiometricSecret:
+      type: object
+      required: [secret]
+      properties:
+        secret: { type: string }
+    SessionDto:
+      type: object
+      required: [id, device, platform, lastSeen, current]
+      properties:
+        id: { type: string }
+        device: { type: string }
+        platform: { type: string }
+        lastSeen: { type: string, format: date-time }
+        current: { type: boolean }
+    UserDto:
+      type: object
+      required: [id, kanzId, name, email, language, isDemo, hasPin, hasBiometric]
+      properties:
+        id: { type: string }
+        kanzId: { type: string }
+        name: { type: string }
+        email: { type: string }
+        phone: { type: string }
+        language: { type: string }
+        isDemo: { type: boolean }
+        hasPin: { type: boolean }
+        hasBiometric: { type: boolean }
+        pinChangedAt: { type: string, format: date-time }
+        mutedNotices: { type: array, items: { $ref: '#/components/schemas/NoticeGroup' } }
+    UpdateUserRequest:
+      type: object
+      properties:
+        name: { type: string }
+        phone: { type: string }
+        language: { type: string }
+        mutedNotices: { type: array, items: { $ref: '#/components/schemas/NoticeGroup' } }
+    DeleteUserRequest:
+      type: object
+      required: [password]
+      properties:
+        password: { type: string }
+    PersonDto:
+      type: object
+      required: [userId, kanzId, name]
+      properties:
+        userId: { type: string }
+        kanzId: { type: string }
+        name: { type: string }
+    AccountDto:
+      type: object
+      required: [id, kind, name, balance]
+      properties:
+        id: { type: string }
+        kind: { $ref: '#/components/schemas/AccountKind' }
+        name: { type: string }
+        balance: { $ref: '#/components/schemas/Money' }
+        last4: { type: string }
+    TransactionDto:
+      type: object
+      required: [id, accountId, reference, kind, category, amount, title, at]
+      properties:
+        id: { type: string }
+        accountId: { type: string }
+        reference: { type: string }
+        kind: { $ref: '#/components/schemas/TxKind' }
+        category: { $ref: '#/components/schemas/Category' }
+        amount: { $ref: '#/components/schemas/Money' }
+        title: { type: string }
+        counterpartyId: { type: string }
+        note: { type: string }
+        icon: { $ref: '#/components/schemas/BillerKind' }
+        detail: { type: string }
+        cardId: { type: string }
+        byName: { type: string }
+        at: { type: string, format: date-time }
+    TransactionPage:
+      type: object
+      required: [items]
+      properties:
+        items: { type: array, items: { $ref: '#/components/schemas/TransactionDto' } }
+        nextCursor: { type: string }
+    HomeDto:
+      type: object
+      required: [main, spentThisMonth, goals, recent, unread, pendingRequests]
+      properties:
+        main: { $ref: '#/components/schemas/AccountDto' }
+        family: { $ref: '#/components/schemas/FamilySummary' }
+        spentThisMonth: { $ref: '#/components/schemas/Money' }
+        goals: { type: array, items: { $ref: '#/components/schemas/GoalDto' } }
+        recent: { type: array, items: { $ref: '#/components/schemas/TransactionDto' } }
+        unread: { type: integer }
+        pendingRequests: { type: integer }
+    AddMoneyRequest:
+      type: object
+      required: [amount, accountId, idempotencyKey, approval]
+      properties:
+        amount: { $ref: '#/components/schemas/Money' }
+        accountId: { type: string }
+        idempotencyKey: { type: string }
+        approval: { $ref: '#/components/schemas/Approval' }
+    PaymentResult:
+      type: object
+      required: [transactions, balance]
+      properties:
+        transactions: { type: array, items: { $ref: '#/components/schemas/TransactionDto' } }
+        balance: { $ref: '#/components/schemas/Money' }
+    ContactDto:
+      type: object
+      required: [person, timesSent]
+      properties:
+        person: { $ref: '#/components/schemas/PersonDto' }
+        timesSent: { type: integer }
+        lastSentAt: { type: string, format: date-time }
+        lastAmount: { $ref: '#/components/schemas/Money' }
+    AddContactRequest:
+      type: object
+      required: [kanzId]
+      properties:
+        kanzId: { type: string }
+    QuickAmounts:
+      type: object
+      required: [amounts]
+      properties:
+        amounts: { type: array, items: { $ref: '#/components/schemas/Money' } }
+    TransferRequest:
+      type: object
+      required: [fromAccountId, toUserId, amount, idempotencyKey, approval]
+      properties:
+        fromAccountId: { type: string }
+        toUserId: { type: string }
+        amount: { $ref: '#/components/schemas/Money' }
+        note: { type: string }
+        idempotencyKey: { type: string }
+        approval: { $ref: '#/components/schemas/Approval' }
+    CardDto:
+      type: object
+      required: [id, name, color, last4, holder, expiry, status, shoppingLimit, cashLimit, online, contactless, abroad, cashMachine, isMain]
+      properties:
+        id: { type: string }
+        name: { type: string }
+        color: { $ref: '#/components/schemas/CardColor' }
+        last4: { type: string }
+        holder: { type: string }
+        expiry: { type: string }
+        status: { $ref: '#/components/schemas/CardStatus' }
+        shoppingLimit: { $ref: '#/components/schemas/Money' }
+        cashLimit: { $ref: '#/components/schemas/Money' }
+        monthlyLimit: { $ref: '#/components/schemas/Money' }
+        online: { type: boolean }
+        contactless: { type: boolean }
+        abroad: { type: boolean }
+        cashMachine: { type: boolean }
+        isMain: { type: boolean }
+    NewCardRequest:
+      type: object
+      required: [name, color]
+      properties:
+        name: { type: string }
+        color: { $ref: '#/components/schemas/CardColor' }
+        monthlyLimit: { $ref: '#/components/schemas/Money' }
+    UpdateCardRequest:
+      type: object
+      properties:
+        frozen: { type: boolean }
+        shoppingLimit: { $ref: '#/components/schemas/Money' }
+        cashLimit: { $ref: '#/components/schemas/Money' }
+        online: { type: boolean }
+        contactless: { type: boolean }
+        abroad: { type: boolean }
+        cashMachine: { type: boolean }
+    ApprovalRequest:
+      type: object
+      required: [approval]
+      properties:
+        approval: { $ref: '#/components/schemas/Approval' }
+    CardPin:
+      type: object
+      required: [pin]
+      properties:
+        pin: { type: string }
+    PurchaseRequest:
+      type: object
+      required: [merchant, amount, category, channel, idempotencyKey, approval]
+      properties:
+        merchant: { type: string }
+        amount: { $ref: '#/components/schemas/Money' }
+        category: { $ref: '#/components/schemas/Category' }
+        channel: { $ref: '#/components/schemas/PurchaseChannel' }
+        idempotencyKey: { type: string }
+        approval: { $ref: '#/components/schemas/Approval' }
+    BillDto:
+      type: object
+      required: [id, amount, dueDate]
+      properties:
+        id: { type: string }
+        amount: { $ref: '#/components/schemas/Money' }
+        dueDate: { type: string, format: date }
+        usage: { type: string }
+        paidAt: { type: string, format: date-time }
+    BillerDto:
+      type: object
+      required: [id, name, kind, autoPay, repeatsMonthly, history]
+      properties:
+        id: { type: string }
+        name: { type: string }
+        kind: { $ref: '#/components/schemas/BillerKind' }
+        accountNumber: { type: string }
+        autoPay: { type: boolean }
+        repeatsMonthly: { type: boolean }
+        current: { $ref: '#/components/schemas/BillDto' }
+        history: { type: array, items: { $ref: '#/components/schemas/BillDto' } }
+    NewBillerRequest:
+      type: object
+      required: [name, kind, amount, dueDate, repeatsMonthly]
+      properties:
+        name: { type: string }
+        kind: { $ref: '#/components/schemas/BillerKind' }
+        accountNumber: { type: string }
+        amount: { $ref: '#/components/schemas/Money' }
+        dueDate: { type: string, format: date }
+        usage: { type: string }
+        repeatsMonthly: { type: boolean }
+    NewBillRequest:
+      type: object
+      required: [amount, dueDate]
+      properties:
+        amount: { $ref: '#/components/schemas/Money' }
+        dueDate: { type: string, format: date }
+        usage: { type: string }
+    UpdateBillerRequest:
+      type: object
+      required: [autoPay]
+      properties:
+        autoPay: { type: boolean }
+    PayBillsRequest:
+      type: object
+      required: [billIds, accountId, idempotencyKey, approval]
+      properties:
+        billIds: { type: array, items: { type: string } }
+        accountId: { type: string }
+        cardId: { type: string }
+        idempotencyKey: { type: string }
+        approval: { $ref: '#/components/schemas/Approval' }
+    ScheduledDto:
+      type: object
+      required: [id, title, kind, date, amount, automatic]
+      properties:
+        id: { type: string }
+        title: { type: string }
+        kind: { $ref: '#/components/schemas/BillerKind' }
+        date: { type: string, format: date }
+        amount: { $ref: '#/components/schemas/Money' }
+        automatic: { type: boolean }
+        billerId: { type: string }
+    PaymentsDto:
+      type: object
+      required: [dueThisWeek, dueBillIds, scheduled]
+      properties:
+        dueThisWeek: { $ref: '#/components/schemas/Money' }
+        dueBillIds: { type: array, items: { type: string } }
+        scheduled: { type: array, items: { $ref: '#/components/schemas/ScheduledDto' } }
+    TopUpRequest:
+      type: object
+      required: [phone, operator, amount, repeatMonthly, accountId, idempotencyKey, approval]
+      properties:
+        phone: { type: string }
+        operator: { type: string }
+        amount: { $ref: '#/components/schemas/Money' }
+        repeatMonthly: { type: boolean }
+        accountId: { type: string }
+        cardId: { type: string }
+        idempotencyKey: { type: string }
+        approval: { $ref: '#/components/schemas/Approval' }
+    DocumentDto:
+      type: object
+      required: [id, kind, person, expiry, fee, years]
+      properties:
+        id: { type: string }
+        kind: { $ref: '#/components/schemas/DocumentKind' }
+        person: { type: string }
+        expiry: { type: string, format: date }
+        fee: { $ref: '#/components/schemas/Money' }
+        years: { type: integer }
+        longFee: { $ref: '#/components/schemas/Money' }
+        longYears: { type: integer }
+        deliveryFee: { $ref: '#/components/schemas/Money' }
+    NewDocumentRequest:
+      type: object
+      required: [kind, person, expiry, fee, years]
+      properties:
+        kind: { $ref: '#/components/schemas/DocumentKind' }
+        person: { type: string }
+        expiry: { type: string, format: date }
+        fee: { $ref: '#/components/schemas/Money' }
+        years: { type: integer }
+        longFee: { $ref: '#/components/schemas/Money' }
+        longYears: { type: integer }
+        deliveryFee: { $ref: '#/components/schemas/Money' }
+    RenewRequest:
+      type: object
+      required: [longTerm, delivery, accountId, idempotencyKey, approval]
+      properties:
+        longTerm: { type: boolean }
+        delivery: { type: boolean }
+        accountId: { type: string }
+        idempotencyKey: { type: string }
+        approval: { $ref: '#/components/schemas/Approval' }
+    FineDto:
+      type: object
+      required: [id, kind, place, at, amount, vehicle, plate]
+      properties:
+        id: { type: string }
+        kind: { $ref: '#/components/schemas/FineKind' }
+        place: { type: string }
+        at: { type: string, format: date-time }
+        amount: { $ref: '#/components/schemas/Money' }
+        vehicle: { type: string }
+        plate: { type: string }
+        objection: { type: string }
+        paidAt: { type: string, format: date-time }
+    NewFineRequest:
+      type: object
+      required: [kind, place, at, amount, vehicle, plate]
+      properties:
+        kind: { $ref: '#/components/schemas/FineKind' }
+        place: { type: string }
+        at: { type: string, format: date-time }
+        amount: { $ref: '#/components/schemas/Money' }
+        vehicle: { type: string }
+        plate: { type: string }
+    ObjectionRequest:
+      type: object
+      required: [note]
+      properties:
+        note: { type: string }
+    PayFinesRequest:
+      type: object
+      required: [fineIds, accountId, idempotencyKey, approval]
+      properties:
+        fineIds: { type: array, items: { type: string } }
+        accountId: { type: string }
+        idempotencyKey: { type: string }
+        approval: { $ref: '#/components/schemas/Approval' }
+    GovernmentDto:
+      type: object
+      required: [documents, fines]
+      properties:
+        documents: { type: array, items: { $ref: '#/components/schemas/DocumentDto' } }
+        fines: { type: array, items: { $ref: '#/components/schemas/FineDto' } }
+    MonthSpending:
+      type: object
+      required: [month, total, categories]
+      properties:
+        month: { type: string }
+        total: { $ref: '#/components/schemas/Money' }
+        categories: { type: array, items: { $ref: '#/components/schemas/CategoryTotal' } }
+    CategoryTotal:
+      type: object
+      required: [category, total]
+      properties:
+        category: { $ref: '#/components/schemas/Category' }
+        total: { $ref: '#/components/schemas/Money' }
+    InsightsDto:
+      type: object
+      required: [months]
+      properties:
+        months: { type: array, items: { $ref: '#/components/schemas/MonthSpending' } }
+    BudgetDto:
+      type: object
+      required: [category, limit, spent]
+      properties:
+        category: { $ref: '#/components/schemas/Category' }
+        limit: { $ref: '#/components/schemas/Money' }
+        spent: { $ref: '#/components/schemas/Money' }
+    BudgetsDto:
+      type: object
+      required: [budgets, daysLeft, suggestions]
+      properties:
+        budgets: { type: array, items: { $ref: '#/components/schemas/BudgetDto' } }
+        daysLeft: { type: integer }
+        suggestions: { type: array, items: { $ref: '#/components/schemas/CategoryTotal' } }
+    SetBudgetRequest:
+      type: object
+      required: [limit]
+      properties:
+        limit: { $ref: '#/components/schemas/Money' }
+    GoalDto:
+      type: object
+      required: [id, name, photo, saved, target, months, monthly, autoSave]
+      properties:
+        id: { type: string }
+        name: { type: string }
+        photo: { $ref: '#/components/schemas/GoalPhoto' }
+        saved: { $ref: '#/components/schemas/Money' }
+        target: { $ref: '#/components/schemas/Money' }
+        months: { type: integer }
+        monthly: { $ref: '#/components/schemas/Money' }
+        autoSave: { type: boolean }
+        expected: { type: string, format: date }
+        saveDay: { type: integer }
+    GoalDetailDto:
+      type: object
+      required: [goal, history]
+      properties:
+        goal: { $ref: '#/components/schemas/GoalDto' }
+        history: { type: array, items: { $ref: '#/components/schemas/TransactionDto' } }
+    SaveGoalRequest:
+      type: object
+      required: [name, photo, target, months]
+      properties:
+        name: { type: string }
+        photo: { $ref: '#/components/schemas/GoalPhoto' }
+        target: { $ref: '#/components/schemas/Money' }
+        months: { type: integer }
+    AutoSaveRequest:
+      type: object
+      required: [on]
+      properties:
+        on: { type: boolean }
+    GoalMoveRequest:
+      type: object
+      required: [amount, idempotencyKey, approval]
+      properties:
+        amount: { $ref: '#/components/schemas/Money' }
+        idempotencyKey: { type: string }
+        approval: { $ref: '#/components/schemas/Approval' }
+    MemberDto:
+      type: object
+      required: [person, role, isMe]
+      properties:
+        person: { $ref: '#/components/schemas/PersonDto' }
+        role: { $ref: '#/components/schemas/FamilyRole' }
+        isMe: { type: boolean }
+    FamilySummary:
+      type: object
+      required: [account, members, myRole]
+      properties:
+        account: { $ref: '#/components/schemas/AccountDto' }
+        members: { type: array, items: { $ref: '#/components/schemas/MemberDto' } }
+        myRole: { $ref: '#/components/schemas/FamilyRole' }
+    FamilyDto:
+      type: object
+      required: [recent]
+      properties:
+        summary: { $ref: '#/components/schemas/FamilySummary' }
+        recent: { type: array, items: { $ref: '#/components/schemas/TransactionDto' } }
+    NewFamilyRequest:
+      type: object
+      required: [name]
+      properties:
+        name: { type: string }
+    AddMemberRequest:
+      type: object
+      required: [kanzId, role]
+      properties:
+        kanzId: { type: string }
+        role: { $ref: '#/components/schemas/FamilyRole' }
+    SplitRequest:
+      type: object
+      required: [title, total, people, idempotencyKey]
+      properties:
+        title: { type: string }
+        total: { $ref: '#/components/schemas/Money' }
+        people: { type: array, items: { type: string } }
+        message: { type: string }
+        idempotencyKey: { type: string }
+    MoneyRequestDto:
+      type: object
+      required: [id, title, amount, person, incoming, status, at]
+      properties:
+        id: { type: string }
+        title: { type: string }
+        amount: { $ref: '#/components/schemas/Money' }
+        message: { type: string }
+        person: { $ref: '#/components/schemas/PersonDto' }
+        incoming: { type: boolean }
+        status: { $ref: '#/components/schemas/RequestStatus' }
+        at: { type: string, format: date-time }
+    PayRequestRequest:
+      type: object
+      required: [accountId, idempotencyKey, approval]
+      properties:
+        accountId: { type: string }
+        idempotencyKey: { type: string }
+        approval: { $ref: '#/components/schemas/Approval' }
+    RateDto:
+      type: object
+      required: [currency, country, rateMicros, decimals]
+      properties:
+        currency: { type: string }
+        country: { type: string }
+        rateMicros: { type: integer, format: int64 }
+        decimals: { type: integer }
+    RatesDto:
+      type: object
+      required: [rates, usable]
+      properties:
+        rates: { type: array, items: { $ref: '#/components/schemas/RateDto' } }
+        at: { type: string, format: date-time }
+        usable: { type: boolean }
+    AbroadRecipientDto:
+      type: object
+      required: [id, name, country, currency, last4]
+      properties:
+        id: { type: string }
+        name: { type: string }
+        country: { type: string }
+        currency: { type: string }
+        last4: { type: string }
+    NewAbroadRecipientRequest:
+      type: object
+      required: [name, country]
+      properties:
+        name: { type: string }
+        country: { type: string }
+    AbroadRequest:
+      type: object
+      required: [recipientId, amount, rateMicros, accountId, idempotencyKey, approval]
+      properties:
+        recipientId: { type: string }
+        amount: { $ref: '#/components/schemas/Money' }
+        rateMicros: { type: integer, format: int64 }
+        accountId: { type: string }
+        note: { type: string }
+        idempotencyKey: { type: string }
+        approval: { $ref: '#/components/schemas/Approval' }
+    NoticeDto:
+      type: object
+      required: [id, kind, args, at, read]
+      properties:
+        id: { type: string }
+        kind: { $ref: '#/components/schemas/NoticeKind' }
+        args: { type: object, additionalProperties: { type: string } }
+        linkId: { type: string }
+        at: { type: string, format: date-time }
+        read: { type: boolean }
+    NoticesDto:
+      type: object
+      required: [items]
+      properties:
+        items: { type: array, items: { $ref: '#/components/schemas/NoticeDto' } }
