@@ -99,7 +99,7 @@ fun PaymentsScreen(go: Navigator) {
     stopping?.let { s -> ConfirmSheet(s.title, stringResource(Res.string.stop_repeat), stringResource(Res.string.stop), { vm.onEvent(PaymentsEvent.StopTopUp(s.id)); stopping = null }, { stopping = null }) }
 }
 @Composable
-private fun RowScope.Service(icon: KanzIcon, tone: Tone, text: StringResource, onClick: () -> Unit) = Column(Modifier.weight(1f).press(onClick = onClick), Arrangement.spacedBy(8.dp), Alignment.CenterHorizontally) { ArchTile(icon, tone, size = 66.dp); Text(stringResource(text), style = Kanz.type.caption, maxLines = 1, overflow = TextOverflow.Ellipsis) }
+private fun RowScope.Service(icon: KanzIcon, tone: Tone, text: StringResource, onClick: () -> Unit) = Column(Modifier.weight(1f).press(onClick = onClick), Arrangement.spacedBy(8.dp), Alignment.CenterHorizontally) { ArchTile(icon, tone, size = 66.dp); FitText(stringResource(text), style = Kanz.type.caption) }
 
 // ---- 21 Bills ----
 

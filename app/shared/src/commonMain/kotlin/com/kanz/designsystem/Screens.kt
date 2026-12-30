@@ -55,8 +55,10 @@ fun BottomBar(selected: Tab, onSelect: (Tab) -> Unit, modifier: Modifier = Modif
     val label = stringResource(Res.string.navigation); val reduce = LocalReduceMotion.current
     Box(modifier.fillMaxWidth().height(112.dp + bottomInset()).background(Brush.verticalGradient(0f to Color.White.copy(alpha = 0f), 0.46f to Color.White)).padding(horizontal = 20.dp).padding(bottom = 20.dp + bottomInset()), Alignment.BottomCenter) {
         BoxWithConstraints(Modifier.fillMaxWidth().height(64.dp).clip(KanzShapes.NavBar).background(KanzColors.Ink).padding(6.dp).selectableGroup().semantics { contentDescription = label }) {
-            val style = Kanz.type.label.copy(fontWeight = FontWeight.Medium); val selectedName = tabName(selected); val measurer = rememberTextMeasurer()
-            val text = with(LocalDensity.current) { remember(selectedName, style, this) { measurer.measure(selectedName, style, maxLines = 1).size.width }.toDp() }
+            val full = Kanz.type.label.copy(fontWeight = FontWeight.Medium); val selectedName = tabName(selected); val measurer = rememberTextMeasurer()
+            val wide = with(LocalDensity.current) { remember(selectedName, full, this) { measurer.measure(selectedName, full, maxLines = 1).size.width }.toDp() }
+            // Large text: the name gets as much room as the other tabs can spare, and shrinks beyond that.
+            val fit = ((maxWidth - 192.dp - 60.dp) / wide).coerceAtMost(1f); val style = full.copy(fontSize = full.fontSize * fit); val text = wide * fit
             val pill = (text + 72.dp).coerceIn(100.dp, maxWidth - 192.dp); val item = (maxWidth - pill) / 4 // icon, gap and side space around the name
             val start by animateDpAsState(item * selected.ordinal, if (reduce) snap() else KanzMotion.settle())
             Box(Modifier.offset(x = start).size(pill, 52.dp).background(Color.White, RoundedCornerShape(26.dp)))
@@ -69,7 +71,7 @@ fun BottomBar(selected: Tab, onSelect: (Tab) -> Unit, modifier: Modifier = Modif
                     Row(Modifier.width(width).fillMaxHeight().press(role = Role.Tab) { onSelect(tab) }.semantics { this.selected = active; contentDescription = name }, Arrangement.Center, Alignment.CenterVertically) {
                         KanzIcon(tab.icon, size = 22.dp, tint = tint)
                         AnimatedVisibility(active, enter = fadeIn(tween(KanzMotion.Fast, 140)), exit = fadeOut(tween(60)) ) {
-                            Text(name, Modifier.padding(start = 8.dp).clearAndSetSemantics { }, KanzColors.Ink, style = Kanz.type.label.copy(fontWeight = FontWeight.Medium), maxLines = 1, softWrap = false)
+                            Text(name, Modifier.padding(start = 8.dp).clearAndSetSemantics { }, KanzColors.Ink, style = style, maxLines = 1, softWrap = false)
                         }
                     }
                 }

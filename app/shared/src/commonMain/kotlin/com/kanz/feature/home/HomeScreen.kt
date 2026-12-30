@@ -101,7 +101,7 @@ private fun Hero(home: HomeDto?, state: HomeState, seen: Money?, scroll: ScrollS
             state.last4?.let { last4 -> CardChip(last4) }
             if (home != null) Row(Modifier.padding(top = 4.dp), Arrangement.spacedBy(8.dp), Alignment.CenterVertically) {
                 val spent = home.spentThisMonth.isPositive
-                if (spent) HeroPill({ onTab(Tab.Insights) }) { Text(stringResource(Res.string.spent_in, money(home.spentThisMonth, decimals = false), monthName(today().toString().take(7))), color = Color.White, style = Kanz.type.caption); KanzIcon(KanzIcon.Chevron, size = 14.dp, tint = Color.White) }
+                if (spent) HeroPill({ onTab(Tab.Insights) }, Modifier.weight(1f, fill = false)) { FitText(stringResource(Res.string.spent_in, money(home.spentThisMonth, decimals = false), monthName(today().toString().take(7))), Modifier.weight(1f, fill = false), color = Color.White, style = Kanz.type.caption); KanzIcon(KanzIcon.Chevron, size = 14.dp, tint = Color.White) }
                 // The handoff only reaches Add money from the family account and goals; the main account needs a way in too.
                 val add = stringResource(Res.string.add_money)
                 HeroPill({ go.to(Route.AddMoney()) }, Modifier.semantics { contentDescription = add }) { KanzIcon(KanzIcon.Add, size = 16.dp, tint = Color.White); if (!spent) Text(add, Modifier.clearAndSetSemantics { }, Color.White, style = Kanz.type.caption) }
@@ -132,7 +132,7 @@ private fun HeroPill(onClick: () -> Unit, modifier: Modifier = Modifier, content
 @Composable
 private fun RowScope.HeroAction(icon: KanzIcon, text: String, main: Boolean = false, onClick: () -> Unit) = Column(Modifier.weight(1f).press(onDark = !main, onClick = onClick), Arrangement.spacedBy(8.dp), Alignment.CenterHorizontally) {
     Box(Modifier.size(64.dp, 62.dp).background(if (main) Color.White else Color(0x572B0710), RoundedCornerShape(topStart = 32.dp, topEnd = 32.dp, bottomStart = 18.dp, bottomEnd = 18.dp)), Alignment.Center) { KanzIcon(icon, size = 24.dp, tint = if (main) KanzColors.Pomegranate else Color.White) }
-    Text(text, color = Color.White, style = Kanz.type.caption, maxLines = 1, overflow = TextOverflow.Ellipsis)
+    FitText(text, color = Color.White, style = Kanz.type.caption)
 }
 
 @Composable

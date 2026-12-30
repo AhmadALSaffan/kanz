@@ -107,7 +107,7 @@ fun CardsScreen(go: Navigator) {
     }
 }
 @Composable
-private fun RowScope.CardAction(icon: KanzIcon, text: String, active: Boolean = false, onClick: () -> Unit) = Column(Modifier.weight(1f).press(onClick = onClick), Arrangement.spacedBy(8.dp), Alignment.CenterHorizontally) { ArchTile(icon, if (active) Tone.Mint else Tone.Mist, size = 62.dp, iconSize = 28.dp); Text(text, style = Kanz.type.caption, maxLines = 1) }
+private fun RowScope.CardAction(icon: KanzIcon, text: String, active: Boolean = false, onClick: () -> Unit) = Column(Modifier.weight(1f).press(onClick = onClick), Arrangement.spacedBy(8.dp), Alignment.CenterHorizontally) { ArchTile(icon, if (active) Tone.Mint else Tone.Mist, size = 62.dp, iconSize = 28.dp); FitText(text, style = Kanz.type.caption) }
 
 /** Cards lie behind each other, 54 dp apart. Tapping or dragging brings another one to the front. */
 @Composable
