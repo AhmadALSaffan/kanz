@@ -51,7 +51,7 @@ class Scheduler(private val db: Db, private val ledger: Ledger, private val acce
                 .filter { (_, id, row) -> ScheduledRuns.selectAll().where { (ScheduledRuns.kind eq "BILL") and (ScheduledRuns.itemId eq id) and (ScheduledRuns.dueDate eq row[Bills.dueDate]) }.empty() }
         }
         due.forEach { (caller, billId, row) ->
-            val args = mapOf("name" to row[Billers.name], "amount" to "${row[Bills.amount]}")
+            val args = mapOf("name" to row[Billers.name], "kind" to row[Billers.kind], "amount" to "${row[Bills.amount]}")
             attempt("BILL", billId, row[Bills.dueDate],
                 { bills.payBill(caller, billId, access.mainAccount(caller.userId), null, automatic = true); notices.add(caller.userId, NoticeKind.BILL_PAID, args, row[Billers.id]) },
                 { if (it != ErrorCode.ALREADY_PAID) notices.add(caller.userId, NoticeKind.BILL_FAILED, args, row[Billers.id]) })
@@ -98,7 +98,7 @@ class Scheduler(private val db: Db, private val ledger: Ledger, private val acce
         Bills.join(Billers, JoinType.INNER, Bills.billerId, Billers.id).selectAll().where { Bills.paidAt.isNull() and (Bills.dueDate lessEq utc.plusDays(2)) and (Bills.dueDate greaterEq utc.minusDays(3)) }.toList().forEach { row ->
             val caller = callerFor(row[Billers.userId]) ?: return@forEach
             if (today(caller) >= row[Bills.dueDate].minusDays(1)) notices.add(caller.userId, NoticeKind.BILL_DUE,
-                mapOf("name" to row[Billers.name], "amount" to "${row[Bills.amount]}", "date" to "${row[Bills.dueDate]}", "auto" to "${row[Billers.autoPay]}"), row[Billers.id], "bill:${row[Bills.id]}")
+                mapOf("name" to row[Billers.name], "kind" to row[Billers.kind], "amount" to "${row[Bills.amount]}", "date" to "${row[Bills.dueDate]}", "auto" to "${row[Billers.autoPay]}"), row[Billers.id], "bill:${row[Bills.id]}")
         }
         Documents.selectAll().where { (Documents.expiry lessEq utc.plusDays(60)) and (Documents.expiry greaterEq utc) }.toList().forEach { row ->
             if (callerFor(row[Documents.userId]) != null) notices.add(row[Documents.userId], NoticeKind.DOCUMENT_EXPIRING,

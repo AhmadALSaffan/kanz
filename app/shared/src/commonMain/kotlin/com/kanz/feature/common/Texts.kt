@@ -55,7 +55,7 @@ val Category.text get() = when (this) {
 }
 val Category.icon get() = when (this) {
     Category.INCOME -> KanzIcon.Cash; Category.TRANSFER -> KanzIcon.Send; Category.SAVING -> KanzIcon.Lock; Category.GROCERIES -> KanzIcon.Groceries; Category.BILLS -> KanzIcon.Bill
-    Category.EATING_OUT -> KanzIcon.Cafe; Category.TRANSPORT -> KanzIcon.Fuel; Category.SHOPPING -> KanzIcon.Shopping; Category.GOVERNMENT -> KanzIcon.Government
+    Category.EATING_OUT -> KanzIcon.Cafe; Category.TRANSPORT -> KanzIcon.Car; Category.SHOPPING -> KanzIcon.Shopping; Category.GOVERNMENT -> KanzIcon.Government
     Category.EDUCATION -> KanzIcon.Education; Category.RENT -> KanzIcon.Key; Category.DONATION -> KanzIcon.Donate; Category.TOP_UP -> KanzIcon.Phone; Category.OTHER -> KanzIcon.More
 }
 val Category.tone get() = when (this) { Category.EATING_OUT, Category.SHOPPING, Category.RENT, Category.DONATION -> Tone.Peach; Category.TRANSPORT, Category.TOP_UP, Category.SAVING -> Tone.Saffron; else -> Tone.Mint }

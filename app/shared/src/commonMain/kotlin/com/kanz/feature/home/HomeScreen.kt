@@ -50,7 +50,7 @@ fun HomeScreen(go: Navigator, onToggleAmounts: () -> Unit, onTab: (Tab) -> Unit)
     Box(Modifier.fillMaxSize().background(Color.White)) {
         Column(Modifier.fillMaxSize().verticalScroll(scroll)) {
             Spacer(Modifier.height(with(density) { full.toDp() }))
-            home?.family?.let { FamilyDrawer(it, Modifier.zIndex(2f).graphicsLayer { translationY = (intro[1].value - 1f) * 72.dp.toPx() }) { go.to(Route.Family) } }
+            home?.let { FamilyDrawer(it.family, Modifier.zIndex(2f).graphicsLayer { translationY = (intro[1].value - 1f) * 72.dp.toPx() }) { go.to(Route.Family) } }
             if (home != null) Box(Modifier.zIndex(1f).tuck(28.dp).graphicsLayer { translationY = (intro[2].value - 1f) * 40.dp.toPx() }.padding(horizontal = 26.dp).fillMaxWidth().height(38.dp).background(KanzColors.Saffron, RoundedCornerShape(bottomStart = 24.dp, bottomEnd = 24.dp)))
             Column(Modifier.background(Color.White).padding(horizontal = 20.dp).padding(top = 14.dp, bottom = BottomBarSpace + bottomInset())) {
                 LoadContent(state.load, { vm.onEvent(HomeEvent.Refresh) }, placeholder = { HomePlaceholder() }) { HomeBody(it, state, go) }
@@ -135,13 +135,18 @@ private fun RowScope.HeroAction(icon: KanzIcon, text: String, main: Boolean = fa
 }
 
 @Composable
-private fun FamilyDrawer(family: FamilySummary, modifier: Modifier, onClick: () -> Unit) =
+private fun FamilyDrawer(family: FamilySummary?, modifier: Modifier, onClick: () -> Unit) =
     Row(modifier.tuck(34.dp).padding(horizontal = 12.dp).fillMaxWidth().becomes("family").press(onDark = true, onClick = onClick).clip(RoundedCornerShape(bottomStart = 28.dp, bottomEnd = 28.dp)).background(KanzColors.Palm).padding(start = 18.dp, end = 18.dp, top = 46.dp, bottom = 14.dp), Arrangement.spacedBy(14.dp), Alignment.CenterVertically) {
+        if (family == null) {
+            Box(Modifier.size(36.dp).background(Color.White.copy(alpha = 0.14f), CircleShape), Alignment.Center) { KanzIcon(KanzIcon.People, size = 20.dp, tint = KanzColors.Mint) }
+            Text(stringResource(Res.string.family_create), Modifier.weight(1f), Color.White, style = Kanz.type.bodyStrong)
+        } else {
         Row(horizontalArrangement = Arrangement.spacedBy((-10).dp)) { family.members.take(3).forEachIndexed { i, m ->
             val tone = if (m.isMe) Tone.Saffron else Tone.Mint
             Box(Modifier.size(36.dp).background(if (i == 0) tone.back else KanzColors.Palm, CircleShape).padding(if (i == 0) 0.dp else 2.dp).background(tone.back, CircleShape).clearAndSetSemantics { }, Alignment.Center) { Text(initials(m.person.name), color = tone.front, style = Kanz.type.small.copy(fontWeight = FontWeight.SemiBold)) }
         } }
         Column(Modifier.weight(1f), Arrangement.spacedBy(2.dp)) { Text(accountName(family.account), color = KanzColors.Mint, style = Kanz.type.caption); AmountText(family.account.balance, style = Kanz.type.section, color = Color.White) }
+        }
         KanzIcon(KanzIcon.Chevron, tint = Color.White)
     }
 

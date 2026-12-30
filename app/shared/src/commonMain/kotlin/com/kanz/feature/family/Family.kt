@@ -98,7 +98,7 @@ private fun RowScope.FamilyAction(icon: KanzIcon, text: String, onClick: () -> U
 private fun NewFamily(state: FamilyState, on: (FamilyEvent) -> Unit) = Column {
     var name by rememberSaveable { mutableStateOf("") }
     EmptyState(KanzIcon.People, stringResource(Res.string.family_empty), stringResource(Res.string.family_empty_text))
-    KanzField(stringResource(Res.string.account), name, { name = it }, placeholder = stringResource(Res.string.family_account), max = Rules.TITLE_MAX, ime = ImeAction.Done, capitalization = KeyboardCapitalization.Sentences)
+    KanzField(stringResource(Res.string.biller_name), name, { name = it }, placeholder = stringResource(Res.string.family_account), max = Rules.TITLE_MAX, ime = ImeAction.Done, capitalization = KeyboardCapitalization.Sentences)
     ErrorPanel(problemText(state.problem), Modifier.padding(top = 14.dp)); Spacer(Modifier.height(20.dp)); KanzButton(stringResource(Res.string.family_create), { on(FamilyEvent.Create(name)) }, look = ButtonLook.Palm, loading = state.busy)
 }
 
