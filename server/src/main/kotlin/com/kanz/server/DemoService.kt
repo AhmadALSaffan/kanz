@@ -67,6 +67,8 @@ class DemoService(private val config: Config, private val db: Db, private val le
         Members.insert { it[accountId] = family; it[userId] = friend; it[role] = FamilyRole.FULL.name; it[addedAt] = now.db() }
         val trip = goals.insert(me, SaveGoalRequest(t("Desert trip", "رحلة الصحراء"), GoalPhoto.TRIP, Money.riyals(6_000), 10))
         val rainy = goals.insert(me, SaveGoalRequest(t("Rainy day", "للطوارئ"), GoalPhoto.EMERGENCY, Money.riyals(15_000), 24))
+        // Both save on the 2nd of every month, as their history shows.
+        Goals.update({ Goals.userId eq me }) { it[autoSave] = true; it[autoDay] = 2; it[nextRun] = YearMonth.from(today).let { m -> if (today.dayOfMonth < 2) m else m.plusMonths(1) }.atDay(2) }
         val goalAccounts = Goals.selectAll().where { Goals.userId eq me }.associate { it[Goals.id] to it[Goals.accountId] }
         fun save(at: Instant, goal: String, name: String, riyals: Long) = add(at, Posting(TxKind.GOAL_IN, Category.SAVING, listOf(Line(main, -Money.riyals(riyals), name), Line(goalAccounts.getValue(goal), Money.riyals(riyals), name)), me, detail = "AUTO"))
 
@@ -76,8 +78,8 @@ class DemoService(private val config: Config, private val db: Db, private val le
         val rent = biller(me, t("Apartment rent", "إيجار الشقة"), BillerKind.RENT, null, 6, true)
 
         val paid = mutableListOf<Triple<String, Instant, Posting>>()
-        fun paidBill(billerId: String, amount: Money, due: LocalDate, usage: String?, at: Instant, title: String, kind: BillerKind) {
-            paid += Triple(bills.insertBill(billerId, amount, due, usage), at, Posting(TxKind.BILL, Category.BILLS, listOf(Line(main, -amount, title), Line(OUTSIDE, amount, title)), me, icon = kind))
+        fun paidBill(billerId: String, amount: Money, due: LocalDate, usage: String?, at: Instant, title: String, kind: BillerKind, category: Category = Category.BILLS, detail: String? = null) {
+            if (at < now) paid += Triple(bills.insertBill(billerId, amount, due, usage), at, Posting(TxKind.BILL, category, listOf(Line(main, -amount, title), Line(OUTSIDE, amount, title)), me, icon = kind, detail = detail))
         }
 
         val thisMonth = YearMonth.from(today)
@@ -89,8 +91,8 @@ class DemoService(private val config: Config, private val db: Db, private val le
             add(day(1, 9, 0), Posting(TxKind.ADD_MONEY, Category.INCOME, listOf(Line(FUNDING, -Money.riyals(2_000), ""), Line(family, Money.riyals(2_000), "")), me))
             save(day(2, 6, 0), trip, t("Desert trip", "رحلة الصحراء"), 600)
             save(day(2, 6, 1), rainy, t("Rainy day", "للطوارئ"), 625)
-            outside(day(6, 10, 0), TxKind.BILL, Category.RENT, "2600".sar, t("Apartment rent", "إيجار الشقة"), BillerKind.RENT, "AUTO")
-            outside(day(3, 10, 0), TxKind.BILL, Category.BILLS, "287.50".sar, t("Madar Fiber", "مدار فايبر"), BillerKind.INTERNET, "AUTO")
+            paidBill(rent, "2600".sar, month.dayOrLast(7), null, day(6, 10, 0), t("Apartment rent", "إيجار الشقة"), BillerKind.RENT, Category.RENT)
+            paidBill(fiber, "287.50".sar, month.dayOrLast(4), null, day(3, 10, 0), t("Madar Fiber", "مدار فايبر"), BillerKind.INTERNET, detail = "AUTO")
             for (w in 0..3) {
                 outside(day(4 + w * 7, 19, 12 + w * 9), TxKind.PURCHASE, Category.GROCERIES, listOf("214.35", "168.90", "245.10", "187.65")[(w + i) % 4].sar, t("Sidra Market", "أسواق السدرة"), detail = "CONTACTLESS", cardId = card)
                 outside(day(5 + w * 7, 20, 40 - w * 5), TxKind.PURCHASE, Category.EATING_OUT, listOf("86.00", "124.50", "58.75", "97.25")[(w + i) % 4].sar, t("Zaytoun Kitchen", "مطبخ زيتون"), detail = "CONTACTLESS", cardId = card)

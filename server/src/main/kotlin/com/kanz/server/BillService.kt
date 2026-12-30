@@ -95,7 +95,7 @@ class BillService(private val db: Db, private val ledger: Ledger, private val ac
 
     fun topUpNow(caller: Caller, accountId: String, cardId: String?, operator: String, phone: String, amount: Money, automatic: Boolean): String {
         cardId?.let { cards.authorize(caller, it, accountId, amount, PurchaseChannel.ONLINE) }
-        return payments.payOutside(caller, accountId, amount, TxKind.TOP_UP, Category.TOP_UP, operator, note = "+966 $phone", icon = BillerKind.MOBILE, detail = if (automatic) "AUTO" else null, cardId = cardId)
+        return payments.payOutside(caller, accountId, amount, TxKind.TOP_UP, Category.TOP_UP, operator, note = "+966 ${phone.take(2)} ${phone.drop(2).take(3)} ${phone.drop(5)}", icon = BillerKind.MOBILE, detail = if (automatic) "AUTO" else null, cardId = cardId)
     }
     suspend fun topUp(caller: Caller, r: TopUpRequest) = payments.run(caller, r.idempotencyKey, r.approval, listOf("topup", r.phone, r.operator, r.amount, r.repeatMonthly, r.accountId, r.cardId)) {
         checkField(Rules.isMobile(r.phone), "phone"); val operator = checkText(r.operator, Rules.TITLE_MAX, "operator")

@@ -112,6 +112,8 @@ import kotlinx.serialization.Serializable
 @Serializable data class GoalDto(
     val id: String, val name: String, val photo: GoalPhoto, val saved: Money, val target: Money, val months: Int,
     val monthly: Money, val autoSave: Boolean, val expected: LocalDate?,
+    /** The day of the month the saving runs, while it is on. */
+    val saveDay: Int? = null,
 )
 @Serializable data class GoalDetailDto(val goal: GoalDto, val history: List<TransactionDto>)
 @Serializable data class SaveGoalRequest(val name: String, val photo: GoalPhoto, val target: Money, val months: Int)

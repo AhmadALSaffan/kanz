@@ -87,7 +87,7 @@ fun kanzTest(rates: RateSource? = null, config: Config = Postgres.config(), bloc
     Db(config).use { db ->
         val services = Services(config, db, mail, rates, clock)
         application { kanz(services) }
-        val http = createClient { install(ContentNegotiation) { json(Json { ignoreUnknownKeys = true }) } }
+        val http = createClient { install(ContentNegotiation) { json(Json { ignoreUnknownKeys = true; explicitNulls = false }) } }
         Kanz(http, services, clock, mail).block()
     }
 }

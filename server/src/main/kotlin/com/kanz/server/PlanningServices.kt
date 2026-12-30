@@ -17,7 +17,7 @@ class GoalService(private val db: Db, private val ledger: Ledger, private val ac
 
     private fun dto(row: ResultRow, zone: ZoneId): GoalDto {
         val saved = ledger.balance(row[Goals.accountId]); val target = Money(row[Goals.target])
-        return GoalDto(row[Goals.id], row[Goals.name], GoalPhoto.valueOf(row[Goals.photo]), saved, target, row[Goals.months], monthly(target, row[Goals.months]), row[Goals.autoSave], expected(row, saved, target, zone))
+        return GoalDto(row[Goals.id], row[Goals.name], GoalPhoto.valueOf(row[Goals.photo]), saved, target, row[Goals.months], monthly(target, row[Goals.months]), row[Goals.autoSave], expected(row, saved, target, zone), row[Goals.autoDay].takeIf { row[Goals.autoSave] })
     }
     /** Rounded up, so the target is reached within the chosen months. */
     private fun monthly(target: Money, months: Int) = Money((target.halalas + months - 1) / months)

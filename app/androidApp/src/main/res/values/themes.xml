@@ -1,0 +1,6 @@
+<resources>
+    <color name="kanz_deep">#2B0710</color>
+    <style name="Theme.Kanz" parent="@android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/kanz_deep</item>
+    </style>
+</resources>

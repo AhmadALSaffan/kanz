@@ -80,13 +80,13 @@ fun main(args: Array<String>) {
 }
 
 fun Application.kanz(services: Services) {
-    install(ContentNegotiation) { json(Json { ignoreUnknownKeys = true; encodeDefaults = true }) }
+    install(ContentNegotiation) { json(Json { ignoreUnknownKeys = true; encodeDefaults = true; explicitNulls = false }) }
     install(DefaultHeaders) {
         header("X-Content-Type-Options", "nosniff"); header("Cache-Control", "no-store")
         header("Content-Security-Policy", "default-src 'none'"); header("Strict-Transport-Security", "max-age=31536000"); header(HttpHeaders.Server, "kanz")
     }
     // Method, path without query and status. Never bodies, headers or search text.
-    install(CallLogging) { format { "${it.request.httpMethod.value} ${it.request.path()} ${it.response.status()?.value}" } }
+    install(CallLogging) { filter { it.request.path() != "/health" }; format { "${it.request.httpMethod.value} ${it.request.path()} ${it.response.status()?.value}" } }
     intercept(ApplicationCallPipeline.Plugins) {
         if ((call.request.contentLength() ?: 0) > 64 * 1024 || call.request.headers[HttpHeaders.TransferEncoding] != null && call.request.contentLength() == null) {
             call.respond(HttpStatusCode.PayloadTooLarge, ApiError(ErrorCode.VALIDATION, "Request too large")); finish(); return@intercept

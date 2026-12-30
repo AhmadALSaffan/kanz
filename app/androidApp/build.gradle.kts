@@ -15,8 +15,8 @@ dependencies {
 
     implementation(libs.androidx.activity.compose)
 
-    implementation(libs.compose.uiToolingPreview)
-    debugImplementation(libs.compose.uiTooling)
+    implementation(libs.androidx.biometric) // brings FragmentActivity
+    implementation(libs.koin.android)
 }
 
 android {
@@ -41,7 +41,8 @@ android {
     }
     buildTypes {
         release {
-            isMinifyEnabled = false
+            isMinifyEnabled = true
+            isShrinkResources = true
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
@@ -55,4 +56,11 @@ android {
     buildFeatures {
         compose = true
     }
+}
+
+// A release build without a secure server address would not work, so it stops here.
+val serverUrl = providers.gradleProperty("kanz.url").orElse("")
+tasks.matching { it.name == "preReleaseBuild" }.configureEach {
+    val url = serverUrl
+    doLast { check(url.get().startsWith("https://")) { "Release builds need -Pkanz.url=https://..." } }
 }

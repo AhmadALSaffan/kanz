@@ -1,0 +1,853 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- General -->
+    <string name="app_name">Kanz</string>
+    <string name="back">Back</string>
+    <string name="close">Close</string>
+    <string name="cancel">Cancel</string>
+    <string name="continue_">Continue</string>
+    <string name="save">Save</string>
+    <string name="done">Done</string>
+    <string name="retry">Try again</string>
+    <string name="see_all">See all</string>
+    <string name="undo">Undo</string>
+    <string name="delete">Delete</string>
+    <string name="remove">Remove</string>
+    <string name="add">Add</string>
+    <string name="not_now">Not now</string>
+    <string name="search">Search</string>
+    <string name="optional">Optional</string>
+    <string name="total">Total</string>
+    <string name="from">From</string>
+    <string name="to">To</string>
+    <string name="fee">Fee</string>
+    <string name="free">Free</string>
+    <string name="note">Note</string>
+    <string name="date">Date</string>
+    <string name="today">Today</string>
+    <string name="yesterday">Yesterday</string>
+    <string name="tomorrow">tomorrow</string>
+    <string name="at_time">%1$s, %2$s</string>
+    <string name="date_time">%1$s, %2$s</string>
+    <string name="list_two">%1$s, %2$s</string>
+    <string name="amount_of">%1$s of %2$s</string>
+    <string name="reference">Reference</string>
+    <string name="main_account">Main account</string>
+    <string name="family_account">Family account</string>
+    <string name="you">You</string>
+    <string name="me">Me</string>
+    <string name="concept_line">Concept app. Not a real bank.</string>
+    <string name="loading">Loading</string>
+    <string name="copied">Copied</string>
+    <string name="hidden_amount">Hidden amount</string>
+    <string name="tab_home">Home</string>
+    <string name="tab_cards">Cards</string>
+    <string name="tab_payments">Payments</string>
+    <string name="tab_insights">Insights</string>
+    <string name="tab_profile">Profile</string>
+    <string name="navigation">Navigation</string>
+    <string name="show_password">Show password</string>
+    <string name="hide_password">Hide password</string>
+
+    <!-- Welcome -->
+    <string name="welcome_title">All your money,\nkept like treasure</string>
+    <string name="welcome_text">Spend, save, pay bills and handle government fees from one account.</string>
+    <string name="open_account">Open an account</string>
+    <string name="have_account">I already have an account</string>
+    <string name="try_demo">Try the demo</string>
+    <string name="sign_up_closed">New accounts are closed right now. You can look around with the demo account.</string>
+
+    <!-- Sign up -->
+    <string name="open_account_bar">Open an account</string>
+    <string name="sign_up_title">Let’s start with you</string>
+    <string name="sign_up_text">You’ll use this email and password on any phone.</string>
+    <string name="full_name">Full name</string>
+    <string name="email">Email</string>
+    <string name="password">Password</string>
+    <string name="password_hint">At least 10 characters</string>
+    <string name="agree_terms">I understand that Kanz is a concept app and no real money is involved.</string>
+    <string name="send_code">Send me a code</string>
+    <string name="error_name">Write at least 2 letters.</string>
+    <string name="error_email">Check the email address.</string>
+    <string name="error_password">Use at least 10 characters.</string>
+    <string name="error_field">Check this field.</string>
+    <string name="error_amount">Write an amount, like 120 or 99.50.</string>
+
+    <!-- Code -->
+    <string name="code_title">Enter the 6-digit code</string>
+    <string name="code_sent_to">Sent by email to</string>
+    <string name="code_new_in">New code in %1$s</string>
+    <string name="code_new">Send a new code</string>
+    <string name="code_checking">Checking…</string>
+    <string name="code_digit">Digit %1$s</string>
+
+    <!-- Ready -->
+    <string name="ready_title">Welcome, %1$s</string>
+    <string name="ready_text">Your account is open and your virtual card is ready to use.</string>
+    <string name="ready_text_back">You’re signed in on this phone.</string>
+    <string name="ready_biometric">Unlock with fingerprint</string>
+    <string name="ready_biometric_face">Unlock with Face ID</string>
+    <string name="ready_biometric_text">Faster than typing your PIN</string>
+    <string name="ready_alerts">Payment alerts</string>
+    <string name="ready_alerts_text">Know about every payment</string>
+    <string name="ready_turn_on">Turn on and go home</string>
+
+    <!-- Sign in -->
+    <string name="sign_in">Sign in</string>
+    <string name="sign_in_title">Welcome back</string>
+    <string name="sign_in_text">Use the email and password of your Kanz account.</string>
+    <string name="forgot_password">Forgot password?</string>
+    <string name="forgot_title">Get back into Kanz</string>
+    <string name="forgot_text">Write your email and we’ll send you a code.</string>
+    <string name="reset_title">Choose a new password</string>
+    <string name="reset_text">If this email has an account, a code is on its way to</string>
+    <string name="code">Code</string>
+    <string name="new_password">New password</string>
+    <string name="current_password">Current password</string>
+    <string name="change_password">Change password</string>
+    <string name="password_changed">Password changed. Sign in again.</string>
+
+    <!-- PIN -->
+    <string name="pin_create">Create your PIN</string>
+    <string name="pin_create_text">4 digits for this phone. You’ll use it to open Kanz and approve payments.</string>
+    <string name="pin_repeat">Type it once more</string>
+    <string name="pin_repeat_text">So we know it’s the one you want.</string>
+    <string name="pin_no_match">The two PINs don’t match. Start again.</string>
+    <string name="pin_weak">This PIN is easy to guess. Pick another one.</string>
+    <string name="pin_old">Enter your current PIN</string>
+    <string name="pin_changed">PIN changed</string>
+    <string name="pin_digits">%1$s of 4 digits entered</string>
+    <string name="morning">Good morning, %1$s</string>
+    <string name="afternoon">Good afternoon, %1$s</string>
+    <string name="evening">Good evening, %1$s</string>
+    <string name="pin_enter">Enter your PIN</string>
+    <string name="pin_wait">Too many tries. Wait %1$s.</string>
+    <string name="use_fingerprint">Use fingerprint</string>
+    <string name="use_face">Use Face ID</string>
+    <string name="forgot_pin">Forgot PIN?</string>
+    <string name="forgot_pin_text">Sign in again with your email and password, then choose a new PIN.</string>
+    <string name="approve_title">Approve with your PIN</string>
+    <string name="approve_biometric">Approve in Kanz</string>
+    <string name="unlock_biometric">Open Kanz</string>
+    <string name="use_pin">Use PIN</string>
+    <string name="biometric_off">Turn on the fingerprint again in Security.</string>
+
+    <!-- Problems -->
+    <string name="server_off_title">Kanz is resting</string>
+    <string name="server_off">The Kanz server is off right now. It runs on the developer’s computer. Try again later.</string>
+    <string name="phone_offline_title">You’re offline</string>
+    <string name="phone_offline">You’re offline. Your data is saved on this phone.</string>
+    <string name="phone_offline_first">Connect to the internet to open Kanz.</string>
+    <string name="last_updated">Last updated: %1$s</string>
+    <string name="offline_actions">Payments are paused until the connection is back.</string>
+    <string name="err_general">Something went wrong. Try again.</string>
+    <string name="err_not_saved">Nothing was changed.</string>
+    <string name="err_payment">The payment didn’t go through. No money left your account.</string>
+    <string name="err_payment_unknown">We couldn’t confirm this payment. Try again: it will never be paid twice.</string>
+    <string name="err_credentials">Wrong email or password.</string>
+    <string name="err_wrong_password">Wrong password.</string>
+    <string name="err_not_verified">Confirm your email first.</string>
+    <string name="err_code_wrong">This code isn’t right. Check it and try again.</string>
+    <string name="err_code_expired">This code has expired. Send a new one.</string>
+    <string name="err_code_tries">Too many tries. Send a new code.</string>
+    <string name="err_email">We couldn’t send the email. Try again.</string>
+    <string name="err_password_weak">This password is too common. Pick another one.</string>
+    <string name="err_demo">The demo account can’t change this.</string>
+    <string name="err_pin_wrong">Wrong PIN. %1$s tries left.</string>
+    <string name="err_pin_locked">Too many tries. Wait a moment.</string>
+    <string name="err_funds">You have %1$s available.</string>
+    <string name="err_same">You can’t send money to yourself.</string>
+    <string name="err_amount">Check the amount.</string>
+    <string name="err_paid">This is already paid.</string>
+    <string name="err_card_frozen">This card is frozen. Unfreeze it to pay.</string>
+    <string name="err_card_lost">This card was reported lost.</string>
+    <string name="err_card_daily">This goes over the card’s daily limit of %1$s.</string>
+    <string name="err_card_cash">This goes over the card’s daily cash limit of %1$s.</string>
+    <string name="err_card_monthly">This goes over the card’s monthly limit of %1$s.</string>
+    <string name="err_card_use">This card is turned off for this kind of payment.</string>
+    <string name="err_rate_old">The exchange rate is too old. Sending is paused until it’s updated.</string>
+    <string name="err_rate_changed">The exchange rate has just changed. Check the new amount.</string>
+    <string name="err_user">No one in Kanz has this ID.</string>
+    <string name="err_family">This person is already in a family account.</string>
+    <string name="err_read_only">You can only view this account.</string>
+    <string name="err_goal">Withdraw the money before you delete the goal.</string>
+    <string name="err_too_many">Too many tries. Wait a little and try again.</string>
+    <string name="err_forbidden">Only the owner can do this.</string>
+
+    <!-- Home -->
+    <string name="available_balance">Available balance</string>
+    <string name="toggle_balance">Show or hide the balance</string>
+    <string name="copy_card">Copy card number ending %1$s</string>
+    <string name="spent_in">%1$s spent in %2$s</string>
+    <string name="send">Send</string>
+    <string name="request">Request</string>
+    <string name="pay_bills">Pay bills</string>
+    <string name="scan">Scan</string>
+    <string name="savings_goals">Savings goals</string>
+    <string name="percent_saved">%1$s% saved</string>
+    <string name="start_goal">Start a goal</string>
+    <string name="start_goal_text">Save a little each month</string>
+    <string name="recent_activity">Recent activity</string>
+    <string name="notifications_count">Notifications, %1$s new</string>
+    <string name="empty_activity">No activity yet</string>
+    <string name="empty_activity_text">Your payments and transfers will show here.</string>
+    <string name="add_money">Add money</string>
+    <string name="requests_waiting">Someone asked you for money</string>
+    <string name="requests_waiting_text">See who and how much</string>
+
+    <!-- Family -->
+    <string name="shared_balance">Shared balance</string>
+    <string name="members">Members</string>
+    <string name="role_owner">Owner</string>
+    <string name="role_full">Full access</string>
+    <string name="role_view">View only</string>
+    <string name="family_settings">Account settings</string>
+    <string name="family_empty">One account for the family</string>
+    <string name="family_empty_text">Share a balance with people in Kanz. You choose who can pay and who can only look.</string>
+    <string name="family_create">Open a family account</string>
+    <string name="add_member">Add a member</string>
+    <string name="role">Role</string>
+    <string name="role_full_text">Can add money, send and pay</string>
+    <string name="role_view_text">Can only see the balance and activity</string>
+    <string name="leave_family">Leave this account</string>
+    <string name="remove_member">Remove from the account</string>
+
+    <!-- Send -->
+    <string name="send_money">Send money</string>
+    <string name="search_people">Name or Kanz ID</string>
+    <string name="favourites">Favourites</string>
+    <string name="send_abroad">Send abroad</string>
+    <string name="send_abroad_text">40+ countries</string>
+    <string name="split_bill">Split a bill</string>
+    <string name="split_bill_text">Ask friends to pay</string>
+    <string name="recent">Recent</string>
+    <string name="saved_people">Saved</string>
+    <string name="empty_people">No recipients yet</string>
+    <string name="empty_people_text">Add someone once and find them here next time.</string>
+    <string name="add_recipient">Add recipient</string>
+    <string name="new_recipient">New recipient</string>
+    <string name="new_recipient_title">Who do you want to add?</string>
+    <string name="new_recipient_text">Ask them for their Kanz ID. It’s in their profile.</string>
+    <string name="kanz_id">Kanz ID</string>
+    <string name="error_kanz_id">A Kanz ID starts with KZ and has 10 letters and digits.</string>
+    <string name="find">Find</string>
+    <string name="scan_code">Scan a code</string>
+    <string name="no_results">No results for “%1$s”</string>
+    <string name="no_results_text">Check the spelling or clear the filters.</string>
+    <string name="clear_filters">Clear filters</string>
+    <string name="send_to">Send to %1$s</string>
+    <string name="available">Available %1$s</string>
+    <string name="in_kanz">Kanz</string>
+    <string name="review_title">Check and send</string>
+    <string name="sending_to">You’re sending %1$s</string>
+    <string name="bank">Bank</string>
+    <string name="arrives">Arrives</string>
+    <string name="in_seconds">In seconds</string>
+    <string name="note_for">Note for %1$s</string>
+    <string name="instant_warning">Instant transfers can’t be cancelled. Only send to people you know.</string>
+    <string name="confirm_fingerprint">Confirm with fingerprint</string>
+    <string name="confirm_face">Confirm with Face ID</string>
+    <string name="confirm_pin">Confirm with PIN</string>
+    <string name="receipt_title">%1$s has the money</string>
+    <string name="receipt_abroad">On its way to %1$s</string>
+    <string name="new_balance">New balance</string>
+    <string name="share_receipt">Share receipt</string>
+    <string name="send_again">Send again</string>
+    <string name="approving">Approving</string>
+
+    <!-- Split and requests -->
+    <string name="split_title_label">What was it for?</string>
+    <string name="split_total">Total</string>
+    <string name="split_each">You and %1$s, %2$s each</string>
+    <string name="split_only_you">Choose who shares it</string>
+    <string name="who_was_there">Who was there?</string>
+    <string name="message">Message</string>
+    <string name="send_requests">Send requests</string>
+    <string name="split_share">%1$s asked you for %2$s in Kanz for “%3$s”.</string>
+    <string name="requests">Requests</string>
+    <string name="requests_in">You were asked</string>
+    <string name="requests_out">You asked</string>
+    <string name="request_paid">Paid</string>
+    <string name="request_waiting">Waiting</string>
+    <string name="request_declined">Declined</string>
+    <string name="request_cancelled">Cancelled</string>
+    <string name="pay">Pay</string>
+    <string name="decline">Decline</string>
+    <string name="cancel_request">Cancel request</string>
+    <string name="empty_requests">No requests</string>
+    <string name="empty_requests_text">When you split a bill, you’ll see who has paid here.</string>
+    <string name="new_request">New request</string>
+
+    <!-- Scan -->
+    <string name="scan_and_pay">Scan and pay</string>
+    <string name="my_code">My code</string>
+    <string name="scan_hint">Point at a friend’s Kanz code</string>
+    <string name="enter_amount_instead">Enter amount instead</string>
+    <string name="choose_person_instead">Choose a person instead</string>
+    <string name="scan_unknown">This code isn’t from Kanz</string>
+    <string name="scan_permission">Kanz needs the camera to read codes</string>
+    <string name="scan_permission_text">Nothing is recorded or sent. The code is read on your phone.</string>
+    <string name="allow_camera">Allow camera</string>
+    <string name="open_settings">Open settings</string>
+    <string name="no_camera">This phone has no camera Kanz can use</string>
+    <string name="torch">Torch</string>
+    <string name="my_code_hint">Friends can scan this to send you money</string>
+    <string name="share_code">Share my Kanz ID</string>
+    <string name="share_code_text">My Kanz ID is %1$s</string>
+
+    <!-- Abroad -->
+    <string name="you_send">You send</string>
+    <string name="person_gets">%1$s gets</string>
+    <string name="recipient_gets">They get</string>
+    <string name="slide_amount">Slide to change the amount</string>
+    <string name="exchange_rate">Exchange rate</string>
+    <string name="rate_time">Rate updated: %1$s</string>
+    <string name="total_from_account">Total from your account</string>
+    <string name="arrives_tomorrow">Tomorrow</string>
+    <string name="recipient">Recipient</string>
+    <string name="change">Change</string>
+    <string name="bank_in">Bank account in %1$s</string>
+    <string name="last_rate">Last rate: %1$s. Connect to update it.</string>
+    <string name="country">Country</string>
+    <string name="choose_country">Choose a country</string>
+    <string name="abroad_new_title">Who gets the money?</string>
+    <string name="abroad_new_text">Kanz makes up the account number. Never write real bank details here.</string>
+    <string name="delete_recipient">Delete recipient</string>
+
+    <!-- Add money -->
+    <string name="add_money_text">Record money you added. No real money moves.</string>
+    <string name="where_from">Where from?</string>
+    <string name="source_manual">Record it yourself</string>
+    <string name="source_manual_text">Into your Kanz balance at once</string>
+    <string name="source_ask">Ask someone</string>
+    <string name="source_ask_text">Send a payment request</string>
+    <string name="into">Into</string>
+    <string name="less">Less</string>
+    <string name="more">More</string>
+    <string name="amount">Amount</string>
+
+    <!-- Cards -->
+    <string name="cards">Cards</string>
+    <string name="new_card_short">New card</string>
+    <string name="card_debit">Debit</string>
+    <string name="card_main">Main debit card</string>
+    <string name="details">Details</string>
+    <string name="freeze">Freeze</string>
+    <string name="unfreeze">Unfreeze</string>
+    <string name="frozen">Frozen</string>
+    <string name="limits">Limits</string>
+    <string name="pin">PIN</string>
+    <string name="on_this_card">On this card</string>
+    <string name="empty_card_activity">Nothing on this card yet</string>
+    <string name="empty_card_activity_text">Payments with this card will show here.</string>
+    <string name="empty_cards">No cards yet</string>
+    <string name="empty_cards_text">Make a virtual card in a few seconds.</string>
+    <string name="create_card">Create card</string>
+    <string name="card_number">Card</string>
+    <string name="card_holder">Name on card</string>
+    <string name="card_expires">Expires %1$s</string>
+    <string name="card_expiry">Expiry</string>
+    <string name="card_no_number">Kanz cards only have four digits, so there is no full number to steal.</string>
+    <string name="card_pin_title">Card PIN</string>
+    <string name="card_pin_text">It hides again in %1$s seconds.</string>
+    <string name="pay_with_card">Pay with this card</string>
+    <string name="pay_with_card_text">Try a purchase and see limits and freezing at work</string>
+    <string name="limits_title">Limits and controls</string>
+    <string name="daily_limits">Daily limits</string>
+    <string name="shopping_limit">Shopping</string>
+    <string name="cash_limit">Cash withdrawal</string>
+    <string name="where_it_works">Where it works</string>
+    <string name="use_online">Online payments</string>
+    <string name="use_online_text">Shops and subscriptions</string>
+    <string name="use_contactless">Contactless</string>
+    <string name="use_contactless_text">Tap to pay in stores</string>
+    <string name="use_abroad">Payments abroad</string>
+    <string name="use_abroad_text">Outside Saudi Arabia</string>
+    <string name="use_cash">Cash machines</string>
+    <string name="use_cash_text">Withdraw with your PIN</string>
+    <string name="report_lost">Report lost or stolen</string>
+    <string name="report_lost_title">Report this card?</string>
+    <string name="report_lost_text">It stops working now and can’t be turned on again. We’ll make you a new one with new digits.</string>
+    <string name="card_replaced">Your new card is ready</string>
+    <string name="limit_saved">Limit saved</string>
+    <string name="new_card">New virtual card</string>
+    <string name="card_name">Card name</string>
+    <string name="monthly_limit">Monthly limit</string>
+    <string name="new_card_tip">Use a separate card for each site. If one leaks, delete it and your main card stays safe.</string>
+    <string name="color_pomegranate">Pomegranate</string>
+    <string name="color_palm">Palm</string>
+    <string name="color_saffron">Saffron</string>
+    <string name="purchase_title">Pay with card</string>
+    <string name="merchant">Shop name</string>
+    <string name="category">Category</string>
+    <string name="how_paid">How?</string>
+    <string name="card_position">Card %1$s of %2$s</string>
+    <string name="next_card">Next card</string>
+
+    <!-- Payments -->
+    <string name="payments">Payments</string>
+    <string name="due_this_week">Due this week</string>
+    <string name="nothing_due">Nothing due this week</string>
+    <string name="pay_now">Pay now</string>
+    <string name="bills">Bills</string>
+    <string name="government">Government</string>
+    <string name="top_up">Top-up</string>
+    <string name="education">Education</string>
+    <string name="rent">Rent</string>
+    <string name="donate">Donate</string>
+    <string name="abroad">Abroad</string>
+    <string name="scheduled">Scheduled</string>
+    <string name="manage">Manage</string>
+    <string name="auto_pay_on">Auto-pay on %1$s</string>
+    <string name="stop_repeat">Stop this monthly top-up?</string>
+    <string name="stop">Stop</string>
+    <string name="pick_bills">Pick what to pay today</string>
+    <string name="due">Due %1$s</string>
+    <string name="due_today">Due today</string>
+    <string name="due_tomorrow">Due tomorrow</string>
+    <string name="overdue">Overdue since %1$s</string>
+    <string name="bill_paid_up">Nothing to pay now</string>
+    <string name="bill_lower">Your %1$s bill is lower than last month. See why.</string>
+    <string name="pay_selected">Pay selected bills</string>
+    <string name="pay_with">Pay with</string>
+    <string name="empty_bills">No bills yet</string>
+    <string name="empty_bills_text">Add a bill and we’ll remind you before it’s due.</string>
+    <string name="add_bill">Add bill</string>
+    <string name="new_biller_title">What do you pay for?</string>
+    <string name="biller_name">Name</string>
+    <string name="account_number">Account number</string>
+    <string name="account_number_hint">Make one up. Don’t use a real one.</string>
+    <string name="due_date">Due date</string>
+    <string name="usage">Usage</string>
+    <string name="repeats_monthly">Comes every month</string>
+    <string name="repeats_monthly_text">The next bill is made for you</string>
+    <string name="last_months">Last 6 months</string>
+    <string name="history_later">Your history will show here</string>
+    <string name="pay_auto">Pay automatically</string>
+    <string name="pay_auto_text">One day before it’s due</string>
+    <string name="pay_amount">Pay %1$s</string>
+    <string name="delete_biller">Delete this biller</string>
+    <string name="delete_biller_text">Its past payments stay in Activity.</string>
+    <string name="add_new_bill">Add a new bill</string>
+    <string name="kind_electricity">Electricity</string>
+    <string name="kind_water">Water</string>
+    <string name="kind_internet">Internet</string>
+    <string name="kind_mobile">Mobile</string>
+    <string name="kind_education">Education</string>
+    <string name="kind_rent">Rent</string>
+    <string name="kind_donation">Donation</string>
+    <string name="kind_other">Other</string>
+
+    <!-- Top-up -->
+    <string name="mobile_top_up">Mobile top-up</string>
+    <string name="mobile_number">Mobile number</string>
+    <string name="error_mobile">9 digits, starting with 5.</string>
+    <string name="operator">Operator</string>
+    <string name="operator_hint">Write its name</string>
+    <string name="how_much">How much?</string>
+    <string name="repeat_monthly">Repeat every month</string>
+    <string name="on_day">On day %1$s</string>
+    <string name="tax">Tax</string>
+    <string name="included">Included</string>
+    <string name="top_up_amount">Top up %1$s</string>
+    <string name="all_done">All done</string>
+    <string name="all_done_text">Your payment went through. The receipt is saved in Activity.</string>
+    <string name="money_added_text">The money is in your balance.</string>
+    <string name="back_home">Back to home</string>
+    <string name="see_in_activity">See in Activity</string>
+
+    <!-- Government -->
+    <string name="government_title">Government</string>
+    <string name="your_reminders">Your reminders</string>
+    <string name="to_pay">%1$s to pay</string>
+    <string name="needs_attention">Needs attention</string>
+    <string name="all_services">All services</string>
+    <string name="gov_concept">Your own reminders in a concept app. Nothing is sent to any authority.</string>
+    <string name="doc_passport">Passport renewal</string>
+    <string name="doc_national_id">National ID and Iqama</string>
+    <string name="doc_visa">Visas</string>
+    <string name="doc_licence">Driving licence</string>
+    <string name="doc_vehicle">Vehicle registration</string>
+    <string name="doc_municipality">Municipality</string>
+    <string name="doc_court">Court payments</string>
+    <string name="doc_national_id_text">Renew or replace</string>
+    <string name="doc_visa_text">Exit and re-entry, visit</string>
+    <string name="doc_licence_text">Renewal fees</string>
+    <string name="doc_municipality_text">Permits and fees</string>
+    <string name="doc_court_text">Fees and settlements</string>
+    <string name="doc_passport_text">For you and your family</string>
+    <string name="doc_vehicle_text">Yearly renewal</string>
+    <string name="expires_on">Expires %1$s</string>
+    <string name="expired_on">Expired %1$s</string>
+    <string name="empty_reminders">No reminders yet</string>
+    <string name="empty_reminders_text">Add a document to know before it expires.</string>
+    <string name="add_document">Add document</string>
+    <string name="document">Document</string>
+    <string name="document_kind">What is it?</string>
+    <string name="document_person">Whose is it?</string>
+    <string name="expiry_date">Expiry date</string>
+    <string name="renewal_fee">Renewal fee</string>
+    <string name="valid_years">Years it adds</string>
+    <string name="long_option">Longer option</string>
+    <string name="long_option_text">A second choice with more years</string>
+    <string name="delivery_fee">Delivery fee</string>
+    <string name="whose">Whose is it?</string>
+    <string name="valid_for">Valid for</string>
+    <string name="delivery">Delivery</string>
+    <string name="delivery_home">Home delivery</string>
+    <string name="delivery_text">Add it to the fee</string>
+    <string name="own_record">This is your own record, not a payment to an authority.</string>
+    <string name="pay_and_renew">Pay and renew</string>
+    <string name="delete_document">Delete this document</string>
+
+    <!-- Fines -->
+    <string name="traffic_fines">Traffic fines</string>
+    <string name="plate">Plate %1$s</string>
+    <string name="plate_label">Plate digits</string>
+    <string name="object_">Object</string>
+    <string name="objection_sent">Objection saved</string>
+    <string name="objection_text">Write why. The note stays in Kanz.</string>
+    <string name="paid_earlier">Paid earlier</string>
+    <string name="paid_on">Paid %1$s</string>
+    <string name="empty_fines">No fines</string>
+    <string name="empty_fines_text">Drive safe.</string>
+    <string name="add_fine">Add a fine</string>
+    <string name="fine_kind">What happened?</string>
+    <string name="fine_speeding">Speeding</string>
+    <string name="fine_parking">Parking</string>
+    <string name="fine_lane">Lane change</string>
+    <string name="fine_red_light">Red light</string>
+    <string name="fine_other">Other</string>
+    <string name="place">Place</string>
+    <string name="vehicle">Vehicle</string>
+    <string name="pay_fine">Pay fine</string>
+    <string name="pay_both_fines">Pay both fines</string>
+    <string name="pay_all_fines">Pay all %1$s fines</string>
+
+    <!-- Activity -->
+    <string name="activity">Activity</string>
+    <string name="export">Export</string>
+    <string name="search_activity">Shop, person or amount</string>
+    <string name="filter_all">All</string>
+    <string name="filter_out">Money out</string>
+    <string name="filter_in">Money in</string>
+    <string name="see_month">See where %1$s went</string>
+    <string name="transaction">Transaction</string>
+    <string name="status">Status</string>
+    <string name="completed">Completed</string>
+    <string name="paid_by">Paid by</string>
+    <string name="card_used">Card</string>
+    <string name="account">Account</string>
+    <string name="they_got">They got</string>
+    <string name="cat_income">Income</string>
+    <string name="cat_transfer">Transfer</string>
+    <string name="cat_saving">Saving</string>
+    <string name="cat_groceries">Groceries</string>
+    <string name="cat_bills">Bills</string>
+    <string name="cat_eating_out">Eating out</string>
+    <string name="cat_transport">Transport</string>
+    <string name="cat_shopping">Shopping</string>
+    <string name="cat_government">Government</string>
+    <string name="cat_education">Education</string>
+    <string name="cat_rent">Rent</string>
+    <string name="cat_donation">Donations</string>
+    <string name="cat_top_up">Mobile</string>
+    <string name="cat_other">Other</string>
+    <string name="tx_added">Money added</string>
+    <string name="tx_goal_in">Saving for %1$s</string>
+    <string name="tx_goal_out">From goal %1$s</string>
+
+    <!-- Insights -->
+    <string name="insights">Insights</string>
+    <string name="budgets">Budgets</string>
+    <string name="spent_month">Spent in %1$s</string>
+    <string name="top_categories">Top categories in %1$s</string>
+    <string name="empty_insights">Nothing to compare yet</string>
+    <string name="empty_insights_text">Spend from Kanz and your months will build up here.</string>
+    <string name="nothing_spent">Nothing spent this month</string>
+    <string name="new_budget">New budget</string>
+    <string name="edit_budget">Edit budget</string>
+    <string name="left_to_spend">Left to spend</string>
+    <string name="over_budget">Over budget</string>
+    <string name="left_amount">%1$s left</string>
+    <string name="over_amount">%1$s over</string>
+    <string name="used_percent">%1$s percent of the budget used</string>
+    <string name="empty_budgets">No budgets yet</string>
+    <string name="empty_budgets_text">Set a limit for what you spend most on.</string>
+    <string name="suggested">From your spending</string>
+    <string name="suggested_text">%1$s in your highest month</string>
+    <string name="limit_month">Limit each month</string>
+
+    <!-- Goals -->
+    <string name="saved_so_far">Saved so far</string>
+    <string name="new_goal">New goal</string>
+    <string name="start_new_goal">Start a new goal</string>
+    <string name="edit_goal">Edit goal</string>
+    <string name="what_saving">What are you saving for?</string>
+    <string name="empty_goals_text">Start with something small.</string>
+    <string name="goal_done">Done</string>
+    <string name="goal_name">Goal name</string>
+    <string name="target">Target</string>
+    <string name="months">Months</string>
+    <string name="each_month">Put aside each month</string>
+    <string name="create_goal">Create goal</string>
+    <string name="on_track">On track for %1$s</string>
+    <string name="no_date_yet">Two deposits and we’ll guess the date</string>
+    <string name="goal_reached">You did it. The whole amount is saved.</string>
+    <string name="save_monthly">Save %1$s every month</string>
+    <string name="save_monthly_text">On day %1$s, from your main account</string>
+    <string name="history">History</string>
+    <string name="withdraw">Withdraw</string>
+    <string name="monthly_saving">Monthly saving</string>
+    <string name="deposit">Deposit</string>
+    <string name="withdrawal">Withdrawal</string>
+    <string name="goal_deposit_title">Add to %1$s</string>
+    <string name="goal_withdraw_title">Take out of %1$s</string>
+    <string name="delete_goal">Delete goal</string>
+    <string name="empty_goal_history">No deposits yet</string>
+    <string name="photo_trip">Trip</string>
+    <string name="photo_laptop">Laptop</string>
+    <string name="photo_emergency">Emergency</string>
+    <string name="photo_home">Home</string>
+    <string name="photo_none">No photo</string>
+
+    <!-- Notifications -->
+    <string name="notifications">Notifications</string>
+    <string name="notification_settings">Notification settings</string>
+    <string name="new_ones">New</string>
+    <string name="earlier">Earlier</string>
+    <string name="empty_notifications">You’re all caught up</string>
+    <string name="empty_notifications_text">We’ll tell you when something needs you.</string>
+    <string name="notify_money">Money and requests</string>
+    <string name="notify_money_text">Money received, requests, family</string>
+    <string name="notify_bills">Bills and documents</string>
+    <string name="notify_bills_text">Due dates and automatic payments</string>
+    <string name="notify_planning">Budgets and goals</string>
+    <string name="notify_planning_text">Limits passed and progress</string>
+    <string name="notify_security">Security</string>
+    <string name="notify_security_text">Always on</string>
+    <string name="phone_reminders">Reminders on this phone</string>
+    <string name="phone_reminders_text">A day before a bill is due</string>
+    <string name="notice_bill_due">%1$s is due %2$s</string>
+    <string name="notice_bill_due_text">%1$s to pay.</string>
+    <string name="notice_bill_due_auto">%1$s. It will be paid automatically.</string>
+    <string name="notice_bill_paid">%1$s paid</string>
+    <string name="notice_bill_paid_text">%1$s was paid automatically.</string>
+    <string name="notice_bill_failed">%1$s wasn’t paid</string>
+    <string name="notice_bill_failed_text">There wasn’t enough money for %1$s. Pay it yourself.</string>
+    <string name="notice_top_up">%1$s topped up</string>
+    <string name="notice_top_up_text">%1$s, your monthly top-up.</string>
+    <string name="notice_top_up_failed">%1$s top-up didn’t go through</string>
+    <string name="notice_budget">%1$s is over budget</string>
+    <string name="notice_budget_text">You’ve spent %1$s of %2$s this month.</string>
+    <string name="notice_money">%1$s sent you money</string>
+    <string name="notice_money_text">%1$s is in your main account.</string>
+    <string name="notice_goal">%1$s is %2$s% there</string>
+    <string name="notice_goal_text">Another %1$s to go.</string>
+    <string name="notice_goal_reached">%1$s is complete</string>
+    <string name="notice_saving_failed">%1$s: this month’s saving didn’t go through</string>
+    <string name="notice_not_enough">There wasn’t enough money in your account.</string>
+    <string name="notice_document">%1$s expires soon</string>
+    <string name="notice_document_text">%1$s, %2$s. Renew it from Government.</string>
+    <string name="notice_sign_in">New sign-in</string>
+    <string name="notice_sign_in_text">%1$s. Not you? Lock your account.</string>
+    <string name="notice_request">%1$s asked you for money</string>
+    <string name="notice_request_text">%1$s for %2$s.</string>
+    <string name="notice_request_paid">%1$s paid you</string>
+    <string name="notice_card">%1$s is ready</string>
+    <string name="notice_card_text">Use the card ending %1$s for websites and apps.</string>
+    <string name="notice_family">You’re in %1$s’s family account</string>
+    <string name="notice_family_text">Open it from your home screen.</string>
+    <string name="notice_password">Your password changed</string>
+    <string name="notice_password_text">Every other phone was signed out.</string>
+    <string name="your_card">Your card</string>
+
+    <!-- Profile -->
+    <string name="demo">Demo</string>
+    <string name="your_kanz_id">Your Kanz ID</string>
+    <string name="copy_kanz_id">Copy Kanz ID</string>
+    <string name="personal_details">Personal details</string>
+    <string name="personal_details_text">Name, email, mobile</string>
+    <string name="security">Security</string>
+    <string name="security_text">PIN, fingerprint, devices</string>
+    <string name="language">Language</string>
+    <string name="language_text">English. Tap for</string>
+    <string name="no_new">Nothing new</string>
+    <string name="help">Help</string>
+    <string name="help_text">Common questions and email</string>
+    <string name="sign_out">Sign out</string>
+    <string name="sign_out_title">Sign out of this phone?</string>
+    <string name="sign_out_text">The data saved here is deleted. Your account stays.</string>
+    <string name="email_fixed">Your email is how you sign in.</string>
+    <string name="mobile_text">Only used to fill in the top-up screen.</string>
+    <string name="delete_account">Delete my account</string>
+    <string name="delete_account_text">This can’t be undone. Your name, email, cards, goals and reminders are deleted.</string>
+    <string name="saved">Saved</string>
+
+    <!-- Security -->
+    <string name="protected">Your account is protected</string>
+    <string name="protected_text">PIN and %1$s are on</string>
+    <string name="protect_more">Add one more step</string>
+    <string name="protect_more_text">Turn on the fingerprint to approve faster and safer.</string>
+    <string name="protect_pin_only">Protected by your PIN</string>
+    <string name="protect_pin_only_text">This phone has no fingerprint set up.</string>
+    <string name="signing_in">Signing in</string>
+    <string name="fingerprint">Fingerprint</string>
+    <string name="face_id">Face ID</string>
+    <string name="fingerprint_text">Open Kanz and approve payments</string>
+    <string name="hide_balances">Hide balances</string>
+    <string name="hide_balances_text">Until you tap to show them</string>
+    <string name="block_screenshots">Block screenshots</string>
+    <string name="block_screenshots_text">On screens with card details</string>
+    <string name="change_pin">Change PIN</string>
+    <string name="last_changed">Last changed: %1$s</string>
+    <string name="your_devices">Your devices</string>
+    <string name="this_phone">This phone</string>
+    <string name="active_now">active now</string>
+    <string name="last_seen">Last used %1$s</string>
+    <string name="sign_out_all">Sign out everywhere</string>
+    <string name="sign_out_all_text">Every phone, this one too, needs your email and password again.</string>
+    <string name="lock_account">Lock my account</string>
+
+    <!-- Help -->
+    <string name="help_title">How can we help?</string>
+    <string name="email_us">Email us</string>
+    <string name="faq_real_q">Is my money real?</string>
+    <string name="faq_real_a">No. Kanz is a portfolio project. Balances, cards and payments only exist inside the app.</string>
+    <string name="faq_server_q">Why does it say the server is off?</string>
+    <string name="faq_server_a">The server runs on the developer’s computer. When it’s off you can still see your saved data, and payments wait until it’s back.</string>
+    <string name="faq_send_q">How do I send money to someone?</string>
+    <string name="faq_send_a">Ask for their Kanz ID or scan the code in Scan and pay. Kanz never finds people by email or phone number.</string>
+    <string name="faq_wrong_q">I sent money to the wrong person</string>
+    <string name="faq_wrong_a">Transfers are instant and can’t be cancelled. Use Request to ask for it back.</string>
+    <string name="faq_card_q">I lost my card</string>
+    <string name="faq_card_a">Open Cards, then Limits, and choose Report lost or stolen. You get a new card at once.</string>
+    <string name="faq_pin_q">I forgot my PIN</string>
+    <string name="faq_pin_a">Choose Forgot PIN on the unlock screen, sign in with your email and password, and make a new one.</string>
+
+    <!-- Dates -->
+    <string name="pick_date">Choose a date</string>
+    <string name="previous_month">Previous month</string>
+    <string name="next_month">Next month</string>
+    <string name="previous_year">Previous year</string>
+    <string name="next_year">Next year</string>
+
+    <!-- Countries -->
+    <string name="country_eg">Egypt</string>
+    <string name="country_in">India</string>
+    <string name="country_pk">Pakistan</string>
+    <string name="country_bd">Bangladesh</string>
+    <string name="country_ph">Philippines</string>
+    <string name="country_id">Indonesia</string>
+    <string name="country_lk">Sri Lanka</string>
+    <string name="country_np">Nepal</string>
+    <string name="country_jo">Jordan</string>
+    <string name="country_ae">United Arab Emirates</string>
+    <string name="country_kw">Kuwait</string>
+    <string name="country_bh">Bahrain</string>
+    <string name="country_qa">Qatar</string>
+    <string name="country_om">Oman</string>
+    <string name="country_ma">Morocco</string>
+    <string name="country_tn">Tunisia</string>
+    <string name="country_tr">Türkiye</string>
+    <string name="country_gb">United Kingdom</string>
+    <string name="country_us">United States</string>
+    <string name="country_ca">Canada</string>
+    <string name="country_au">Australia</string>
+    <string name="country_ch">Switzerland</string>
+    <string name="country_se">Sweden</string>
+    <string name="country_jp">Japan</string>
+    <string name="country_cn">China</string>
+    <string name="country_my">Malaysia</string>
+    <string name="country_sg">Singapore</string>
+    <string name="country_kr">South Korea</string>
+    <string name="country_za">South Africa</string>
+    <string name="country_ke">Kenya</string>
+    <string name="country_de">Germany</string>
+    <string name="country_fr">France</string>
+    <string name="country_es">Spain</string>
+    <string name="country_it">Italy</string>
+    <string name="country_nl">Netherlands</string>
+    <string name="country_ie">Ireland</string>
+    <string name="country_at">Austria</string>
+    <string name="country_be">Belgium</string>
+    <string name="country_pt">Portugal</string>
+    <string name="country_gr">Greece</string>
+    <string name="country_fi">Finland</string>
+
+    <string-array name="months_short">
+        <item>Jan</item>
+        <item>Feb</item>
+        <item>Mar</item>
+        <item>Apr</item>
+        <item>May</item>
+        <item>Jun</item>
+        <item>Jul</item>
+        <item>Aug</item>
+        <item>Sep</item>
+        <item>Oct</item>
+        <item>Nov</item>
+        <item>Dec</item>
+    </string-array>
+    <string-array name="months_long">
+        <item>January</item>
+        <item>February</item>
+        <item>March</item>
+        <item>April</item>
+        <item>May</item>
+        <item>June</item>
+        <item>July</item>
+        <item>August</item>
+        <item>September</item>
+        <item>October</item>
+        <item>November</item>
+        <item>December</item>
+    </string-array>
+    <string-array name="days_short">
+        <item>Mon</item>
+        <item>Tue</item>
+        <item>Wed</item>
+        <item>Thu</item>
+        <item>Fri</item>
+        <item>Sat</item>
+        <item>Sun</item>
+    </string-array>
+    <string-array name="days_letter">
+        <item>M</item>
+        <item>T</item>
+        <item>W</item>
+        <item>T</item>
+        <item>F</item>
+        <item>S</item>
+        <item>S</item>
+    </string-array>
+    <plurals name="bills_count">
+        <item quantity="one">%1$d bill</item>
+        <item quantity="other">%1$d bills</item>
+    </plurals>
+    <plurals name="friends">
+        <item quantity="one">%1$d friend</item>
+        <item quantity="other">%1$d friends</item>
+    </plurals>
+    <plurals name="fines_count">
+        <item quantity="one">%1$d traffic fine</item>
+        <item quantity="other">%1$d traffic fines</item>
+    </plurals>
+    <plurals name="expires_days">
+        <item quantity="one">Expires in %1$d day</item>
+        <item quantity="other">Expires in %1$d days</item>
+    </plurals>
+    <plurals name="years">
+        <item quantity="one">%1$d year</item>
+        <item quantity="other">%1$d years</item>
+    </plurals>
+    <plurals name="budget_days">
+        <item quantity="one">%1$d day until your budget restarts</item>
+        <item quantity="other">%1$d days until your budget restarts</item>
+    </plurals>
+    <plurals name="new_notices">
+        <item quantity="one">%1$d new</item>
+        <item quantity="other">%1$d new</item>
+    </plurals>
+</resources>

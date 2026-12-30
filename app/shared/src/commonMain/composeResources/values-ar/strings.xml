@@ -1,0 +1,881 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- General -->
+    <string name="app_name">كنز</string>
+    <string name="back">رجوع</string>
+    <string name="close">إغلاق</string>
+    <string name="cancel">إلغاء</string>
+    <string name="continue_">متابعة</string>
+    <string name="save">حفظ</string>
+    <string name="done">تم</string>
+    <string name="retry">حاول مرة أخرى</string>
+    <string name="see_all">عرض الكل</string>
+    <string name="undo">تراجع</string>
+    <string name="delete">حذف</string>
+    <string name="remove">إزالة</string>
+    <string name="add">إضافة</string>
+    <string name="not_now">ليس الآن</string>
+    <string name="search">بحث</string>
+    <string name="optional">اختياري</string>
+    <string name="total">الإجمالي</string>
+    <string name="from">من</string>
+    <string name="to">إلى</string>
+    <string name="fee">الرسوم</string>
+    <string name="free">مجانًا</string>
+    <string name="note">ملاحظة</string>
+    <string name="date">التاريخ</string>
+    <string name="today">اليوم</string>
+    <string name="yesterday">أمس</string>
+    <string name="tomorrow">غدًا</string>
+    <string name="at_time">%1$s، %2$s</string>
+    <string name="date_time">%1$s، %2$s</string>
+    <string name="list_two">%1$s، %2$s</string>
+    <string name="amount_of">%1$s من %2$s</string>
+    <string name="reference">المرجع</string>
+    <string name="main_account">الحساب الرئيسي</string>
+    <string name="family_account">الحساب العائلي</string>
+    <string name="you">أنت</string>
+    <string name="me">أنا</string>
+    <string name="concept_line">تطبيق تجريبي وليس بنكًا حقيقيًا.</string>
+    <string name="loading">جارٍ التحميل</string>
+    <string name="copied">تم النسخ</string>
+    <string name="hidden_amount">مبلغ مخفي</string>
+    <string name="tab_home">الرئيسية</string>
+    <string name="tab_cards">البطاقات</string>
+    <string name="tab_payments">المدفوعات</string>
+    <string name="tab_insights">التحليل</string>
+    <string name="tab_profile">حسابي</string>
+    <string name="navigation">التنقل</string>
+    <string name="show_password">إظهار كلمة المرور</string>
+    <string name="hide_password">إخفاء كلمة المرور</string>
+
+    <!-- Welcome -->
+    <string name="welcome_title">كل أموالك\nمحفوظة ككنز</string>
+    <string name="welcome_text">أنفق وادّخر وسدّد الفواتير والرسوم الحكومية من حساب واحد.</string>
+    <string name="open_account">افتح حسابًا</string>
+    <string name="have_account">لدي حساب</string>
+    <string name="try_demo">جرّب الحساب التجريبي</string>
+    <string name="sign_up_closed">فتح الحسابات متوقف الآن. يمكنك تجربة التطبيق بالحساب التجريبي.</string>
+
+    <!-- Sign up -->
+    <string name="open_account_bar">فتح حساب</string>
+    <string name="sign_up_title">لنبدأ بك</string>
+    <string name="sign_up_text">ستستخدم هذا البريد وكلمة المرور على أي هاتف.</string>
+    <string name="full_name">الاسم الكامل</string>
+    <string name="email">البريد الإلكتروني</string>
+    <string name="password">كلمة المرور</string>
+    <string name="password_hint">10 أحرف على الأقل</string>
+    <string name="agree_terms">أعلم أن كنز تطبيق تجريبي ولا يتعامل بأموال حقيقية.</string>
+    <string name="send_code">أرسل لي الرمز</string>
+    <string name="error_name">اكتب حرفين على الأقل.</string>
+    <string name="error_email">تحقق من البريد الإلكتروني.</string>
+    <string name="error_password">استخدم 10 أحرف على الأقل.</string>
+    <string name="error_field">تحقق من هذا الحقل.</string>
+    <string name="error_amount">اكتب مبلغًا مثل 120 أو 99.50.</string>
+
+    <!-- Code -->
+    <string name="code_title">أدخل الرمز المكوّن من 6 أرقام</string>
+    <string name="code_sent_to">أرسلناه بالبريد إلى</string>
+    <string name="code_new_in">رمز جديد خلال %1$s</string>
+    <string name="code_new">أرسل رمزًا جديدًا</string>
+    <string name="code_checking">جارٍ التحقق…</string>
+    <string name="code_digit">الرقم %1$s</string>
+
+    <!-- Ready -->
+    <string name="ready_title">أهلًا يا %1$s</string>
+    <string name="ready_text">تم فتح حسابك، وبطاقتك الرقمية جاهزة للاستخدام.</string>
+    <string name="ready_text_back">تم تسجيل دخولك على هذا الهاتف.</string>
+    <string name="ready_biometric">الدخول بالبصمة</string>
+    <string name="ready_biometric_face">الدخول ببصمة الوجه</string>
+    <string name="ready_biometric_text">أسرع من كتابة الرمز</string>
+    <string name="ready_alerts">تنبيهات العمليات</string>
+    <string name="ready_alerts_text">اعرف كل عملية فور حدوثها</string>
+    <string name="ready_turn_on">فعّلها وانتقل للرئيسية</string>
+
+    <!-- Sign in -->
+    <string name="sign_in">تسجيل الدخول</string>
+    <string name="sign_in_title">أهلًا بعودتك</string>
+    <string name="sign_in_text">استخدم بريد حسابك في كنز وكلمة المرور.</string>
+    <string name="forgot_password">نسيت كلمة المرور؟</string>
+    <string name="forgot_title">استعادة الدخول إلى كنز</string>
+    <string name="forgot_text">اكتب بريدك وسنرسل لك رمزًا.</string>
+    <string name="reset_title">اختر كلمة مرور جديدة</string>
+    <string name="reset_text">إن كان لهذا البريد حساب، فالرمز في طريقه إلى</string>
+    <string name="code">الرمز</string>
+    <string name="new_password">كلمة المرور الجديدة</string>
+    <string name="current_password">كلمة المرور الحالية</string>
+    <string name="change_password">تغيير كلمة المرور</string>
+    <string name="password_changed">تغيّرت كلمة المرور. سجّل الدخول من جديد.</string>
+
+    <!-- PIN -->
+    <string name="pin_create">أنشئ رمزك السري</string>
+    <string name="pin_create_text">4 أرقام لهذا الهاتف، تفتح بها كنز وتعتمد العمليات.</string>
+    <string name="pin_repeat">اكتبه مرة أخرى</string>
+    <string name="pin_repeat_text">لنتأكد أنه الرمز الذي تريده.</string>
+    <string name="pin_no_match">الرمزان غير متطابقين. ابدأ من جديد.</string>
+    <string name="pin_weak">هذا الرمز سهل التخمين. اختر رمزًا آخر.</string>
+    <string name="pin_old">أدخل رمزك الحالي</string>
+    <string name="pin_changed">تم تغيير الرمز</string>
+    <string name="pin_digits">أُدخل %1$s من 4 أرقام</string>
+    <string name="morning">صباح الخير يا %1$s</string>
+    <string name="afternoon">مساء الخير يا %1$s</string>
+    <string name="evening">مساء الخير يا %1$s</string>
+    <string name="pin_enter">أدخل رمزك السري</string>
+    <string name="pin_wait">محاولات كثيرة. انتظر %1$s.</string>
+    <string name="use_fingerprint">استخدم البصمة</string>
+    <string name="use_face">استخدم بصمة الوجه</string>
+    <string name="forgot_pin">نسيت الرمز؟</string>
+    <string name="forgot_pin_text">سجّل الدخول من جديد ببريدك وكلمة المرور، ثم اختر رمزًا جديدًا.</string>
+    <string name="approve_title">اعتمد العملية برمزك</string>
+    <string name="approve_biometric">اعتماد في كنز</string>
+    <string name="unlock_biometric">فتح كنز</string>
+    <string name="use_pin">استخدم الرمز</string>
+    <string name="biometric_off">فعّل البصمة من جديد من صفحة الأمان.</string>
+
+    <!-- Problems -->
+    <string name="server_off_title">كنز في استراحة</string>
+    <string name="server_off">خادم كنز متوقف الآن، فهو يعمل على جهاز المطوّر. حاول مرة أخرى لاحقًا.</string>
+    <string name="phone_offline_title">لا يوجد اتصال</string>
+    <string name="phone_offline">لا يوجد اتصال. بياناتك محفوظة على هذا الهاتف.</string>
+    <string name="phone_offline_first">اتصل بالإنترنت لفتح كنز.</string>
+    <string name="last_updated">آخر تحديث: %1$s</string>
+    <string name="offline_actions">العمليات متوقفة حتى يعود الاتصال.</string>
+    <string name="err_general">حدث خطأ. حاول مرة أخرى.</string>
+    <string name="err_not_saved">لم يتغير شيء.</string>
+    <string name="err_payment">لم تتم العملية، ولم يُخصم أي مبلغ من حسابك.</string>
+    <string name="err_payment_unknown">لم نتمكن من تأكيد العملية. حاول مرة أخرى، فلن تُسدد مرتين.</string>
+    <string name="err_credentials">البريد أو كلمة المرور غير صحيحة.</string>
+    <string name="err_wrong_password">كلمة المرور غير صحيحة.</string>
+    <string name="err_not_verified">أكّد بريدك أولًا.</string>
+    <string name="err_code_wrong">الرمز غير صحيح. تحقق منه وحاول مرة أخرى.</string>
+    <string name="err_code_expired">انتهت صلاحية الرمز. أرسل رمزًا جديدًا.</string>
+    <string name="err_code_tries">محاولات كثيرة. أرسل رمزًا جديدًا.</string>
+    <string name="err_email">لم نتمكن من إرسال البريد. حاول مرة أخرى.</string>
+    <string name="err_password_weak">كلمة المرور شائعة جدًا. اختر غيرها.</string>
+    <string name="err_demo">لا يمكن تغيير هذا في الحساب التجريبي.</string>
+    <string name="err_pin_wrong">الرمز غير صحيح. المحاولات المتبقية: %1$s.</string>
+    <string name="err_pin_locked">محاولات كثيرة. انتظر قليلًا.</string>
+    <string name="err_funds">المتاح لديك %1$s.</string>
+    <string name="err_same">لا يمكنك التحويل إلى نفسك.</string>
+    <string name="err_amount">تحقق من المبلغ.</string>
+    <string name="err_paid">تم سداد هذا مسبقًا.</string>
+    <string name="err_card_frozen">هذه البطاقة مجمّدة. ألغِ التجميد للدفع.</string>
+    <string name="err_card_lost">تم الإبلاغ عن فقدان هذه البطاقة.</string>
+    <string name="err_card_daily">يتجاوز هذا الحد اليومي للبطاقة وهو %1$s.</string>
+    <string name="err_card_cash">يتجاوز هذا حد السحب اليومي للبطاقة وهو %1$s.</string>
+    <string name="err_card_monthly">يتجاوز هذا الحد الشهري للبطاقة وهو %1$s.</string>
+    <string name="err_card_use">هذه البطاقة موقوفة عن هذا النوع من الدفع.</string>
+    <string name="err_rate_old">سعر الصرف قديم. التحويل متوقف حتى يتم تحديثه.</string>
+    <string name="err_rate_changed">تغيّر سعر الصرف الآن. راجع المبلغ الجديد.</string>
+    <string name="err_user">لا يوجد في كنز من يحمل هذا المعرّف.</string>
+    <string name="err_family">هذا الشخص عضو في حساب عائلي.</string>
+    <string name="err_read_only">يمكنك عرض هذا الحساب فقط.</string>
+    <string name="err_goal">اسحب المبلغ قبل حذف الهدف.</string>
+    <string name="err_too_many">محاولات كثيرة. انتظر قليلًا ثم حاول.</string>
+    <string name="err_forbidden">هذا متاح للمالك فقط.</string>
+
+    <!-- Home -->
+    <string name="available_balance">الرصيد المتاح</string>
+    <string name="toggle_balance">إظهار الرصيد أو إخفاؤه</string>
+    <string name="copy_card">نسخ رقم البطاقة المنتهية بـ %1$s</string>
+    <string name="spent_in">أنفقت %1$s في %2$s</string>
+    <string name="send">تحويل</string>
+    <string name="request">طلب</string>
+    <string name="pay_bills">سداد</string>
+    <string name="scan">مسح</string>
+    <string name="savings_goals">أهداف الادخار</string>
+    <string name="percent_saved">ادّخرت %1$s%</string>
+    <string name="start_goal">ابدأ هدفًا</string>
+    <string name="start_goal_text">ادّخر القليل كل شهر</string>
+    <string name="recent_activity">آخر العمليات</string>
+    <string name="notifications_count">الإشعارات، %1$s جديدة</string>
+    <string name="empty_activity">لا توجد عمليات بعد</string>
+    <string name="empty_activity_text">ستظهر هنا مدفوعاتك وتحويلاتك.</string>
+    <string name="add_money">إضافة مبلغ</string>
+    <string name="requests_waiting">لديك طلب دفع</string>
+    <string name="requests_waiting_text">اعرف ممن وكم</string>
+
+    <!-- Family -->
+    <string name="shared_balance">الرصيد المشترك</string>
+    <string name="members">الأعضاء</string>
+    <string name="role_owner">المالك</string>
+    <string name="role_full">صلاحية كاملة</string>
+    <string name="role_view">عرض فقط</string>
+    <string name="family_settings">إعدادات الحساب</string>
+    <string name="family_empty">حساب واحد للعائلة</string>
+    <string name="family_empty_text">شارك رصيدًا مع أشخاص في كنز، وحدّد من يدفع ومن يشاهد فقط.</string>
+    <string name="family_create">افتح حسابًا عائليًا</string>
+    <string name="add_member">إضافة عضو</string>
+    <string name="role">الصلاحية</string>
+    <string name="role_full_text">يضيف ويحوّل ويسدّد</string>
+    <string name="role_view_text">يشاهد الرصيد والعمليات فقط</string>
+    <string name="leave_family">مغادرة الحساب</string>
+    <string name="remove_member">إزالة من الحساب</string>
+
+    <!-- Send -->
+    <string name="send_money">تحويل الأموال</string>
+    <string name="search_people">الاسم أو معرّف كنز</string>
+    <string name="favourites">المفضلة</string>
+    <string name="send_abroad">تحويل دولي</string>
+    <string name="send_abroad_text">أكثر من 40 دولة</string>
+    <string name="split_bill">تقسيم فاتورة</string>
+    <string name="split_bill_text">اطلب من أصدقائك</string>
+    <string name="recent">الأخيرة</string>
+    <string name="saved_people">المحفوظون</string>
+    <string name="empty_people">لا يوجد مستفيدون بعد</string>
+    <string name="empty_people_text">أضف المستفيد مرة واحدة وستجده هنا دائمًا.</string>
+    <string name="add_recipient">إضافة مستفيد</string>
+    <string name="new_recipient">مستفيد جديد</string>
+    <string name="new_recipient_title">من تريد أن تضيف؟</string>
+    <string name="new_recipient_text">اطلب منه معرّف كنز، وهو في صفحة حسابه.</string>
+    <string name="kanz_id">معرّف كنز</string>
+    <string name="error_kanz_id">يبدأ معرّف كنز بـ KZ ويتكوّن من 10 أحرف وأرقام.</string>
+    <string name="find">ابحث</string>
+    <string name="scan_code">امسح رمزًا</string>
+    <string name="no_results">لا نتائج عن "%1$s"</string>
+    <string name="no_results_text">تحقق من الكتابة أو امسح عوامل التصفية.</string>
+    <string name="clear_filters">مسح التصفية</string>
+    <string name="send_to">تحويل إلى %1$s</string>
+    <string name="available">المتاح %1$s</string>
+    <string name="in_kanz">كنز</string>
+    <string name="review_title">راجع ثم أرسل</string>
+    <string name="sending_to">ترسل إلى %1$s</string>
+    <string name="bank">البنك</string>
+    <string name="arrives">الوصول</string>
+    <string name="in_seconds">خلال ثوانٍ</string>
+    <string name="note_for">ملاحظة لـ%1$s</string>
+    <string name="instant_warning">لا يمكن إلغاء التحويل الفوري. أرسل فقط لمن تعرفهم.</string>
+    <string name="confirm_fingerprint">التأكيد بالبصمة</string>
+    <string name="confirm_face">التأكيد ببصمة الوجه</string>
+    <string name="confirm_pin">التأكيد بالرمز</string>
+    <string name="receipt_title">وصل المبلغ إلى %1$s</string>
+    <string name="receipt_abroad">المبلغ في طريقه إلى %1$s</string>
+    <string name="new_balance">الرصيد الجديد</string>
+    <string name="share_receipt">مشاركة الإيصال</string>
+    <string name="send_again">تحويل مرة أخرى</string>
+    <string name="approving">جارٍ الاعتماد</string>
+
+    <!-- Split and requests -->
+    <string name="split_title_label">ما المناسبة؟</string>
+    <string name="split_total">الإجمالي</string>
+    <string name="split_each">أنت و%1$s، %2$s لكل شخص</string>
+    <string name="split_only_you">اختر من يشاركك</string>
+    <string name="who_was_there">من كان معك؟</string>
+    <string name="message">الرسالة</string>
+    <string name="send_requests">إرسال الطلبات</string>
+    <string name="split_share">طلب منك %1$s مبلغ %2$s في كنز مقابل "%3$s".</string>
+    <string name="requests">الطلبات</string>
+    <string name="requests_in">مطلوب منك</string>
+    <string name="requests_out">طلبتَ من</string>
+    <string name="request_paid">مدفوع</string>
+    <string name="request_waiting">بانتظار الدفع</string>
+    <string name="request_declined">مرفوض</string>
+    <string name="request_cancelled">ملغى</string>
+    <string name="pay">ادفع</string>
+    <string name="decline">رفض</string>
+    <string name="cancel_request">إلغاء الطلب</string>
+    <string name="empty_requests">لا توجد طلبات</string>
+    <string name="empty_requests_text">عندما تقسم فاتورة ستعرف هنا من دفع.</string>
+    <string name="new_request">طلب جديد</string>
+
+    <!-- Scan -->
+    <string name="scan_and_pay">امسح وادفع</string>
+    <string name="my_code">رمزي</string>
+    <string name="scan_hint">وجّه الكاميرا نحو رمز كنز لصديقك</string>
+    <string name="enter_amount_instead">أدخل المبلغ بدلًا من ذلك</string>
+    <string name="choose_person_instead">اختر شخصًا بدلًا من ذلك</string>
+    <string name="scan_unknown">هذا الرمز ليس من كنز</string>
+    <string name="scan_permission">يحتاج كنز إلى الكاميرا لقراءة الرموز</string>
+    <string name="scan_permission_text">لا يُسجَّل شيء ولا يُرسل، والقراءة تتم على هاتفك.</string>
+    <string name="allow_camera">السماح بالكاميرا</string>
+    <string name="open_settings">فتح الإعدادات</string>
+    <string name="no_camera">لا توجد كاميرا يمكن لكنز استخدامها</string>
+    <string name="torch">المصباح</string>
+    <string name="my_code_hint">يمكن لأصدقائك مسح هذا الرمز لتحويل المال إليك</string>
+    <string name="share_code">مشاركة معرّف كنز</string>
+    <string name="share_code_text">معرّفي في كنز هو %1$s</string>
+
+    <!-- Abroad -->
+    <string name="you_send">ترسل</string>
+    <string name="person_gets">يستلم %1$s</string>
+    <string name="recipient_gets">يستلم المستفيد</string>
+    <string name="slide_amount">حرّك لتغيير المبلغ</string>
+    <string name="exchange_rate">سعر الصرف</string>
+    <string name="rate_time">آخر تحديث للسعر: %1$s</string>
+    <string name="total_from_account">الإجمالي من حسابك</string>
+    <string name="arrives_tomorrow">غدًا</string>
+    <string name="recipient">المستفيد</string>
+    <string name="change">تغيير</string>
+    <string name="bank_in">حساب بنكي في %1$s</string>
+    <string name="last_rate">آخر سعر: %1$s. اتصل بالإنترنت لتحديثه.</string>
+    <string name="country">الدولة</string>
+    <string name="choose_country">اختر الدولة</string>
+    <string name="abroad_new_title">من يستلم المبلغ؟</string>
+    <string name="abroad_new_text">ينشئ كنز رقم الحساب تلقائيًا. لا تكتب هنا بيانات بنكية حقيقية.</string>
+    <string name="delete_recipient">حذف المستفيد</string>
+
+    <!-- Add money -->
+    <string name="add_money_text">سجّل مبلغًا أضفته. لا تنتقل أي أموال حقيقية.</string>
+    <string name="where_from">من أين؟</string>
+    <string name="source_manual">سجّله بنفسك</string>
+    <string name="source_manual_text">يصل إلى رصيدك في كنز فورًا</string>
+    <string name="source_ask">اطلب من شخص</string>
+    <string name="source_ask_text">أرسل طلب دفع</string>
+    <string name="into">إلى</string>
+    <string name="less">أقل</string>
+    <string name="more">أكثر</string>
+    <string name="amount">المبلغ</string>
+
+    <!-- Cards -->
+    <string name="cards">البطاقات</string>
+    <string name="new_card_short">بطاقة جديدة</string>
+    <string name="card_debit">خصم</string>
+    <string name="card_main">بطاقة الخصم الرئيسية</string>
+    <string name="details">التفاصيل</string>
+    <string name="freeze">تجميد</string>
+    <string name="unfreeze">إلغاء التجميد</string>
+    <string name="frozen">مجمّدة</string>
+    <string name="limits">الحدود</string>
+    <string name="pin">الرمز</string>
+    <string name="on_this_card">على هذه البطاقة</string>
+    <string name="empty_card_activity">لا عمليات على هذه البطاقة بعد</string>
+    <string name="empty_card_activity_text">ستظهر هنا العمليات التي تتم بهذه البطاقة.</string>
+    <string name="empty_cards">لا توجد بطاقات بعد</string>
+    <string name="empty_cards_text">أنشئ بطاقة رقمية خلال ثوانٍ.</string>
+    <string name="create_card">إنشاء البطاقة</string>
+    <string name="card_number">البطاقة</string>
+    <string name="card_holder">الاسم على البطاقة</string>
+    <string name="card_expires">تنتهي في %1$s</string>
+    <string name="card_expiry">تاريخ الانتهاء</string>
+    <string name="card_no_number">بطاقات كنز لها أربعة أرقام فقط، فلا يوجد رقم كامل يمكن سرقته.</string>
+    <string name="card_pin_title">رمز البطاقة</string>
+    <string name="card_pin_text">سيُخفى خلال %1$s ثانية.</string>
+    <string name="pay_with_card">ادفع بهذه البطاقة</string>
+    <string name="pay_with_card_text">جرّب عملية شراء لترى الحدود والتجميد</string>
+    <string name="limits_title">الحدود والتحكم</string>
+    <string name="daily_limits">الحدود اليومية</string>
+    <string name="shopping_limit">المشتريات</string>
+    <string name="cash_limit">السحب النقدي</string>
+    <string name="where_it_works">أماكن الاستخدام</string>
+    <string name="use_online">الدفع عبر الإنترنت</string>
+    <string name="use_online_text">المتاجر والاشتراكات</string>
+    <string name="use_contactless">الدفع دون تلامس</string>
+    <string name="use_contactless_text">قرّب البطاقة في المتاجر</string>
+    <string name="use_abroad">الدفع خارج المملكة</string>
+    <string name="use_abroad_text">في الدول الأخرى</string>
+    <string name="use_cash">أجهزة الصراف</string>
+    <string name="use_cash_text">السحب بالرمز السري</string>
+    <string name="report_lost">الإبلاغ عن فقدان أو سرقة</string>
+    <string name="report_lost_title">الإبلاغ عن هذه البطاقة؟</string>
+    <string name="report_lost_text">ستتوقف الآن ولا يمكن تشغيلها مجددًا، وسننشئ لك بطاقة جديدة بأرقام جديدة.</string>
+    <string name="card_replaced">بطاقتك الجديدة جاهزة</string>
+    <string name="limit_saved">تم حفظ الحد</string>
+    <string name="new_card">بطاقة رقمية جديدة</string>
+    <string name="card_name">اسم البطاقة</string>
+    <string name="monthly_limit">الحد الشهري</string>
+    <string name="new_card_tip">استخدم بطاقة منفصلة لكل موقع. إن تسرّبت إحداها احذفها وتبقى بطاقتك الرئيسية آمنة.</string>
+    <string name="color_pomegranate">رمّاني</string>
+    <string name="color_palm">نخيلي</string>
+    <string name="color_saffron">زعفراني</string>
+    <string name="purchase_title">الدفع بالبطاقة</string>
+    <string name="merchant">اسم المتجر</string>
+    <string name="category">الفئة</string>
+    <string name="how_paid">كيف؟</string>
+    <string name="card_position">البطاقة %1$s من %2$s</string>
+    <string name="next_card">البطاقة التالية</string>
+
+    <!-- Payments -->
+    <string name="payments">المدفوعات</string>
+    <string name="due_this_week">مستحق هذا الأسبوع</string>
+    <string name="nothing_due">لا شيء مستحق هذا الأسبوع</string>
+    <string name="pay_now">سدّد الآن</string>
+    <string name="bills">الفواتير</string>
+    <string name="government">الحكومة</string>
+    <string name="top_up">شحن</string>
+    <string name="education">التعليم</string>
+    <string name="rent">الإيجار</string>
+    <string name="donate">التبرع</string>
+    <string name="abroad">دولي</string>
+    <string name="scheduled">مجدولة</string>
+    <string name="manage">إدارة</string>
+    <string name="auto_pay_on">سداد تلقائي في %1$s</string>
+    <string name="stop_repeat">إيقاف هذا الشحن الشهري؟</string>
+    <string name="stop">إيقاف</string>
+    <string name="pick_bills">اختر ما تريد سداده اليوم</string>
+    <string name="due">تستحق %1$s</string>
+    <string name="due_today">تستحق اليوم</string>
+    <string name="due_tomorrow">تستحق غدًا</string>
+    <string name="overdue">متأخرة منذ %1$s</string>
+    <string name="bill_paid_up">لا شيء للسداد الآن</string>
+    <string name="bill_lower">فاتورة %1$s أقل من الشهر الماضي. اعرف السبب.</string>
+    <string name="pay_selected">سداد الفواتير المحددة</string>
+    <string name="pay_with">الدفع من</string>
+    <string name="empty_bills">لا توجد فواتير بعد</string>
+    <string name="empty_bills_text">أضف فاتورة وسنذكّرك قبل موعدها.</string>
+    <string name="add_bill">إضافة فاتورة</string>
+    <string name="new_biller_title">ما الذي تسدده؟</string>
+    <string name="biller_name">الاسم</string>
+    <string name="account_number">رقم الحساب</string>
+    <string name="account_number_hint">اكتب رقمًا من عندك، لا رقمًا حقيقيًا.</string>
+    <string name="due_date">تاريخ الاستحقاق</string>
+    <string name="usage">الاستهلاك</string>
+    <string name="repeats_monthly">تتكرر كل شهر</string>
+    <string name="repeats_monthly_text">تُنشأ الفاتورة التالية تلقائيًا</string>
+    <string name="last_months">آخر 6 أشهر</string>
+    <string name="history_later">سيظهر السجل هنا</string>
+    <string name="pay_auto">السداد التلقائي</string>
+    <string name="pay_auto_text">قبل موعد الاستحقاق بيوم</string>
+    <string name="pay_amount">سداد %1$s</string>
+    <string name="delete_biller">حذف هذه الجهة</string>
+    <string name="delete_biller_text">تبقى مدفوعاته السابقة في العمليات.</string>
+    <string name="add_new_bill">إضافة فاتورة جديدة</string>
+    <string name="kind_electricity">الكهرباء</string>
+    <string name="kind_water">المياه</string>
+    <string name="kind_internet">الإنترنت</string>
+    <string name="kind_mobile">الجوال</string>
+    <string name="kind_education">التعليم</string>
+    <string name="kind_rent">الإيجار</string>
+    <string name="kind_donation">التبرع</string>
+    <string name="kind_other">أخرى</string>
+
+    <!-- Top-up -->
+    <string name="mobile_top_up">شحن الجوال</string>
+    <string name="mobile_number">رقم الجوال</string>
+    <string name="error_mobile">9 أرقام تبدأ بـ 5.</string>
+    <string name="operator">شركة الاتصالات</string>
+    <string name="operator_hint">اكتب اسمها</string>
+    <string name="how_much">كم تريد أن تشحن؟</string>
+    <string name="repeat_monthly">تكرار كل شهر</string>
+    <string name="on_day">في يوم %1$s</string>
+    <string name="tax">الضريبة</string>
+    <string name="included">مشمولة</string>
+    <string name="top_up_amount">شحن %1$s</string>
+    <string name="all_done">تمت العملية</string>
+    <string name="all_done_text">تمت عمليتك بنجاح، وحفظنا الإيصال في صفحة العمليات.</string>
+    <string name="money_added_text">المبلغ الآن في رصيدك.</string>
+    <string name="back_home">العودة للرئيسية</string>
+    <string name="see_in_activity">عرض في العمليات</string>
+
+    <!-- Government -->
+    <string name="government_title">الخدمات الحكومية</string>
+    <string name="your_reminders">تذكيراتك</string>
+    <string name="to_pay">%1$s للسداد</string>
+    <string name="needs_attention">يحتاج انتباهك</string>
+    <string name="all_services">كل الخدمات</string>
+    <string name="gov_concept">تذكيراتك الخاصة ضمن تطبيق تجريبي، ولا يُرسل شيء إلى أي جهة.</string>
+    <string name="doc_passport">تجديد جواز السفر</string>
+    <string name="doc_national_id">الهوية الوطنية والإقامة</string>
+    <string name="doc_visa">التأشيرات</string>
+    <string name="doc_licence">رخصة القيادة</string>
+    <string name="doc_vehicle">رخصة سير المركبة</string>
+    <string name="doc_municipality">البلدية</string>
+    <string name="doc_court">مدفوعات المحاكم</string>
+    <string name="doc_national_id_text">تجديد أو بدل فاقد</string>
+    <string name="doc_visa_text">خروج وعودة، زيارة</string>
+    <string name="doc_licence_text">رسوم التجديد</string>
+    <string name="doc_municipality_text">الرخص والرسوم</string>
+    <string name="doc_court_text">الرسوم والتسويات</string>
+    <string name="doc_passport_text">لك ولعائلتك</string>
+    <string name="doc_vehicle_text">تجديد سنوي</string>
+    <string name="expires_on">ينتهي في %1$s</string>
+    <string name="expired_on">انتهى في %1$s</string>
+    <string name="empty_reminders">لا توجد تذكيرات بعد</string>
+    <string name="empty_reminders_text">أضف وثيقة لتعرف قبل انتهائها.</string>
+    <string name="add_document">إضافة وثيقة</string>
+    <string name="document">الوثيقة</string>
+    <string name="document_kind">ما نوعها؟</string>
+    <string name="document_person">لمن؟</string>
+    <string name="expiry_date">تاريخ الانتهاء</string>
+    <string name="renewal_fee">رسوم التجديد</string>
+    <string name="valid_years">عدد سنوات التجديد</string>
+    <string name="long_option">مدة أطول</string>
+    <string name="long_option_text">خيار آخر بسنوات أكثر</string>
+    <string name="delivery_fee">رسوم التوصيل</string>
+    <string name="whose">وثيقة من؟</string>
+    <string name="valid_for">مدة الصلاحية</string>
+    <string name="delivery">التوصيل</string>
+    <string name="delivery_home">التوصيل إلى المنزل</string>
+    <string name="delivery_text">يُضاف إلى الرسوم</string>
+    <string name="own_record">هذا سجل خاص بك وليس سدادًا لجهة رسمية.</string>
+    <string name="pay_and_renew">ادفع وجدّد</string>
+    <string name="delete_document">حذف هذه الوثيقة</string>
+
+    <!-- Fines -->
+    <string name="traffic_fines">المخالفات المرورية</string>
+    <string name="plate">لوحة %1$s</string>
+    <string name="plate_label">أرقام اللوحة</string>
+    <string name="object_">اعتراض</string>
+    <string name="objection_sent">تم حفظ الاعتراض</string>
+    <string name="objection_text">اكتب السبب. تبقى الملاحظة داخل كنز.</string>
+    <string name="paid_earlier">مسددة سابقًا</string>
+    <string name="paid_on">سُددت في %1$s</string>
+    <string name="empty_fines">لا توجد مخالفات</string>
+    <string name="empty_fines_text">قيادة آمنة.</string>
+    <string name="add_fine">إضافة مخالفة</string>
+    <string name="fine_kind">ما المخالفة؟</string>
+    <string name="fine_speeding">تجاوز السرعة</string>
+    <string name="fine_parking">وقوف خاطئ</string>
+    <string name="fine_lane">تغيير المسار</string>
+    <string name="fine_red_light">قطع الإشارة</string>
+    <string name="fine_other">أخرى</string>
+    <string name="place">المكان</string>
+    <string name="vehicle">المركبة</string>
+    <string name="pay_fine">سداد المخالفة</string>
+    <string name="pay_both_fines">سداد المخالفتين</string>
+    <string name="pay_all_fines">سداد كل المخالفات (%1$s)</string>
+
+    <!-- Activity -->
+    <string name="activity">العمليات</string>
+    <string name="export">تصدير</string>
+    <string name="search_activity">متجر أو شخص أو مبلغ</string>
+    <string name="filter_all">الكل</string>
+    <string name="filter_out">المصروف</string>
+    <string name="filter_in">الوارد</string>
+    <string name="see_month">شاهد أين ذهبت مصروفات %1$s</string>
+    <string name="transaction">العملية</string>
+    <string name="status">الحالة</string>
+    <string name="completed">مكتملة</string>
+    <string name="paid_by">دفعها</string>
+    <string name="card_used">البطاقة</string>
+    <string name="account">الحساب</string>
+    <string name="they_got">استلم</string>
+    <string name="cat_income">دخل</string>
+    <string name="cat_transfer">تحويل</string>
+    <string name="cat_saving">ادخار</string>
+    <string name="cat_groceries">البقالة</string>
+    <string name="cat_bills">الفواتير</string>
+    <string name="cat_eating_out">المطاعم</string>
+    <string name="cat_transport">المواصلات</string>
+    <string name="cat_shopping">التسوق</string>
+    <string name="cat_government">الحكومة</string>
+    <string name="cat_education">التعليم</string>
+    <string name="cat_rent">الإيجار</string>
+    <string name="cat_donation">التبرعات</string>
+    <string name="cat_top_up">الجوال</string>
+    <string name="cat_other">أخرى</string>
+    <string name="tx_added">إضافة مبلغ</string>
+    <string name="tx_goal_in">ادخار: %1$s</string>
+    <string name="tx_goal_out">سحب من هدف: %1$s</string>
+
+    <!-- Insights -->
+    <string name="insights">التحليل</string>
+    <string name="budgets">الميزانيات</string>
+    <string name="spent_month">المصروف في %1$s</string>
+    <string name="top_categories">أكثر الفئات في %1$s</string>
+    <string name="empty_insights">لا توجد بيانات للمقارنة بعد</string>
+    <string name="empty_insights_text">ابدأ بالدفع من كنز وستظهر أشهرك هنا.</string>
+    <string name="nothing_spent">لا مصروفات في هذا الشهر</string>
+    <string name="new_budget">ميزانية جديدة</string>
+    <string name="edit_budget">تعديل الميزانية</string>
+    <string name="left_to_spend">المتبقي للإنفاق</string>
+    <string name="over_budget">تجاوز الميزانية</string>
+    <string name="left_amount">باقي %1$s</string>
+    <string name="over_amount">تجاوز بـ %1$s</string>
+    <string name="used_percent">استُخدم %1$s بالمئة من الميزانية</string>
+    <string name="empty_budgets">لا توجد ميزانيات بعد</string>
+    <string name="empty_budgets_text">ضع حدًا لأكثر ما تنفق عليه.</string>
+    <string name="suggested">من واقع مصروفاتك</string>
+    <string name="suggested_text">%1$s في أعلى شهر</string>
+    <string name="limit_month">الحد كل شهر</string>
+
+    <!-- Goals -->
+    <string name="saved_so_far">المدّخر حتى الآن</string>
+    <string name="new_goal">هدف جديد</string>
+    <string name="start_new_goal">ابدأ هدفًا جديدًا</string>
+    <string name="edit_goal">تعديل الهدف</string>
+    <string name="what_saving">لماذا تدّخر؟</string>
+    <string name="empty_goals_text">ابدأ بشيء صغير.</string>
+    <string name="goal_done">اكتمل</string>
+    <string name="goal_name">اسم الهدف</string>
+    <string name="target">المبلغ المستهدف</string>
+    <string name="months">عدد الأشهر</string>
+    <string name="each_month">ادّخر كل شهر</string>
+    <string name="create_goal">إنشاء الهدف</string>
+    <string name="on_track">ستصل إلى هدفك في %1$s</string>
+    <string name="no_date_yet">بعد إيداعين سنتوقع موعد الوصول</string>
+    <string name="goal_reached">أحسنت، ادّخرت المبلغ كاملًا.</string>
+    <string name="save_monthly">ادّخر %1$s كل شهر</string>
+    <string name="save_monthly_text">في يوم %1$s من حسابك الرئيسي</string>
+    <string name="history">السجل</string>
+    <string name="withdraw">سحب</string>
+    <string name="monthly_saving">ادخار شهري</string>
+    <string name="deposit">إيداع</string>
+    <string name="withdrawal">سحب</string>
+    <string name="goal_deposit_title">إضافة إلى %1$s</string>
+    <string name="goal_withdraw_title">سحب من %1$s</string>
+    <string name="delete_goal">حذف الهدف</string>
+    <string name="empty_goal_history">لا إيداعات بعد</string>
+    <string name="photo_trip">رحلة</string>
+    <string name="photo_laptop">حاسوب</string>
+    <string name="photo_emergency">طوارئ</string>
+    <string name="photo_home">منزل</string>
+    <string name="photo_none">دون صورة</string>
+
+    <!-- Notifications -->
+    <string name="notifications">الإشعارات</string>
+    <string name="notification_settings">إعدادات الإشعارات</string>
+    <string name="new_ones">جديدة</string>
+    <string name="earlier">سابقة</string>
+    <string name="empty_notifications">لا جديد لديك</string>
+    <string name="empty_notifications_text">سنخبرك عندما يحتاج شيء إلى انتباهك.</string>
+    <string name="notify_money">الأموال والطلبات</string>
+    <string name="notify_money_text">المبالغ الواردة والطلبات والعائلة</string>
+    <string name="notify_bills">الفواتير والوثائق</string>
+    <string name="notify_bills_text">المواعيد والسداد التلقائي</string>
+    <string name="notify_planning">الميزانيات والأهداف</string>
+    <string name="notify_planning_text">تجاوز الحدود والتقدم</string>
+    <string name="notify_security">الأمان</string>
+    <string name="notify_security_text">مفعّلة دائمًا</string>
+    <string name="phone_reminders">تذكيرات على هذا الهاتف</string>
+    <string name="phone_reminders_text">قبل موعد الفاتورة بيوم</string>
+    <string name="notice_bill_due">%1$s: تستحق %2$s</string>
+    <string name="notice_bill_due_text">المبلغ %1$s.</string>
+    <string name="notice_bill_due_auto">%1$s، وستُسدد تلقائيًا.</string>
+    <string name="notice_bill_paid">تم سداد %1$s</string>
+    <string name="notice_bill_paid_text">سُدد %1$s تلقائيًا.</string>
+    <string name="notice_bill_failed">لم تُسدد %1$s</string>
+    <string name="notice_bill_failed_text">لا يكفي الرصيد لسداد %1$s. سدّدها بنفسك.</string>
+    <string name="notice_top_up">تم شحن %1$s</string>
+    <string name="notice_top_up_text">%1$s، شحنك الشهري.</string>
+    <string name="notice_top_up_failed">لم يتم شحن %1$s</string>
+    <string name="notice_budget">تجاوزت ميزانية %1$s</string>
+    <string name="notice_budget_text">أنفقت %1$s من %2$s هذا الشهر.</string>
+    <string name="notice_money">أرسل لك %1$s مبلغًا</string>
+    <string name="notice_money_text">وصل %1$s إلى حسابك الرئيسي.</string>
+    <string name="notice_goal">%1$s: وصلت %2$s%</string>
+    <string name="notice_goal_text">بقي %1$s.</string>
+    <string name="notice_goal_reached">اكتمل هدف %1$s</string>
+    <string name="notice_saving_failed">%1$s: لم يتم ادخار هذا الشهر</string>
+    <string name="notice_not_enough">لم يكن الرصيد كافيًا.</string>
+    <string name="notice_document">%1$s: تنتهي قريبًا</string>
+    <string name="notice_document_text">%1$s، %2$s. جدّدها من الخدمات الحكومية.</string>
+    <string name="notice_sign_in">تسجيل دخول جديد</string>
+    <string name="notice_sign_in_text">%1$s. لست أنت؟ أقفل حسابك.</string>
+    <string name="notice_request">طلب منك %1$s مبلغًا</string>
+    <string name="notice_request_text">%1$s مقابل %2$s.</string>
+    <string name="notice_request_paid">دفع لك %1$s</string>
+    <string name="notice_card">%1$s: جاهزة</string>
+    <string name="notice_card_text">استخدم البطاقة المنتهية بـ %1$s للمواقع والتطبيقات.</string>
+    <string name="notice_family">انضممت إلى حساب عائلة %1$s</string>
+    <string name="notice_family_text">افتحه من الشاشة الرئيسية.</string>
+    <string name="notice_password">تغيّرت كلمة المرور</string>
+    <string name="notice_password_text">تم تسجيل الخروج من كل الأجهزة.</string>
+    <string name="your_card">بطاقتك</string>
+
+    <!-- Profile -->
+    <string name="demo">تجريبي</string>
+    <string name="your_kanz_id">معرّف كنز</string>
+    <string name="copy_kanz_id">نسخ معرّف كنز</string>
+    <string name="personal_details">البيانات الشخصية</string>
+    <string name="personal_details_text">الاسم والبريد والجوال</string>
+    <string name="security">الأمان</string>
+    <string name="security_text">الرمز والبصمة والأجهزة</string>
+    <string name="language">اللغة</string>
+    <string name="language_text">العربية. اضغط للتبديل إلى</string>
+    <string name="no_new">لا جديد</string>
+    <string name="help">المساعدة</string>
+    <string name="help_text">أسئلة شائعة ومراسلة</string>
+    <string name="sign_out">تسجيل الخروج</string>
+    <string name="sign_out_title">تسجيل الخروج من هذا الهاتف؟</string>
+    <string name="sign_out_text">تُحذف البيانات المحفوظة هنا ويبقى حسابك.</string>
+    <string name="email_fixed">تستخدم بريدك لتسجيل الدخول.</string>
+    <string name="mobile_text">يُستخدم فقط لتعبئة شاشة الشحن.</string>
+    <string name="delete_account">حذف حسابي</string>
+    <string name="delete_account_text">لا يمكن التراجع. سيُحذف اسمك وبريدك وبطاقاتك وأهدافك وتذكيراتك.</string>
+    <string name="saved">تم الحفظ</string>
+
+    <!-- Security -->
+    <string name="protected">حسابك محمي</string>
+    <string name="protected_text">الرمز و%1$s مفعّلان</string>
+    <string name="protect_more">أضف خطوة أخرى</string>
+    <string name="protect_more_text">فعّل البصمة لاعتماد أسرع وأكثر أمانًا.</string>
+    <string name="protect_pin_only">محمي برمزك السري</string>
+    <string name="protect_pin_only_text">لا توجد بصمة مسجلة على هذا الهاتف.</string>
+    <string name="signing_in">تسجيل الدخول</string>
+    <string name="fingerprint">البصمة</string>
+    <string name="face_id">بصمة الوجه</string>
+    <string name="fingerprint_text">فتح كنز واعتماد العمليات</string>
+    <string name="hide_balances">إخفاء الأرصدة</string>
+    <string name="hide_balances_text">حتى تضغط لإظهارها</string>
+    <string name="block_screenshots">منع لقطات الشاشة</string>
+    <string name="block_screenshots_text">في شاشات بيانات البطاقة</string>
+    <string name="change_pin">تغيير الرمز السري</string>
+    <string name="last_changed">آخر تغيير: %1$s</string>
+    <string name="your_devices">أجهزتك</string>
+    <string name="this_phone">هذا الهاتف</string>
+    <string name="active_now">نشط الآن</string>
+    <string name="last_seen">آخر استخدام %1$s</string>
+    <string name="sign_out_all">الخروج من كل الأجهزة</string>
+    <string name="sign_out_all_text">سيحتاج كل هاتف، ومنها هذا الهاتف، إلى بريدك وكلمة المرور من جديد.</string>
+    <string name="lock_account">قفل حسابي</string>
+
+    <!-- Help -->
+    <string name="help_title">كيف نساعدك؟</string>
+    <string name="email_us">راسلنا</string>
+    <string name="faq_real_q">هل أموالي حقيقية؟</string>
+    <string name="faq_real_a">لا. كنز مشروع لمعرض أعمال، والأرصدة والبطاقات والعمليات موجودة داخل التطبيق فقط.</string>
+    <string name="faq_server_q">لماذا يظهر أن الخادم متوقف؟</string>
+    <string name="faq_server_a">يعمل الخادم على جهاز المطوّر. عند توقفه يمكنك رؤية بياناتك المحفوظة، وتنتظر العمليات حتى يعود.</string>
+    <string name="faq_send_q">كيف أحوّل المال إلى شخص؟</string>
+    <string name="faq_send_a">اطلب معرّف كنز أو امسح الرمز من شاشة امسح وادفع. لا يبحث كنز عن الأشخاص بالبريد أو رقم الجوال.</string>
+    <string name="faq_wrong_q">حوّلت المبلغ إلى الشخص الخطأ</string>
+    <string name="faq_wrong_a">التحويل فوري ولا يمكن إلغاؤه. استخدم طلب لاسترجاع المبلغ.</string>
+    <string name="faq_card_q">فقدت بطاقتي</string>
+    <string name="faq_card_a">افتح البطاقات ثم الحدود، واختر الإبلاغ عن فقدان أو سرقة. ستحصل على بطاقة جديدة فورًا.</string>
+    <string name="faq_pin_q">نسيت رمزي السري</string>
+    <string name="faq_pin_a">اختر نسيت الرمز في شاشة الفتح، ثم سجّل الدخول ببريدك وكلمة المرور وأنشئ رمزًا جديدًا.</string>
+
+    <!-- Dates -->
+    <string name="pick_date">اختر تاريخًا</string>
+    <string name="previous_month">الشهر السابق</string>
+    <string name="next_month">الشهر التالي</string>
+    <string name="previous_year">السنة السابقة</string>
+    <string name="next_year">السنة التالية</string>
+
+    <!-- Countries -->
+    <string name="country_eg">مصر</string>
+    <string name="country_in">الهند</string>
+    <string name="country_pk">باكستان</string>
+    <string name="country_bd">بنغلاديش</string>
+    <string name="country_ph">الفلبين</string>
+    <string name="country_id">إندونيسيا</string>
+    <string name="country_lk">سريلانكا</string>
+    <string name="country_np">نيبال</string>
+    <string name="country_jo">الأردن</string>
+    <string name="country_ae">الإمارات</string>
+    <string name="country_kw">الكويت</string>
+    <string name="country_bh">البحرين</string>
+    <string name="country_qa">قطر</string>
+    <string name="country_om">عُمان</string>
+    <string name="country_ma">المغرب</string>
+    <string name="country_tn">تونس</string>
+    <string name="country_tr">تركيا</string>
+    <string name="country_gb">المملكة المتحدة</string>
+    <string name="country_us">الولايات المتحدة</string>
+    <string name="country_ca">كندا</string>
+    <string name="country_au">أستراليا</string>
+    <string name="country_ch">سويسرا</string>
+    <string name="country_se">السويد</string>
+    <string name="country_jp">اليابان</string>
+    <string name="country_cn">الصين</string>
+    <string name="country_my">ماليزيا</string>
+    <string name="country_sg">سنغافورة</string>
+    <string name="country_kr">كوريا الجنوبية</string>
+    <string name="country_za">جنوب أفريقيا</string>
+    <string name="country_ke">كينيا</string>
+    <string name="country_de">ألمانيا</string>
+    <string name="country_fr">فرنسا</string>
+    <string name="country_es">إسبانيا</string>
+    <string name="country_it">إيطاليا</string>
+    <string name="country_nl">هولندا</string>
+    <string name="country_ie">أيرلندا</string>
+    <string name="country_at">النمسا</string>
+    <string name="country_be">بلجيكا</string>
+    <string name="country_pt">البرتغال</string>
+    <string name="country_gr">اليونان</string>
+    <string name="country_fi">فنلندا</string>
+
+    <string-array name="months_short">
+        <item>يناير</item>
+        <item>فبراير</item>
+        <item>مارس</item>
+        <item>أبريل</item>
+        <item>مايو</item>
+        <item>يونيو</item>
+        <item>يوليو</item>
+        <item>أغسطس</item>
+        <item>سبتمبر</item>
+        <item>أكتوبر</item>
+        <item>نوفمبر</item>
+        <item>ديسمبر</item>
+    </string-array>
+    <string-array name="months_long">
+        <item>يناير</item>
+        <item>فبراير</item>
+        <item>مارس</item>
+        <item>أبريل</item>
+        <item>مايو</item>
+        <item>يونيو</item>
+        <item>يوليو</item>
+        <item>أغسطس</item>
+        <item>سبتمبر</item>
+        <item>أكتوبر</item>
+        <item>نوفمبر</item>
+        <item>ديسمبر</item>
+    </string-array>
+    <string-array name="days_short">
+        <item>الاثنين</item>
+        <item>الثلاثاء</item>
+        <item>الأربعاء</item>
+        <item>الخميس</item>
+        <item>الجمعة</item>
+        <item>السبت</item>
+        <item>الأحد</item>
+    </string-array>
+    <string-array name="days_letter">
+        <item>ن</item>
+        <item>ث</item>
+        <item>ر</item>
+        <item>خ</item>
+        <item>ج</item>
+        <item>س</item>
+        <item>ح</item>
+    </string-array>
+    <plurals name="bills_count">
+        <item quantity="zero">لا فواتير</item>
+        <item quantity="one">فاتورة واحدة</item>
+        <item quantity="two">فاتورتان</item>
+        <item quantity="few">%1$d فواتير</item>
+        <item quantity="many">%1$d فاتورة</item>
+        <item quantity="other">%1$d فاتورة</item>
+    </plurals>
+    <plurals name="friends">
+        <item quantity="zero">لا أحد</item>
+        <item quantity="one">صديق</item>
+        <item quantity="two">صديقان</item>
+        <item quantity="few">%1$d أصدقاء</item>
+        <item quantity="many">%1$d صديقًا</item>
+        <item quantity="other">%1$d صديق</item>
+    </plurals>
+    <plurals name="fines_count">
+        <item quantity="zero">لا مخالفات</item>
+        <item quantity="one">مخالفة مرورية</item>
+        <item quantity="two">مخالفتان مروريتان</item>
+        <item quantity="few">%1$d مخالفات مرورية</item>
+        <item quantity="many">%1$d مخالفة مرورية</item>
+        <item quantity="other">%1$d مخالفة مرورية</item>
+    </plurals>
+    <plurals name="expires_days">
+        <item quantity="zero">ينتهي اليوم</item>
+        <item quantity="one">ينتهي خلال يوم</item>
+        <item quantity="two">ينتهي خلال يومين</item>
+        <item quantity="few">ينتهي خلال %1$d أيام</item>
+        <item quantity="many">ينتهي خلال %1$d يومًا</item>
+        <item quantity="other">ينتهي خلال %1$d يوم</item>
+    </plurals>
+    <plurals name="years">
+        <item quantity="zero">%1$d سنة</item>
+        <item quantity="one">سنة واحدة</item>
+        <item quantity="two">سنتان</item>
+        <item quantity="few">%1$d سنوات</item>
+        <item quantity="many">%1$d سنة</item>
+        <item quantity="other">%1$d سنة</item>
+    </plurals>
+    <plurals name="budget_days">
+        <item quantity="zero">تبدأ ميزانية جديدة اليوم</item>
+        <item quantity="one">يوم على بداية ميزانية جديدة</item>
+        <item quantity="two">يومان على بداية ميزانية جديدة</item>
+        <item quantity="few">%1$d أيام على بداية ميزانية جديدة</item>
+        <item quantity="many">%1$d يومًا على بداية ميزانية جديدة</item>
+        <item quantity="other">%1$d يوم على بداية ميزانية جديدة</item>
+    </plurals>
+    <plurals name="new_notices">
+        <item quantity="zero">لا جديد</item>
+        <item quantity="one">إشعار جديد</item>
+        <item quantity="two">إشعاران جديدان</item>
+        <item quantity="few">%1$d إشعارات جديدة</item>
+        <item quantity="many">%1$d إشعارًا جديدًا</item>
+        <item quantity="other">%1$d إشعار جديد</item>
+    </plurals>
+</resources>

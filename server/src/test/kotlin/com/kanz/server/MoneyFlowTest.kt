@@ -17,7 +17,7 @@ class MoneyFlowTest {
 
     @Test fun balanceFollowsAMixOfTransactions() = kanzTest {
         val a = person("Alpha One"); val b = person("Beta Two")
-        a.fund(500); a.transfer(b, Money(12_345)).ok<PaymentResult>(); skip(Duration.ofSeconds(1)); b.transfer(a, Money(45)).ok<PaymentResult>()
+        a.fund(500); skip(Duration.ofSeconds(1)); a.transfer(b, Money(12_345)).ok<PaymentResult>(); skip(Duration.ofSeconds(1)); b.transfer(a, Money(45)).ok<PaymentResult>()
         assertEquals(Money(37_700), a.main().balance); assertEquals(Money(12_300), b.main().balance)
         val mine = a.home().recent
         assertEquals(listOf(Money(45), Money(-12_345), Money(50_000)), mine.map { it.amount })

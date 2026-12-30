@@ -5,7 +5,31 @@ plugins {
     alias(libs.plugins.androidMultiplatformLibrary)
     alias(libs.plugins.composeMultiplatform)
     alias(libs.plugins.composeCompiler)
+    alias(libs.plugins.kotlinSerialization)
+    alias(libs.plugins.ksp)
+    alias(libs.plugins.room)
 }
+
+/** The server address is a build setting: -Pkanz.url=https://... Without it, each platform uses its local development server. */
+abstract class BuildSettingsTask : DefaultTask() {
+    @get:Input abstract val url: Property<String>
+    @get:Input abstract val supportEmail: Property<String>
+    @get:OutputDirectory abstract val output: DirectoryProperty
+    @TaskAction fun write() {
+        val safe = Regex("""[A-Za-z0-9:/@._\-]*""")
+        require(url.get().matches(safe) && supportEmail.get().matches(safe)) { "Unexpected characters in kanz.url or kanz.support" }
+        output.file("com/kanz/BuildSettings.kt").get().asFile.apply { parentFile.mkdirs() }.writeText(
+            "package com.kanz\n\ninternal object BuildSettings {\n    const val SERVER_URL = \"${url.get()}\"\n    const val SUPPORT_EMAIL = \"${supportEmail.get()}\"\n}\n")
+    }
+}
+val buildSettings = tasks.register<BuildSettingsTask>("buildSettings") {
+    url = providers.gradleProperty("kanz.url").orElse("")
+    supportEmail = providers.gradleProperty("kanz.support").orElse("")
+    output = layout.buildDirectory.dir("generated/kanz")
+}
+
+room { schemaDirectory("$projectDir/schemas") }
+compose.resources { packageOfResClass = "com.kanz.resources" }
 
 kotlin {
     listOf(
@@ -40,10 +64,30 @@ kotlin {
             instrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         }
     }
+    compilerOptions {
+        optIn.addAll(
+            "kotlin.time.ExperimentalTime", "androidx.compose.material3.ExperimentalMaterial3Api", "androidx.compose.foundation.ExperimentalFoundationApi",
+            "androidx.compose.animation.ExperimentalSharedTransitionApi", "androidx.compose.animation.ExperimentalAnimationApi", "kotlinx.coroutines.ExperimentalCoroutinesApi",
+            "kotlinx.coroutines.FlowPreview",
+        )
+        freeCompilerArgs.add("-Xexpect-actual-classes")
+    }
     sourceSets {
+        commonMain { kotlin.srcDir(buildSettings) }
         androidMain.dependencies {
             implementation(libs.compose.uiToolingPreview)
             implementation(libs.compose.uiTooling)
+            implementation(libs.koin.android)
+            implementation(libs.androidx.activity.compose)
+            implementation(libs.androidx.biometric)
+            implementation(libs.ktor.clientOkhttp)
+            implementation(libs.camerax.camera2)
+            implementation(libs.camerax.lifecycle)
+            implementation(libs.camerax.view)
+            implementation(libs.zxing.core)
+        }
+        iosMain.dependencies {
+            implementation(libs.ktor.clientDarwin)
         }
         commonMain.dependencies {
             api(project(":core"))
@@ -55,9 +99,28 @@ kotlin {
             implementation(libs.compose.uiToolingPreview)
             implementation(libs.androidx.lifecycle.viewmodelCompose)
             implementation(libs.androidx.lifecycle.runtimeCompose)
+            implementation(libs.koin.core)
+            implementation(libs.koin.compose)
+            implementation(libs.koin.composeViewmodel)
+            implementation(libs.navigation.compose)
+            implementation(libs.kotlinx.coroutines.core)
+            implementation(libs.kotlinx.serialization.json)
+            implementation(libs.kotlinx.datetime)
+            implementation(libs.ktor.clientCore)
+            implementation(libs.ktor.clientAuth)
+            implementation(libs.ktor.clientContentNegotiation)
+            implementation(libs.ktor.serializationJson)
+            implementation(libs.room.runtime)
+            implementation(libs.sqlite.bundled)
+            implementation(libs.datastore.preferences)
         }
         commonTest.dependencies {
             implementation(libs.kotlin.test)
+            implementation(libs.kotlinx.coroutines.test)
+            implementation(libs.ktor.clientMock)
+        }
+        getByName("androidHostTest").dependencies {
+            implementation(libs.zxing.core)
         }
         getByName("androidDeviceTest").dependencies {
             implementation(libs.androidx.testRunner)
@@ -67,4 +130,5 @@ kotlin {
 
 dependencies {
     androidRuntimeClasspath(libs.compose.uiTooling)
+    listOf("kspAndroid", "kspIosArm64", "kspIosSimulatorArm64").forEach { add(it, libs.room.compiler) }
 }
