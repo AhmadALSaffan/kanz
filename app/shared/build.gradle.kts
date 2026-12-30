@@ -22,8 +22,10 @@ abstract class BuildSettingsTask : DefaultTask() {
             "package com.kanz\n\ninternal object BuildSettings {\n    const val SERVER_URL = \"${url.get()}\"\n    const val SUPPORT_EMAIL = \"${supportEmail.get()}\"\n}\n")
     }
 }
+/** From -Pkanz.url=..., or from local.properties, which stays out of Git. */
+val localUrl = providers.fileContents(rootProject.layout.projectDirectory.file("local.properties")).asText.map { text -> text.lineSequence().firstOrNull { it.startsWith("kanz.url=") }?.substringAfter('=')?.trim().orEmpty() }
 val buildSettings = tasks.register<BuildSettingsTask>("buildSettings") {
-    url = providers.gradleProperty("kanz.url").orElse("")
+    url = providers.gradleProperty("kanz.url").orElse(localUrl).orElse("")
     supportEmail = providers.gradleProperty("kanz.support").orElse("")
     output = layout.buildDirectory.dir("generated/kanz")
 }

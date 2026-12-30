@@ -58,8 +58,10 @@ android {
     }
 }
 
+/** From -Pkanz.url=..., or from local.properties, which stays out of Git. */
+val localUrl = providers.fileContents(rootProject.layout.projectDirectory.file("local.properties")).asText.map { text -> text.lineSequence().firstOrNull { it.startsWith("kanz.url=") }?.substringAfter('=')?.trim().orEmpty() }
 // A release build without a secure server address would not work, so it stops here.
-val serverUrl = providers.gradleProperty("kanz.url").orElse("")
+val serverUrl = providers.gradleProperty("kanz.url").orElse(localUrl).orElse("")
 tasks.matching { it.name == "preReleaseBuild" }.configureEach {
     val url = serverUrl
     doLast { check(url.get().startsWith("https://")) { "Release builds need -Pkanz.url=https://..." } }

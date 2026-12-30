@@ -9,6 +9,7 @@ docker compose -f infra/docker-compose.yml stop      # stop, keeps the data
 ```
 
 - Server: `http://localhost:8080/health`. The Android emulator reaches it at `http://10.0.2.2:8080`.
+  A real phone with USB or wireless debugging needs `adb reverse tcp:8080 tcp:8080` once per connection; then the debug app finds the server.
 - Inbox with every email code: `http://localhost:8025`, only on this computer.
 - New accounts: set `SIGN_UP_OPEN=true` in `infra/.env` and run `up.sh` again.
 

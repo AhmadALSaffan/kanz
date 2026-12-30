@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -143,7 +144,7 @@ private fun FamilyDrawer(family: FamilySummary?, modifier: Modifier, onClick: ()
         } else {
         Row(horizontalArrangement = Arrangement.spacedBy((-10).dp)) { family.members.take(3).forEachIndexed { i, m ->
             val tone = if (m.isMe) Tone.Saffron else Tone.Mint
-            Box(Modifier.size(36.dp).background(if (i == 0) tone.back else KanzColors.Palm, CircleShape).padding(if (i == 0) 0.dp else 2.dp).background(tone.back, CircleShape).clearAndSetSemantics { }, Alignment.Center) { Text(initials(m.person.name), color = tone.front, style = Kanz.type.small.copy(fontWeight = FontWeight.SemiBold)) }
+            Box(Modifier.size(36.dp).background(if (i == 0) tone.back else KanzColors.Palm, CircleShape).padding(if (i == 0) 0.dp else 2.dp).clip(CircleShape).background(tone.back).clearAndSetSemantics { }, Alignment.Center) { val photo = LocalMyPhoto.current; if (m.isMe && photo != null) Image(photo, null, Modifier.fillMaxSize(), contentScale = ContentScale.Crop) else Text(initials(m.person.name), color = tone.front, style = Kanz.type.small.copy(fontWeight = FontWeight.SemiBold)) }
         } }
         Column(Modifier.weight(1f), Arrangement.spacedBy(2.dp)) { Text(accountName(family.account), color = KanzColors.Mint, style = Kanz.type.caption); AmountText(family.account.balance, style = Kanz.type.section, color = Color.White) }
         }

@@ -49,7 +49,8 @@ private lateinit var app: Context
 fun initPlatform(context: Context) { app = context.applicationContext }
 
 actual val isDebugBuild get() = app.applicationInfo.flags and ApplicationInfo.FLAG_DEBUGGABLE != 0
-actual val defaultServerUrl = "http://10.0.2.2:8080" // the PC, seen from the emulator
+/** The PC, for development. A real phone reaches it through the cable or wireless debugging: adb reverse tcp:8080 tcp:8080 */
+actual val defaultServerUrl get() = if (Build.HARDWARE in setOf("ranchu", "goldfish")) "http://10.0.2.2:8080" else "http://127.0.0.1:8080"
 actual val systemLanguage: String get() = if (android.content.res.Resources.getSystem().configuration.locales[0].language == "ar") "ar" else "en"
 actual val canBlockScreenshots = true
 actual val coverWhenInactive = Build.VERSION.SDK_INT < 33
